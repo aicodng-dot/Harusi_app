@@ -256,6 +256,35 @@ class InvitationSharingTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_one_tap_send_includes_unconfirmed_guests_and_keeps_one_run_open(): void
+    {
+        $g = $this->f['guests'];
+        $this->generate([$g['single'], $g['double'], $g['special']]);
+        // Opened but never confirmed (the customer moved on without sending) and confirmed.
+        $record = fn ($guest, $action) => $this->actingAs($this->f['owner'])->postJson(route('customer.events.share.record', ['event' => 101]), ['guest_id' => $guest->id, 'channel' => 'whatsapp', 'action' => $action])->assertOk();
+        $record($g['single'], 'initiated');
+        $record($g['special'], 'confirmed');
+
+        $hub = $this->actingAs($this->f['owner'])->get(route('customer.events.share', ['event' => 101, 'lang' => 'en']))->assertOk();
+        $this->assertSame(2, $hub->viewData('ready'), 'opened-but-unconfirmed guests are still to send');
+        $hub->assertSee('Send on WhatsApp')->assertSee('Send SMS')->assertSee('name="audience" value="not_shared"', false);
+
+        $quick = ['audience' => 'not_shared', 'with_phone' => '1', 'skip_done' => '1', 'channel' => 'whatsapp', 'template' => 'default_whatsapp',
+            'message' => __('customer_share.defaults.whatsapp.body', [], 'sw')];
+        $this->actingAs($this->f['owner'])->post(route('customer.events.share.sessions.store', ['event' => 101]), $quick)->assertRedirect();
+        $first = DB::table('invitation_share_sessions')->orderByDesc('id')->first();
+        $this->assertEqualsCanonicalizing([$g['single']->id, $g['double']->id], json_decode($first->recipient_ids, true));
+
+        $page = $this->actingAs($this->f['owner'])->get(route('customer.events.share.sessions.show', ['event' => 101, 'session' => $first->id, 'lang' => 'en']))->assertOk();
+        $page->assertSee('Send on WhatsApp')->assertSee('Did you send it')->assertDontSee('data-sh-next-guest', false)->assertDontSee('target="_blank" rel="noopener noreferrer" data-sh-action', false);
+
+        // Starting again closes the earlier unfinished run: the hub offers exactly one "Continue".
+        $this->actingAs($this->f['owner'])->post(route('customer.events.share.sessions.store', ['event' => 101]), ['channel' => 'sms', 'template' => 'default_sms', 'message' => '{{guest_name}} {{invitation_url}}'] + $quick)->assertRedirect();
+        $this->assertSame('closed', DB::table('invitation_share_sessions')->where('id', $first->id)->value('status'));
+        $this->assertCount(1, $this->actingAs($this->f['owner'])->get(route('customer.events.share', ['event' => 101]))->viewData('sessions'));
+        Http::assertNothingSent();
+    }
+
     public function test_guest_list_selection_starts_a_run_with_only_those_guests(): void
     {
         $g = $this->f['guests'];

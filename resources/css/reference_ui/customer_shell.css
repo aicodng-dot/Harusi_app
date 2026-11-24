@@ -881,3 +881,28 @@ a.db-stat-link:hover { border-color: var(--cu-brand); }
 .ga-more small { display: block; color: var(--cu-muted); font-size: 13px; line-height: 1.35; }
 .ga-more .ga-chev { width: 18px; height: 18px; color: var(--cu-muted); }
 @media (min-width: 760px) { .ga-wrap { max-width: 640px; margin: 0 auto; } }
+
+/* ----- Sending, simplified (one Send button, then "Did you send it?") ------------- */
+.sh-send .cu-button.sh-big { gap: 10px; min-height: 60px; font-size: 17px; }
+.sh-send .cu-button.sh-big svg { width: 22px; height: 22px; flex: none; }
+.sh-send-help { margin: 8px 2px 0; color: var(--cu-muted); font-size: 13.5px; line-height: 1.45; text-align: center; }
+.sh-send.is-quiet .cu-button.sh-big { min-height: 48px; border: 1.5px solid var(--cu-line-strong); background: #fff; color: var(--cu-brand-ink); font-size: 15px; }
+.sh-send.is-quiet .sh-send-help { display: none; }
+.sh-send-stack { display: grid; gap: 10px; margin-top: 14px; }
+.sh-recipient > .sh-send { margin-top: 16px; }
+.sh-confirm-big { margin-top: 16px; padding: 16px; border-width: 2px; }
+.sh-confirm-big strong { font-size: 18px; }
+.sh-confirm-big > div { grid-template-columns: 1fr; }
+.sh-confirm-big .cu-button { min-height: 54px; font-size: 16px; }
+@media (min-width: 480px) { .sh-confirm-big > div { grid-template-columns: 1.3fr 1fr; } }
+.sh-more-options { margin-top: 16px; }
+.sh-more-options > .sh-layout { padding: 0 14px 14px; margin-top: 4px; }
+.sh-nav-2 { grid-template-columns: 1fr 1fr; }
+.sh-p-confirmed dd { color: var(--cu-ok); }
+.sh-progress dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sh-start-actions form { display: contents; }
+.sh-start-actions .cu-button { width: 100%; }
+.sh-start .cu-button-ghost.sh-big { border-color: rgb(255 255 255 / 55%); background: transparent; color: #fff; }
+.sh-start-options { justify-self: start; color: #fff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 760px) { .sh-start { grid-template-columns: 1fr minmax(320px, auto); } .sh-start-options { grid-column: 1 / -1; } }
+.sh-stats-4 .sh-stat:last-child { grid-column: auto; }

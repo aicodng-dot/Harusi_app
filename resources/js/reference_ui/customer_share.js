@@ -215,7 +215,7 @@ function initWizard(form) {
         const skipDone = form.querySelector('[data-sh-skip-done]').checked;
         const base = pool.filter((g) => ({
             selection: selection.has(g.id),
-            not_shared: g.share === null || g.share === 'skipped',
+            not_shared: g.share !== 'confirmed',
             all: true,
             pass: chosenPasses.includes(g.pass),
         })[audience] ?? false);
@@ -279,11 +279,12 @@ function initSession(main) {
         state: $('[data-sh-state]'), already: $('[data-sh-already]'), unavailable: $('[data-sh-unavailable]'), nophone: $('[data-sh-nophone]'),
         card: $('[data-sh-card]'), openLink: $('[data-sh-open-link]'), text: $('[data-sh-text]'), counter: $('[data-sh-counter]'),
         confirm: $('[data-sh-confirm]'), confirmQ: $('[data-sh-confirm-q]'), undo: $('[data-sh-undo]'), toast: $('[data-sh-toast]'),
-        download: $('[data-sh-download]'), bar: $('[data-sh-bar]'), listEl: $('[data-sh-list]'),
+        download: $('[data-sh-download]'), bar: $('[data-sh-bar]'), listEl: $('[data-sh-list]'), send: $('[data-sh-send]'),
+        skip: $('[data-sh-skip]'), prev: $('[data-sh-prev]'),
     };
     let index = Math.min(cfg.position, total);
     let image = null;
-    let pendingConfirm = false;
+    let dismissed = false; // "No, try again" hides the question until the app is opened again
 
     const guest = () => list[index];
     const values = (g) => ({ ...cfg.values, guest_name: g.name, invitation_url: g.url ?? '' });
@@ -325,19 +326,25 @@ function initSession(main) {
         main.querySelectorAll('a[data-sh-action="sms"]').forEach((a) => { a.href = smsUrl(g.phone, smsText); });
         els.counter.textContent = counterText(text);
     };
+    // One state drives the screen: not opened yet -> big Send button; opened -> "Did you send it?";
+    // confirmed -> done (moves on automatically). Survives a reload: the server remembers "opened".
     const drawState = () => {
         const g = guest();
+        const asking = g.state === 'initiated' && !dismissed && !g.unavailable;
         els.state.hidden = !g.state;
         els.state.className = `sh-state is-pill ${({ confirmed: 'ok', initiated: 'warn', skipped: 'muted' })[g.state] ?? ''}`;
         els.state.textContent = g.state ? i18n.state[g.state] : '';
+        els.confirm.hidden = !asking;
+        els.send.classList.toggle('is-quiet', asking || g.state === 'confirmed');
+        els.send.querySelectorAll('[data-sh-send-label]').forEach((l) => { l.textContent = g.state ? i18n.send_again : i18n.send; });
         els.undo.hidden = g.state !== 'confirmed';
-        els.confirm.hidden = !(pendingConfirm && g.state !== 'confirmed');
+        els.skip.textContent = g.state === 'confirmed' ? els.skip.dataset.next : els.skip.dataset.skip;
         counts();
     };
 
     function show(i) {
         index = Math.max(0, Math.min(total, i));
-        pendingConfirm = false;
+        dismissed = false;
         image = null;
         save({ action: 'move', position: index }).catch(() => {});
         if (index >= total) { finishView(); return; }
@@ -376,7 +383,7 @@ function initSession(main) {
         updateLinks();
         drawState();
         drawList();
-        $('[data-sh-prev]').disabled = index === 0;
+        els.prev.disabled = index === 0;
         // Prepare the card image now so "Share card image" can run inside the tap.
         if (!g.unavailable && navigator.canShare) {
             const wanted = g.id;
@@ -391,9 +398,10 @@ function initSession(main) {
         els.recipient.hidden = true;
         els.nav.hidden = true;
         els.done.hidden = false;
+        const c = counts();
+        $('[data-sh-none]').hidden = c.confirmed > 0;
         const left = list.map((g, i) => ({ g, i })).filter(({ g }) => !g.state || g.state === 'initiated');
-        const wrap = $('[data-sh-left]');
-        wrap.hidden = left.length === 0;
+        $('[data-sh-left]').hidden = left.length === 0;
         $('[data-sh-left-list]').replaceChildren(...left.map(({ g, i }) => {
             const li = document.createElement('li');
             const button = document.createElement('button');
@@ -404,7 +412,6 @@ function initSession(main) {
             li.append(button);
             return li;
         }));
-        counts();
         drawList();
         $('#sh-done-title').setAttribute('tabindex', '-1');
         $('#sh-done-title').focus();
@@ -414,10 +421,11 @@ function initSession(main) {
     const initiated = (channel) => {
         const g = guest();
         if (!g || g.unavailable) return;
-        pendingConfirm = true;
+        dismissed = false;
         if (g.state !== 'confirmed') g.state = 'initiated';
         drawState();
         drawList();
+        // keepalive: the request completes even though the app opens and this page goes away.
         save({ action: 'initiated', guest_id: g.id, channel, position: index }, true).catch(() => {});
     };
 
@@ -431,7 +439,7 @@ function initSession(main) {
             if (channel === 'share') {
                 if (await shareText(els.text.value, els.toast)) initiated('share');
             } else {
-                initiated(channel); // the link itself opens the app; we do not block it
+                initiated(channel); // the link itself opens WhatsApp / Messages in this tab
             }
         } else if (target.matches('[data-sh-copy]')) {
             const ok = await copy(target.dataset.shCopy === 'link' ? g.url : els.text.value);
@@ -443,21 +451,19 @@ function initSession(main) {
     els.text.addEventListener('input', updateLinks);
     $('[data-sh-sent]').addEventListener('click', async () => {
         const g = guest();
-        pendingConfirm = false;
         try {
             const result = await save({ action: 'confirmed', guest_id: g.id, channel: cfg.channel, position: index + 1 });
             setState(result.state);
-            setTimeout(() => show(index + 1), 350);
+            setTimeout(() => show(index + 1), 400);
         } catch { drawState(); }
     });
-    $('[data-sh-notyet]').addEventListener('click', () => { pendingConfirm = false; drawState(); });
+    $('[data-sh-notyet]').addEventListener('click', () => { dismissed = true; drawState(); els.send.querySelector('[data-sh-action]:not([hidden])')?.focus(); });
     els.undo.addEventListener('click', async () => {
         const g = guest();
         try { const result = await save({ action: 'unconfirm', guest_id: g.id, channel: cfg.channel }); setState(result.state); } catch { /* toast shown */ }
     });
-    $('[data-sh-prev]').addEventListener('click', () => show(index - 1));
-    $('[data-sh-next-guest]').addEventListener('click', () => show(index + 1));
-    $('[data-sh-skip]').addEventListener('click', async () => {
+    els.prev.addEventListener('click', () => show(index - 1));
+    els.skip.addEventListener('click', async () => {
         const g = guest();
         if (g && g.state !== 'confirmed') {
             try { const result = await save({ action: 'skipped', guest_id: g.id, channel: cfg.channel, position: index + 1 }); g.state = result.state; } catch { return; }
@@ -492,13 +498,10 @@ function initSession(main) {
         });
     }
 
-    // Coming back from WhatsApp / Messages: ask whether it was sent.
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && pendingConfirm && guest()?.state !== 'confirmed') {
-            els.confirm.hidden = false;
-            $('[data-sh-sent]').focus({ preventScroll: false });
-        }
-    });
+    // Back from WhatsApp / Messages (tab restored from memory): ask straight away.
+    const ask = () => { if (guest()?.state === 'initiated' && !dismissed) { drawState(); $('[data-sh-sent]')?.focus({ preventScroll: true }); } };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ask(); });
+    window.addEventListener('pageshow', ask);
 
     show(index);
 }
@@ -512,7 +515,7 @@ function initGuest(main) {
     const confirmBox = main.querySelector('[data-sh-confirm]');
     const statePill = main.querySelector('[data-sh-state]');
     let image = null;
-    let channel = null;
+    let channel = cfg.last_channel || null;
 
     const updateLinks = () => {
         main.querySelectorAll('a[data-sh-action="whatsapp"]').forEach((a) => { a.href = whatsappUrl(cfg.phone, editor.body.value); });
@@ -523,18 +526,21 @@ function initGuest(main) {
     editorRoot.addEventListener('sh:change', updateLinks);
     updateLinks();
     main.querySelector('[data-sh-confirm-q]').textContent = fill(i18n.did_send, { __NAME__: cfg.name });
+    // Opened earlier but not confirmed (e.g. the page reloaded after WhatsApp): ask now.
+    if (cfg.state === 'initiated') confirmBox.hidden = false;
     if (navigator.canShare) loadImage(cfg.card, safeName(cfg.name)).then((file) => { image = file; }).catch(() => {});
 
     const record = (action) => post(cfg.routes.record, { guest_id: cfg.guest, channel: channel ?? 'whatsapp', action, template: editor.select?.value ?? null }, action === 'initiated')
         .then((result) => {
             if (result.state && statePill) {
+                cfg.state = result.state;
                 statePill.textContent = i18n.state[result.state] ?? result.state;
                 statePill.className = `is-pill ${({ confirmed: 'ok', initiated: 'warn', skipped: 'muted' })[result.state] ?? 'muted'}`;
             }
             return result;
         })
         .catch(() => toast(toastEl, i18n.save_failed));
-    const opened = (used) => { channel = used; confirmBox.hidden = false; record('initiated'); };
+    const opened = (used) => { channel = used; cfg.state = 'initiated'; confirmBox.hidden = false; record('initiated'); };
 
     main.addEventListener('click', async (event) => {
         const target = event.target.closest('[data-sh-action], [data-sh-copy], [data-sh-share-image]');
@@ -549,7 +555,7 @@ function initGuest(main) {
             opened('share');
         }
     });
-    main.querySelector('[data-sh-sent]').addEventListener('click', () => { confirmBox.hidden = true; record('confirmed'); });
+    main.querySelector('[data-sh-sent]').addEventListener('click', () => { confirmBox.hidden = true; record('confirmed'); toast(toastEl, i18n.thanks); });
     main.querySelector('[data-sh-notyet]').addEventListener('click', () => { confirmBox.hidden = true; });
 }
 

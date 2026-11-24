@@ -19,15 +19,13 @@
         <h1 id="sh-heading" class="is-heading">{{ $t('title') }}</h1>
         <p class="is-intro">{{ $t('hub.intro') }}</p>
 
+        @if ($errors->any())
+            <p class="sh-note is-bad" role="alert">{{ $errors->first() }}</p>
+        @endif
         @if ($readOnly)
             <p class="sh-note is-warn" role="status">{{ $t('hub.read_only') }}</p>
         @endif
 
-        <dl class="sh-stats" aria-label="{{ $t('title') }}">
-            @foreach (['guests', 'with_phone', 'cards', 'not_shared', 'initiated', 'confirmed', 'awaiting'] as $key)
-                <div class="sh-stat {{ $statTone[$key] ?? '' }}"><dt>{{ $t('hub.stats.'.$key) }}</dt><dd>{{ number_format($stats[$key]) }}</dd></div>
-            @endforeach
-        </dl>
 
         @if ($stats['guests'] === 0)
             <section class="sh-empty">
@@ -42,6 +40,37 @@
                 <a class="cu-button cu-button-primary" href="{{ route('customer.events.invitation.guests', $ev + ['invite' => 'not_generated']) }}">{{ $t('hub.no_cards_action') }}</a>
             </section>
         @endif
+
+
+        @unless ($readOnly)
+            {{-- One tap: everyone not sent yet who has a phone and a card, standard message. --}}
+            <section class="sh-start" aria-labelledby="sh-start">
+                <div>
+                    <h2 id="sh-start">{{ $t('hub.quick_title') }}</h2>
+                    <p>{{ $ready > 0 ? trans_choice('customer_share.hub.quick_text', $ready, ['count' => $ready], $language) : $t('hub.quick_none') }}</p>
+                </div>
+                @if ($ready > 0)
+                    <div class="sh-start-actions">
+                        @foreach (['whatsapp', 'sms'] as $channel)
+                            <form method="POST" action="{{ route('customer.events.share.sessions.store', $ev) }}">
+                                @csrf
+                                <input type="hidden" name="audience" value="not_shared">
+                                <input type="hidden" name="with_phone" value="1">
+                                <input type="hidden" name="skip_done" value="1">
+                                <input type="hidden" name="channel" value="{{ $channel }}">
+                                <input type="hidden" name="template" value="default_{{ $channel }}">
+                                <input type="hidden" name="message" value="{{ __('customer_share.defaults.'.$channel.'.body', [], $language) }}">
+                                <button type="submit" @class(['cu-button', 'sh-big', 'cu-button-primary sh-wa' => $channel === 'whatsapp', 'cu-button-ghost' => $channel === 'sms'])>
+                                    @if ($channel === 'whatsapp')<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2m0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9m4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3"/></svg>@endif
+                                    {{ $t('session.send_'.$channel) }}
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                @endif
+                <a class="sh-start-options" href="{{ route('customer.events.share.create', $ev) }}">{{ $t('hub.quick_options') }}</a>
+            </section>
+        @endunless
 
         @if ($sessions !== [])
             <section class="cu-panel" aria-labelledby="sh-continue">
@@ -63,21 +92,11 @@
             </section>
         @endif
 
-        @unless ($readOnly)
-            <section class="sh-start" aria-labelledby="sh-start">
-                <div>
-                    <h2 id="sh-start">{{ $t('hub.start') }}</h2>
-                    <p>{{ $t('hub.start_text') }}</p>
-                </div>
-                <div class="sh-start-actions">
-                    <a class="cu-button cu-button-primary sh-wa" href="{{ route('customer.events.share.create', $ev + ['channel' => 'whatsapp']) }}">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2m0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9m4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3"/></svg>
-                        {{ $t('channels.whatsapp') }}
-                    </a>
-                    <a class="cu-button cu-button-ghost" href="{{ route('customer.events.share.create', $ev + ['channel' => 'sms']) }}">{{ $t('channels.sms') }}</a>
-                </div>
-            </section>
-        @endunless
+        <dl class="sh-stats sh-stats-4" aria-label="{{ $t('title') }}">
+            @foreach (['guests', 'cards', 'confirmed', 'awaiting'] as $key)
+                <div class="sh-stat {{ $statTone[$key] ?? '' }}"><dt>{{ $t('hub.stats.'.$key) }}</dt><dd>{{ number_format($stats[$key]) }}</dd></div>
+            @endforeach
+        </dl>
 
         <nav class="sh-links" aria-label="{{ $t('title') }}">
             <a href="{{ route('customer.events.invitation.guests', $ev) }}"><strong>{{ $t('hub.guests') }}</strong><small>{{ $t('hub.guests_text') }}</small></a>

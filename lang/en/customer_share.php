@@ -39,6 +39,10 @@ return [
     ],
 
     'hub' => [
+        'quick_title' => 'Send invitations',
+        'quick_text' => '{1} Sends to 1 guest who has not received the invitation yet. You confirm each one.|[2,*] Goes through the :count guests who have not received the invitation yet, one by one. You confirm each one.',
+        'quick_none' => 'Everyone with a phone number and a card has been sent the invitation. Use the options to send again or to other guests.',
+        'quick_options' => 'Choose guests or edit the message',
         'intro' => 'Send each guest their personal QR invitation from your own WhatsApp or SMS. No paid messaging service is needed.',
         'stats' => [
             'guests' => 'Guests', 'with_phone' => 'With phone number', 'cards' => 'Invitations ready',
@@ -75,7 +79,7 @@ return [
         'steps' => ['guests' => 'Guests', 'channel' => 'Channel', 'message' => 'Message'],
         'who' => 'Who should receive the invitation?',
         'audience' => [
-            'not_shared' => ['Not shared yet', 'Guests you have not shared with (or skipped).'],
+            'not_shared' => ['Not sent yet', 'Everyone you have not confirmed as sent.'],
             'all' => ['All guests', 'Everyone on the list.'],
             'pass' => ['By pass type', 'Only the pass types you choose.'],
             'selection' => ['My selection', ':count guests selected on the Guests page.'],
@@ -114,6 +118,24 @@ return [
     ],
 
     'session' => [
+        'title_whatsapp' => 'Sending on WhatsApp',
+        'title_sms' => 'Sending by SMS',
+        'title_share' => 'Sharing',
+        'send_whatsapp' => 'Send on WhatsApp',
+        'send_sms' => 'Send SMS',
+        'send_share' => 'Share invitation',
+        'send_again_whatsapp' => 'Open WhatsApp again',
+        'send_again_sms' => 'Open SMS again',
+        'send_again_share' => 'Share again',
+        'send_help_whatsapp' => 'WhatsApp opens with the message ready. Press Send in WhatsApp, then come back here.',
+        'send_help_sms' => 'Messages opens with the text ready. Press Send there, then come back here.',
+        'send_help_share' => 'Your phone\'s share menu opens. Pick the chat and send, then come back here.',
+        'send_help_guest' => 'The app opens with the message ready. Press Send there, then come back here.',
+        'more_options' => 'More options: message, card, copy, download',
+        'back' => 'Back',
+        'next_plain' => 'Next',
+        'thanks' => 'Saved. Thank you!',
+        'done_none' => 'You have not confirmed any invitation as sent. Tap "Back to the list" and use the Send button for each guest.',
         'title' => 'Sharing',
         'of' => 'Guest :n of :total',
         'phone' => 'Phone',
@@ -131,9 +153,9 @@ return [
         'next' => 'Next guest',
         'skip' => 'Skip',
         'did_send' => 'Did you send it to :name?',
-        'did_send_text' => 'Only tap “I sent it” after pressing Send in WhatsApp or Messages.',
-        'sent' => 'I sent it',
-        'not_sent' => 'Not yet',
+        'did_send_text' => 'Tap “Yes” only after you pressed Send in WhatsApp or Messages.',
+        'sent' => 'Yes, I sent it',
+        'not_sent' => 'No, try again',
         'undo' => 'Undo “sent”',
         'edit' => 'Edit this message',
         'edit_all' => 'Change the message for everyone',
@@ -143,7 +165,7 @@ return [
         'pause' => 'Pause',
         'paused_note' => 'Your progress is saved. Continue any time from Share invitations.',
         'progress' => [
-            'total' => 'Guests', 'initiated' => 'Opened', 'confirmed' => 'Sent (by you)', 'skipped' => 'Skipped', 'remaining' => 'Remaining',
+            'total' => 'Guests', 'initiated' => 'Opened', 'confirmed' => 'Sent', 'skipped' => 'Skipped', 'remaining' => 'Left',
         ],
         'state' => [
             'initiated' => 'Opened — not confirmed',

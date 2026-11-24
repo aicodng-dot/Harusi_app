@@ -61,11 +61,14 @@ class CustomerShareController extends Controller
             'skipped' => $count('skipped'),
         ];
         $stats['awaiting'] = $stats['guests'] - $stats['confirmed'];
+        // Who the one-tap "Send" would include: not confirmed yet, with a phone and a card.
+        $ready = count(array_filter($active, fn ($g) => $g['phone'] && $g['card'] && ($statuses[$g['id']]['status'] ?? null) !== 'confirmed'));
 
         return response()->view('reference_ui.customer_share_hub', [
             'language' => $language,
             'event' => $full,
             'stats' => $stats,
+            'ready' => $ready,
             'sessions' => $this->openSessions((int) $full->id, (int) $user->getKey()),
             'readOnly' => $row->status !== Event::STATUS_ACTIVE,
         ])->withHeaders($this->privateEventHeaders());
@@ -137,7 +140,8 @@ class CustomerShareController extends Controller
             $share = $statuses[$g['id']]['status'] ?? null;
             $in = match ($data['audience']) {
                 'all' => true,
-                'not_shared' => $share === null || $share === 'skipped',
+                // "Not sent yet" = not confirmed as sent (opened-but-unconfirmed guests are included again).
+                'not_shared' => $share !== 'confirmed',
                 'pass' => in_array($g['pass_type'], $data['pass'] ?? [], true),
                 'selection' => in_array($g['id'], $selection, true),
             };
@@ -164,13 +168,9 @@ class CustomerShareController extends Controller
         }
 
         $id = DB::transaction(function () use ($full, $user, $data, $templateId, $message, $recipients): int {
-            // Keep the list of unfinished runs short: the oldest ones are closed (their history stays).
-            $open = DB::table('invitation_share_sessions')->where('event_id', $full->id)->where('user_id', $user->getKey())
-                ->whereIn('status', ['active', 'paused'])->orderByDesc('last_activity_at')->orderByDesc('id')->pluck('id');
-            if ($open->count() >= self::MAX_OPEN_SESSIONS) {
-                DB::table('invitation_share_sessions')->whereIn('id', $open->slice(self::MAX_OPEN_SESSIONS - 1)->all())
-                    ->update(['status' => 'closed', 'updated_at' => now()]);
-            }
+            // One run at a time: starting a new one closes earlier unfinished runs (their history stays).
+            DB::table('invitation_share_sessions')->where('event_id', $full->id)->where('user_id', $user->getKey())
+                ->whereIn('status', ['active', 'paused'])->update(['status' => 'closed', 'updated_at' => now()]);
 
             return (int) DB::table('invitation_share_sessions')->insertGetId([
                 'event_id' => $full->id, 'user_id' => $user->getKey(), 'channel' => $data['channel'], 'template_id' => $templateId,

@@ -39,6 +39,10 @@ return [
     ],
 
     'hub' => [
+        'quick_title' => 'Tuma mialiko',
+        'quick_text' => '{1} Inamtumia mgeni 1 ambaye bado hajapokea mwaliko. Unathibitisha kila mmoja.|[2,*] Inawapitia wageni :count ambao bado hawajapokea mwaliko, mmoja mmoja. Unathibitisha kila mmoja.',
+        'quick_none' => 'Kila mwenye namba ya simu na kadi ameshatumiwa mwaliko. Tumia chaguo kutuma tena au kwa wageni wengine.',
+        'quick_options' => 'Chagua wageni au hariri ujumbe',
         'intro' => 'Mtumie kila mgeni mwaliko wake binafsi wenye QR kupitia WhatsApp au SMS yako mwenyewe. Hakuna huduma ya ujumbe ya kulipia inayohitajika.',
         'stats' => [
             'guests' => 'Wageni', 'with_phone' => 'Wenye namba ya simu', 'cards' => 'Mialiko tayari',
@@ -75,7 +79,7 @@ return [
         'steps' => ['guests' => 'Wageni', 'channel' => 'Njia', 'message' => 'Ujumbe'],
         'who' => 'Nani apokee mwaliko?',
         'audience' => [
-            'not_shared' => ['Bado hawajatumiwa', 'Wageni ambao hujawatumia (au uliowaruka).'],
+            'not_shared' => ['Bado hawajatumiwa', 'Wote ambao hujathibitisha kuwatumia.'],
             'all' => ['Wageni wote', 'Kila mtu kwenye orodha.'],
             'pass' => ['Kwa aina ya pasi', 'Aina za pasi utakazochagua tu.'],
             'selection' => ['Niliowachagua', 'Wageni :count waliochaguliwa kwenye ukurasa wa Wageni.'],
@@ -114,6 +118,24 @@ return [
     ],
 
     'session' => [
+        'title_whatsapp' => 'Kutuma kwa WhatsApp',
+        'title_sms' => 'Kutuma kwa SMS',
+        'title_share' => 'Kushiriki',
+        'send_whatsapp' => 'Tuma kwa WhatsApp',
+        'send_sms' => 'Tuma SMS',
+        'send_share' => 'Shiriki mwaliko',
+        'send_again_whatsapp' => 'Fungua WhatsApp tena',
+        'send_again_sms' => 'Fungua SMS tena',
+        'send_again_share' => 'Shiriki tena',
+        'send_help_whatsapp' => 'WhatsApp itafunguka ikiwa na ujumbe tayari. Bonyeza Tuma ndani ya WhatsApp, kisha rudi hapa.',
+        'send_help_sms' => 'Programu ya Ujumbe itafunguka ikiwa na maandishi tayari. Bonyeza Tuma, kisha rudi hapa.',
+        'send_help_share' => 'Menyu ya kushiriki ya simu itafunguka. Chagua mazungumzo na utume, kisha rudi hapa.',
+        'send_help_guest' => 'Programu itafunguka ikiwa na ujumbe tayari. Bonyeza Tuma huko, kisha rudi hapa.',
+        'more_options' => 'Chaguo zaidi: ujumbe, kadi, nakili, pakua',
+        'back' => 'Rudi',
+        'next_plain' => 'Endelea',
+        'thanks' => 'Imehifadhiwa. Asante!',
+        'done_none' => 'Hujathibitisha mwaliko wowote kuwa umetumwa. Gusa "Rudi kwenye orodha" na utumie kitufe cha Tuma kwa kila mgeni.',
         'title' => 'Kutuma',
         'of' => 'Mgeni :n kati ya :total',
         'phone' => 'Simu',
@@ -131,9 +153,9 @@ return [
         'next' => 'Mgeni anayefuata',
         'skip' => 'Ruka',
         'did_send' => 'Umemtumia :name?',
-        'did_send_text' => 'Gusa “Nimetuma” baada tu ya kubonyeza Tuma ndani ya WhatsApp au Ujumbe.',
-        'sent' => 'Nimetuma',
-        'not_sent' => 'Bado',
+        'did_send_text' => 'Gusa “Ndiyo” baada tu ya kubonyeza Tuma ndani ya WhatsApp au Ujumbe.',
+        'sent' => 'Ndiyo, nimetuma',
+        'not_sent' => 'Hapana, jaribu tena',
         'undo' => 'Ondoa “nimetuma”',
         'edit' => 'Hariri ujumbe huu',
         'edit_all' => 'Badilisha ujumbe kwa wote',
@@ -143,7 +165,7 @@ return [
         'pause' => 'Sitisha',
         'paused_note' => 'Maendeleo yako yamehifadhiwa. Endelea wakati wowote kutoka Tuma mialiko.',
         'progress' => [
-            'total' => 'Wageni', 'initiated' => 'Imefunguliwa', 'confirmed' => 'Umetuma', 'skipped' => 'Imerukwa', 'remaining' => 'Waliobaki',
+            'total' => 'Wageni', 'initiated' => 'Imefunguliwa', 'confirmed' => 'Wametumiwa', 'skipped' => 'Wamerukwa', 'remaining' => 'Wamebaki',
         ],
         'state' => [
             'initiated' => 'Imefunguliwa — haijathibitishwa',

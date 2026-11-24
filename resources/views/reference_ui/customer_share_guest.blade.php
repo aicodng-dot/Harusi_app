@@ -20,6 +20,7 @@
         'max' => ShareMessage::MAX_LENGTH,
         'csrf' => csrf_token(),
         'routes' => ['record' => route('customer.events.share.record', $ev)],
+        'state' => $overall['status'] ?? null,
         'i18n' => [
             'did_send' => $t('session.did_send', ['name' => '__NAME__']),
             'copied' => $t('js.copied'),
@@ -27,6 +28,7 @@
             'share_unsupported' => $t('js.share_unsupported'),
             'image_unsupported' => $t('js.image_unsupported'),
             'save_failed' => $t('js.save_failed'),
+            'thanks' => $t('session.thanks'),
             'chars' => $t('js.chars', ['count' => '__COUNT__']),
             'sms_parts' => $t('js.sms_parts', ['count' => '__COUNT__']),
             'sms_long' => $t('js.sms_long'),
@@ -71,42 +73,50 @@
                 <a class="cu-button cu-button-primary" href="{{ route('customer.events.invitation.guest', $ev + ['guest' => $guest->id]) }}">{{ $t('guest.open_card') }}</a>
             </section>
         @else
-            <div class="sh-layout">
-                @if ($canShare)
-                    <div class="sh-actions">
-                        <div class="sh-send sh-send-2">
-                            <a class="cu-button cu-button-primary sh-big sh-wa" target="_blank" rel="noopener noreferrer" href="{{ ShareMessage::whatsappUrl($phone, $message) }}" data-sh-action="whatsapp">{{ $t('session.open_whatsapp') }}</a>
-                            <a class="cu-button cu-button-ghost sh-big" href="{{ ShareMessage::smsUrl($phone, ShareMessage::render($templates['default_sms']['body'], $values)) }}" data-sh-action="sms">{{ $t('session.open_sms') }}</a>
+            @if ($canShare)
+                <div class="sh-confirm sh-confirm-big" data-sh-confirm hidden role="group" aria-labelledby="sh-confirm-q">
+                    <p id="sh-confirm-q"><strong data-sh-confirm-q></strong><small>{{ $t('session.did_send_text') }}</small></p>
+                    <div>
+                        <button type="button" class="cu-button cu-button-primary" data-sh-sent>{{ $t('session.sent') }}</button>
+                        <button type="button" class="cu-button cu-button-ghost" data-sh-notyet>{{ $t('session.not_sent') }}</button>
+                    </div>
+                </div>
+                <div class="sh-send sh-send-stack">
+                    <a class="cu-button cu-button-primary sh-big sh-wa" href="{{ ShareMessage::whatsappUrl($phone, $message) }}" data-sh-action="whatsapp">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2m0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9m4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3"/></svg>
+                        {{ $t('session.send_whatsapp') }}
+                    </a>
+                    <a class="cu-button cu-button-ghost sh-big" href="{{ ShareMessage::smsUrl($phone, ShareMessage::render($templates['default_sms']['body'], $values)) }}" data-sh-action="sms">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+                        {{ $t('session.send_sms') }}
+                    </a>
+                    <p class="sh-send-help">{{ $t('session.send_help_guest') }}</p>
+                </div>
+            @endif
+            <details class="cu-details sh-more-options" @unless ($canShare) open @endunless>
+                <summary>{{ $t('session.more_options') }}</summary>
+                <div class="sh-layout">
+                    <figure class="sh-card">
+                        <img src="{{ $cardUrl }}" alt="{{ $t('public.card_alt', ['name' => $guest->name]) }}" decoding="async" loading="lazy">
+                        @if ($link['url'])<figcaption><a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $t('session.preview_link') }}</a></figcaption>@endif
+                    </figure>
+                    @if ($canShare)
+                        <div class="sh-message">
+                            @include('reference_ui.partials.share_message_editor', ['templateKey' => $templateKey, 'message' => $message, 'name' => 'message', 'previewName' => $guest->name, 'hidePreview' => true, 'hideInsert' => true, 'rendered' => true, 'label' => $t('guest.message')])
                         </div>
-                        <div class="sh-confirm" data-sh-confirm hidden role="group" aria-labelledby="sh-confirm-q">
-                            <p id="sh-confirm-q"><strong data-sh-confirm-q></strong><small>{{ $t('session.did_send_text') }}</small></p>
-                            <div>
-                                <button type="button" class="cu-button cu-button-primary" data-sh-sent>{{ $t('session.sent') }}</button>
-                                <button type="button" class="cu-button cu-button-ghost" data-sh-notyet>{{ $t('session.not_sent') }}</button>
-                            </div>
+                        <div class="sh-tools">
+                            <button type="button" class="ed-tool" data-sh-action="share">{{ $t('session.send_share') }}</button>
+                            <button type="button" class="ed-tool" data-sh-share-image>{{ $t('session.share_card') }}</button>
+                            <button type="button" class="ed-tool" data-sh-copy="message">{{ $t('session.copy_message') }}</button>
+                            <button type="button" class="ed-tool" data-sh-copy="link">{{ $t('session.copy_link') }}</button>
+                            <a class="ed-tool" href="{{ $cardUrl }}?download=1" download>{{ $t('session.download') }}</a>
                         </div>
-                    </div>
-                @endif
-                <figure class="sh-card">
-                    <img src="{{ $cardUrl }}" alt="{{ $t('public.card_alt', ['name' => $guest->name]) }}" decoding="async">
-                    @if ($link['url'])<figcaption><a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $t('session.preview_link') }}</a></figcaption>@endif
-                </figure>
-                @if ($canShare)
-                    <div class="sh-message">
-                        @include('reference_ui.partials.share_message_editor', ['templateKey' => $templateKey, 'message' => $message, 'name' => 'message', 'previewName' => $guest->name, 'hidePreview' => true, 'hideInsert' => true, 'rendered' => true, 'label' => $t('guest.message')])
-                    </div>
-                    <div class="sh-tools">
-                        <button type="button" class="ed-tool" data-sh-action="share">{{ $t('session.share') }}</button>
-                        <button type="button" class="ed-tool" data-sh-share-image>{{ $t('session.share_card') }}</button>
-                        <button type="button" class="ed-tool" data-sh-copy="message">{{ $t('session.copy_message') }}</button>
-                        <button type="button" class="ed-tool" data-sh-copy="link">{{ $t('session.copy_link') }}</button>
-                        <a class="ed-tool" href="{{ $cardUrl }}?download=1" download>{{ $t('session.download') }}</a>
-                    </div>
-                    <p class="sh-toast" data-sh-toast role="status" aria-live="polite" hidden></p>
-                @else
-                    <div class="sh-tools"><a class="ed-tool" href="{{ $cardUrl }}?download=1" download>{{ $t('session.download') }}</a></div>
-                @endif
-            </div>
+                    @else
+                        <div class="sh-tools"><a class="ed-tool" href="{{ $cardUrl }}?download=1" download>{{ $t('session.download') }}</a></div>
+                    @endif
+                </div>
+            </details>
+            <p class="sh-toast" data-sh-toast role="status" aria-live="polite" hidden></p>
         @endif
 
         <section class="cu-panel" aria-labelledby="sh-hist">
