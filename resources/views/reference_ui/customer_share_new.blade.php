@@ -19,6 +19,7 @@
             'start_plain' => $t('wizard.start_plain'),
             'chars' => $t('js.chars', ['count' => '__COUNT__']),
             'sms_parts' => $t('js.sms_parts', ['count' => '__COUNT__']),
+            'sms_long' => $t('js.sms_long'),
             'no_card' => $t('wizard.no_card_note', ['count' => '__COUNT__']),
             'problems' => __('customer_share.problems', ['max' => \App\Services\Sharing\ShareMessage::MAX_LENGTH], $language),
         ],

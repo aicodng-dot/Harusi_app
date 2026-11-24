@@ -96,6 +96,12 @@ class InvitationSharingTest extends TestCase
         $this->assertStringContainsString(rawurlencode($url), $html, 'the personal invitation link is inside the message');
         $this->assertStringContainsString(rawurlencode('Neema & Baraka'), $html);
         $this->assertStringContainsString('sms:+255712000214?&body=Habari%20Asha%20Mrema', $html);
+        // SMS uses the short SMS text in plain GSM characters, so phones send a normal SMS (not MMS).
+        preg_match('/sms:\+255712000214\?&body=([^"]+)/', $html, $sms);
+        $body = rawurldecode($sms[1]);
+        $this->assertStringContainsString('Mwaliko na kuthibitisha kuhudhuria', $body);
+        $this->assertFalse(\App\Services\Sharing\ShareMessage::segments($body)['unicode']);
+        $this->assertLessThanOrEqual(2, \App\Services\Sharing\ShareMessage::segments($body)['segments']);
         // The guest list shows a Share action for the guest.
         $this->actingAs($this->f['owner'])->get(route('customer.events.invitation.guests', ['event' => 101]))
             ->assertSee(route('customer.events.share.guest', ['event' => 101, 'guest' => $guest->id]), false);

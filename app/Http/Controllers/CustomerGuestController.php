@@ -116,13 +116,7 @@ class CustomerGuestController extends Controller
         $skipped = count($reviewed) - count($created);
         $source = $request->input('source') === 'single' ? 'single' : 'list';
         $this->studio->activity((int) $row->id, (int) $user->getKey(), 'guests_added', null, ['guests' => count($created), 'skipped' => $skipped, 'source' => $source]);
-        $notice = trans_choice('customer_guests.imported', count($created), ['count' => count($created)], $language);
-        if ($skipped > 0) {
-            $notice .= ' '.trans_choice('customer_guests.bulk.skipped', $skipped, ['count' => $skipped], $language);
-        }
-        $target = $source === 'single' ? 'customer.events.guests.create' : 'customer.events.invitation.guests';
-
-        return redirect()->route($target, ['event' => $row->id])->with('guest_notice', $notice);
+        return $this->finished($request, $row, $created, $skipped, $language);
     }
 
     public function store(Request $request, string $event, WorkspaceAccess $access): Response|RedirectResponse
@@ -143,9 +137,58 @@ class CustomerGuestController extends Controller
             return $this->form($row, $language, $input, ['locked'], null, 409);
         }
         $this->studio->activity((int) $row->id, (int) $user->getKey(), 'guest_added', (int) $guest->id);
-        $target = $request->boolean('again') ? 'customer.events.guests.create' : 'customer.events.invitation.guests';
+        if ($request->boolean('again')) {
+            return redirect()->route('customer.events.guests.create', ['event' => $row->id])->with('guest_notice', __('customer_guests.added', ['name' => $guest->name], $language));
+        }
 
-        return redirect()->route($target, ['event' => $row->id])->with('guest_notice', __('customer_guests.added', ['name' => $guest->name], $language));
+        return $this->finished($request, $row, [$guest], 0, $language);
+    }
+
+    /**
+     * "Guests added" confirmation: what was saved and one clear next step (create the new guests'
+     * cards here, then share). The ids come from this browser session only and are re-checked
+     * against the authorized event; without them the customer goes to the guest list.
+     */
+    public function added(Request $request, string $event, WorkspaceAccess $access): Response|RedirectResponse
+    {
+        [, $row, $language] = $this->context($request, $event, $access);
+        $done = $request->session()->get('guests_added.'.$row->id);
+        if (! is_array($done)) {
+            return redirect()->route('customer.events.invitation.guests', ['event' => $row->id]);
+        }
+        $ids = DB::table('guests')->where('event_id', $row->id)->whereIn('id', array_slice(array_map('intval', (array) ($done['ids'] ?? [])), 0, CustomerGuests::IMPORT_MAX_ROWS))
+            ->where('status', '!=', Guest::STATUS_CANCELLED)->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $full = $this->studio->event((int) $row->id);
+        $design = $this->studio->design($full, $language);
+        ['spec' => $spec] = $this->studio->spec($full, $design['doc']);
+        $states = $ids === [] ? [] : $this->studio->cardStates($full, $ids, $spec);
+        $needCards = array_values(array_filter($ids, fn ($id) => ($states[$id]['state'] ?? 'none') !== 'current'));
+
+        return response()->view('reference_ui.customer_guests_added', [
+            'language' => $language,
+            'event' => $full,
+            'added' => count($ids),
+            'skipped' => (int) ($done['skipped'] ?? 0),
+            'names' => DB::table('guests')->whereIn('id', array_slice($ids, 0, 5))->orderBy('id')->pluck('name')->all(),
+            'needCards' => $needCards,
+            'total' => DB::table('guests')->where('event_id', $row->id)->where('status', '!=', Guest::STATUS_CANCELLED)->count(),
+            'readOnly' => $row->status !== Event::STATUS_ACTIVE,
+        ])->withHeaders($this->privateEventHeaders());
+    }
+
+    /** After any successful save: remember what was added (this session only) and show the confirmation. */
+    private function finished(Request $request, object $row, array $created, int $skipped, string $language): RedirectResponse
+    {
+        $request->session()->put('guests_added.'.$row->id, [
+            'ids' => array_map(fn ($guest) => (int) $guest->id, $created),
+            'skipped' => max(0, $skipped),
+        ]);
+        $notice = trans_choice('customer_guests.imported', count($created), ['count' => count($created)], $language);
+        if ($skipped > 0) {
+            $notice .= ' '.trans_choice('customer_guests.bulk.skipped', $skipped, ['count' => $skipped], $language);
+        }
+
+        return redirect()->route('customer.events.guests.added', ['event' => $row->id])->with('guest_notice', $notice);
     }
 
     public function import(Request $request, string $event, WorkspaceAccess $access): Response
@@ -209,8 +252,7 @@ class CustomerGuestController extends Controller
         }
         $this->studio->activity((int) $row->id, (int) $user->getKey(), 'guests_imported', null, ['guests' => count($created)]);
 
-        return redirect()->route('customer.events.invitation.guests', ['event' => $row->id])
-            ->with('guest_notice', trans_choice('customer_guests.imported', count($created), ['count' => count($created)], $language));
+        return $this->finished($request, $row, $created, count($pending['rows']) - count($created), $language);
     }
 
     public function edit(Request $request, string $event, string $guest, WorkspaceAccess $access): Response

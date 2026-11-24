@@ -59,7 +59,7 @@ class CustomerGuestEntryTest extends TestCase
 
         $rows = array_map(fn ($n) => ['name' => $n, 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1'], $names);
         $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows_json' => json_encode($rows), 'action' => 'save', 'source' => 'list'])
-            ->assertRedirect(route('customer.events.invitation.guests', ['event' => 101]))->assertSessionHas('guest_notice');
+            ->assertRedirect(route('customer.events.guests.added', ['event' => 101]))->assertSessionHas('guest_notice');
 
         $created = Guest::query()->where('event_id', 101)->whereIn('name', $names)->get();
         $this->assertCount(100, $created);
@@ -140,13 +140,33 @@ class CustomerGuestEntryTest extends TestCase
         $this->assertSame(['Neema', 'Zawadi'], array_column(array_slice($this->eventGuests(), 3), 'name'));
     }
 
-    public function test_single_form_returns_to_the_add_page_for_more_guests(): void
+    public function test_typed_guests_lead_to_the_guests_added_screen_with_clear_next_steps(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('invitations');
         $f = $this->invitationFixture();
         $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), [
             'source' => 'single', 'action' => 'save',
             'rows' => [['name' => 'Typed One', 'phone_number' => '0713 000 111', 'pass_type' => 'double', 'allowed_entries' => '2'], ['name' => '', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1']],
-        ])->assertRedirect(route('customer.events.guests.create', ['event' => 101]));
+        ])->assertRedirect(route('customer.events.guests.added', ['event' => 101]));
+        $typed = Guest::query()->where('event_id', 101)->where('name', 'Typed One')->firstOrFail();
+
+        $done = $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101, 'lang' => 'en']))->assertOk();
+        $done->assertSee('1 guest added')->assertSee('Typed One')->assertSee('Create their invitation cards')->assertSee('Create 1 card')
+            ->assertSee(route('customer.events.guests.create', ['event' => 101]), false)
+            ->assertSee(route('customer.events.invitation.guests', ['event' => 101]), false)
+            ->assertSee(route('customer.events.share', ['event' => 101]), false)
+            ->assertSee(route('customer.events.dashboard', ['event' => 101]), false)
+            ->assertSee('class="cs-tabs"', false);
+        $this->assertSame([$typed->id], $done->viewData('needCards'));
+        // After the cards exist, the next step is sharing.
+        $this->actingAs($f['owner'])->postJson(route('customer.events.invitation.generate', ['event' => 101]), ['guests' => [$typed->id]])->assertOk();
+        $this->assertSame([], $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101]))->viewData('needCards'));
+        // The screen only lists this browser's own additions and only within the authorized event.
+        $this->actingAs($f['foreign'])->get(route('customer.events.guests.added', ['event' => 101]))->assertNotFound();
+        $this->actingAs($f['owner'])->withSession(['guests_added.101' => ['ids' => [$f['foreignGuest']->id], 'skipped' => 0]])
+            ->get(route('customer.events.guests.added', ['event' => 101]))->assertOk()->assertDontSee('Foreign Guest');
+        $this->flushSession();
+        $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101]))->assertRedirect(route('customer.events.invitation.guests', ['event' => 101]));
         $this->assertSame(['Typed One', '+255713000111', 'double', 2], array_values($this->eventGuests()[3]));
         $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['source' => 'single', 'rows' => [['name' => '', 'phone_number' => '']]])->assertStatus(422);
     }

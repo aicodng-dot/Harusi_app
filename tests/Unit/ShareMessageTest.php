@@ -55,6 +55,17 @@ class ShareMessageTest extends TestCase
         $this->assertSame('sms:?&body=Hi', ShareMessage::smsUrl('', 'Hi'));
     }
 
+    public function test_sms_text_is_plain_so_phones_send_a_normal_sms_not_mms(): void
+    {
+        $text = "Habari Şükrü! Mwaliko \u{2014} tafadhali \u{201C}jibu\u{201D} \u{2026} \u{1F389} https://x.test/i/abc";
+        $safe = ShareMessage::smsSafe($text);
+        $this->assertSame('Habari Sükrü! Mwaliko - tafadhali "jibu" ... https://x.test/i/abc', $safe);
+        $this->assertFalse(ShareMessage::segments($safe)['unicode']);
+        $this->assertTrue(ShareMessage::segments($text)['unicode'], 'the original would be a Unicode (MMS-prone) message');
+        $this->assertSame('sms:+255712345678?&body='.rawurlencode('A - B'), ShareMessage::smsUrl('255712345678', "A \u{2014} B"));
+        $this->assertSame("Line 1\nLine 2 {}[]~", ShareMessage::smsSafe("Line 1\nLine 2 {}[]~"), 'GSM extension characters and new lines are kept');
+    }
+
     public function test_sms_segments_follow_gsm_and_unicode_limits(): void
     {
         $this->assertSame(['characters' => 160, 'segments' => 1, 'unicode' => false], ShareMessage::segments(str_repeat('a', 160)));

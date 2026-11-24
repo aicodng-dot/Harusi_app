@@ -2,6 +2,13 @@
 
 Updated 2026-11-24 (Africa/Dar_es_Salaam). Read with [architecture](ARCHITECTURE.md), [API](API_CONTRACT.md) and [database conventions](DATABASE_CONVENTIONS.md).
 
+## Follow-ups — 2026-11-24 (after-add navigation, plain SMS)
+
+- **"Guests added" screen** (`customer.events.guests.added`, GET): every successful add (typed rows, pasted list, contacts, Excel/CSV confirm, the one-guest form without "add another") now lands on a confirmation with the count, the first names, skipped duplicates and one next step: **Create N cards** (runs the existing `invitation.generate` endpoint in batches with a progress bar, then turns into **Share invitations**), plus rows for add more / guest list / share / card design / event home. The ids come only from this browser session and are re-checked against the authorized event; without them the screen redirects to the guest list. Previously the customer landed on "Choose Recipients" with one small notice and no next step.
+- **Tab bar fix:** the generic `.is-primary` button style from `invitation_studio.css` painted the whole raised "+ Add" tab and hid its label on pages that load that stylesheet; reset inside `.cs-tabs`.
+- **SMS stays SMS:** `ShareMessage::smsSafe` (mirrored in JS) converts typographic punctuation to ASCII, removes accents outside GSM 03.38 and drops emoji before building `sms:` links, so one character no longer turns the text into Unicode (70 characters per part) that phones split and send as MMS. The SMS button always uses the short SMS template unless the customer wrote their own text; the counter warns above 3 parts. Default messages no longer contain an em dash.
+- **Evidence:** `CustomerGuestEntryTest` (confirmation, next step, isolation, session-only ids), `ShareMessageTest` (plain SMS), `InvitationSharingTest` (guest-page SMS link is the SMS template, GSM-only, ≤ 2 parts); headless Edge at 390 and 360px on the sandbox: paste 2 names → save → "2 guests added" → Create 2 cards → "Cards are ready" → Share; no overflow or console errors. Route total 175.
+
 ## RSVP — 2026-11-24 (P19-UX-02 / P19-UX-04 scope, on the Sharing Center link)
 
 **Status: COMPLETE (SOURCE LEVEL), migration applied to the local database after a backup.** Implements [RSVP and guest tickets](RSVP_AND_GUEST_TICKETS.md) on the existing `/i/{key}` personal link, with these decisions (owner-configurable per event):

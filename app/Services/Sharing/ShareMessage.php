@@ -157,7 +157,38 @@ class ShareMessage
     /** Native SMS composer link. "?&body=" is understood by both Android and iOS messaging apps. */
     public static function smsUrl(string $digits, string $text): string
     {
-        return 'sms:'.($digits === '' ? '' : '+'.$digits).'?&body='.rawurlencode($text);
+        return 'sms:'.($digits === '' ? '' : '+'.$digits).'?&body='.rawurlencode(self::smsSafe($text));
+    }
+
+    /** Typographic characters that silently turn an SMS into Unicode (70 characters per part). */
+    private const SMS_REPLACE = [
+        '—' => '-', '–' => '-', '‒' => '-', '−' => '-', '‘' => "'", '’' => "'", '‚' => "'", '′' => "'", '“' => '"', '”' => '"', '„' => '"',
+        '«' => '"', '»' => '"', '…' => '...', '•' => '-', '·' => '-', "\u{00A0}" => ' ', "\u{202F}" => ' ', "\u{200B}" => '',
+    ];
+
+    /**
+     * Plain SMS text (GSM 03.38 only). One non-GSM character (an em dash, a curly quote, an emoji)
+     * makes the whole message Unicode: 70 characters per part instead of 160, so it splits into many
+     * parts and many phones then send it as a multimedia message (MMS). Smart punctuation becomes
+     * ASCII, accents are removed when the letter is not in the GSM set, anything else is dropped.
+     */
+    public static function smsSafe(string $text): string
+    {
+        $text = strtr($text, self::SMS_REPLACE);
+        $out = '';
+        foreach (mb_str_split($text) as $char) {
+            if (str_contains(self::GSM, $char) || str_contains(self::GSM_EXTENDED, $char)) {
+                $out .= $char;
+
+                continue;
+            }
+            $base = class_exists(\Normalizer::class) ? (string) preg_replace('/\p{Mn}+/u', '', (string) \Normalizer::normalize($char, \Normalizer::FORM_D)) : '';
+            if ($base !== '' && str_contains(self::GSM, $base)) {
+                $out .= $base;
+            }
+        }
+
+        return trim((string) preg_replace('/[ \t]{2,}/', ' ', $out));
     }
 
     /**

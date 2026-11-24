@@ -96,6 +96,7 @@ Route::prefix('/customer/events/{event}/guests')->whereNumber('event')->name('cu
         Route::post('/add', [CustomerGuestController::class, 'store'])->middleware('throttle:60,1')->name('.store');
         Route::post('/add/review', [CustomerGuestController::class, 'review'])->middleware('throttle:60,1')->name('.review');
         Route::post('/add/bulk', [CustomerGuestController::class, 'bulk'])->middleware('throttle:30,1')->name('.bulk');
+        Route::get('/added', [CustomerGuestController::class, 'added'])->name('.added');
         Route::post('/bulk-delete', [CustomerGuestController::class, 'bulkDestroy'])->middleware('throttle:10,1')->name('.bulk_destroy');
         Route::get('/import', [CustomerGuestController::class, 'import'])->name('.import');
         Route::post('/import', [CustomerGuestController::class, 'preview'])->middleware('throttle:20,1')->name('.import.preview');

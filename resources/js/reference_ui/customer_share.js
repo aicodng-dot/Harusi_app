@@ -57,7 +57,20 @@ export function segments(text) {
 }
 
 export const whatsappUrl = (digits, text) => `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-export const smsUrl = (digits, text) => `sms:${digits ? `+${digits}` : ''}?&body=${encodeURIComponent(text)}`;
+// Plain SMS text (mirrors ShareMessage::smsSafe): one em dash, curly quote or emoji makes the whole
+// SMS Unicode (70 characters per part), so phones split it into many parts and often send it as MMS.
+const SMS_REPLACE = { '—': '-', '–': '-', '‒': '-', '−': '-', '‘': "'", '’': "'", '‚': "'", '′': "'", '“': '"', '”': '"', '„': '"', '«': '"', '»': '"', '…': '...', '•': '-', '·': '-', '\u00A0': ' ', '\u202F': ' ', '\u200B': '' };
+export function smsSafe(text) {
+    let out = '';
+    for (const ch of String(text)) {
+        const c = SMS_REPLACE[ch] ?? ch;
+        if ([...c].every((x) => GSM.includes(x) || GSM_EXT.includes(x))) { out += c; continue; }
+        const base = c.normalize('NFD').replace(/\p{Mn}+/gu, '');
+        if (base !== '' && [...base].every((x) => GSM.includes(x))) out += base;
+    }
+    return out.replace(/[ \t]{2,}/g, ' ').trim();
+}
+export const smsUrl = (digits, text) => `sms:${digits ? `+${digits}` : ''}?&body=${encodeURIComponent(smsSafe(text))}`;
 
 const fill = (template, map) => Object.entries(map).reduce((s, [k, v]) => s.split(k).join(String(v)), String(template ?? ''));
 const problemText = (keys) => keys.map((k) => String(i18n.problems?.[k] ?? k).replace(':max', cfg?.max ?? '')).join(' ');
@@ -102,8 +115,9 @@ async function post(url, data, keepalive = false) {
 }
 
 function counterText(text) {
-    const s = segments(text);
-    return `${fill(i18n.chars, { __COUNT__: s.characters })} · ${fill(i18n.sms_parts, { __COUNT__: s.segments })}`;
+    const s = segments(smsSafe(text));
+    const parts = `${fill(i18n.chars, { __COUNT__: s.characters })} · ${fill(i18n.sms_parts, { __COUNT__: s.segments })}`;
+    return s.segments > 3 && i18n.sms_long ? `${parts} · ${i18n.sms_long}` : parts;
 }
 
 // Native share sheet (Web Share API). Always called straight from a tap.
@@ -146,7 +160,7 @@ function initEditor(root, getValues) {
         const text = rendered ? body.value : render(body.value, getValues());
         if (preview) preview.textContent = text;
         if (counter) counter.textContent = counterText(text);
-        if (unicode) unicode.hidden = !segments(text).unicode;
+        if (unicode) unicode.hidden = !segments(smsSafe(text)).unicode;
         if (problemEl && !rendered) {
             const list = problems(body.value, cfg.max);
             problemEl.hidden = list.length === 0;
@@ -307,7 +321,8 @@ function initSession(main) {
         if (!g) return;
         const text = els.text.value;
         main.querySelectorAll('a[data-sh-action="whatsapp"]').forEach((a) => { a.href = whatsappUrl(g.phone, text); });
-        main.querySelectorAll('a[data-sh-action="sms"]').forEach((a) => { a.href = smsUrl(g.phone, text); });
+        const smsText = cfg.channel === 'sms' || !cfg.sms_template ? text : render(cfg.sms_template, values(g));
+        main.querySelectorAll('a[data-sh-action="sms"]').forEach((a) => { a.href = smsUrl(g.phone, smsText); });
         els.counter.textContent = counterText(text);
     };
     const drawState = () => {
@@ -501,7 +516,9 @@ function initGuest(main) {
 
     const updateLinks = () => {
         main.querySelectorAll('a[data-sh-action="whatsapp"]').forEach((a) => { a.href = whatsappUrl(cfg.phone, editor.body.value); });
-        main.querySelectorAll('a[data-sh-action="sms"]').forEach((a) => { a.href = smsUrl(cfg.phone, editor.body.value); });
+        const smsText = editor.isEdited() || (editor.select && editor.select.value !== 'default_whatsapp')
+            ? editor.body.value : render(cfg.templates.default_sms.body, cfg.values);
+        main.querySelectorAll('a[data-sh-action="sms"]').forEach((a) => { a.href = smsUrl(cfg.phone, smsText); });
     };
     editorRoot.addEventListener('sh:change', updateLinks);
     updateLinks();

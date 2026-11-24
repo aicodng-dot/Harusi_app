@@ -14,7 +14,7 @@ return [
     'defaults' => [
         'whatsapp' => [
             'name' => 'Mwaliko wa WhatsApp',
-            'body' => "Habari {{guest_name}}!\n\nUnakaribishwa kwa furaha kwenye {{event_name}}.\n\nTarehe: {{event_date}}\nMuda: {{event_time}}\nMahali: {{venue}}\n\nMwaliko wako binafsi wenye QR uko hapa — tafadhali tujulishe pia kama utahudhuria:\n{{invitation_url}}\n\nTafadhali onyesha QR yako mlangoni.\n\nTunatarajia kusherehekea pamoja nawe!",
+            'body' => "Habari {{guest_name}}!\n\nUnakaribishwa kwa furaha kwenye {{event_name}}.\n\nTarehe: {{event_date}}\nMuda: {{event_time}}\nMahali: {{venue}}\n\nMwaliko wako binafsi wenye QR uko hapa. Tafadhali tujulishe pia kama utahudhuria:\n{{invitation_url}}\n\nTafadhali onyesha QR yako mlangoni.\n\nTunatarajia kusherehekea pamoja nawe!",
         ],
         'sms' => [
             'name' => 'Mwaliko wa SMS',
@@ -101,7 +101,7 @@ return [
         'preview' => 'Mfano kwa :name',
         'counter' => 'Herufi :count',
         'sms_parts' => 'SMS :count',
-        'unicode' => 'Herufi maalum (emoji au alama) zinafanya kila SMS iwe fupi zaidi.',
+        'unicode' => 'Herufi maalum (emoji, baadhi ya alama) zinaondolewa kwenye SMS ili ibaki ujumbe wa kawaida.',
         'save_template' => 'Hifadhi ujumbe huu kama kiolezo',
         'template_name' => 'Jina la kiolezo',
         'next' => 'Endelea',
@@ -225,6 +225,7 @@ return [
         'save_failed' => 'Imeshindwa kuhifadhi maendeleo. Kagua mtandao kisha jaribu tena.',
         'chars' => 'Herufi :count',
         'sms_parts' => 'SMS :count',
+        'sms_long' => 'ndefu: baadhi ya simu zitaituma kama MMS. Tumia kiolezo cha SMS au ifupishe.',
     ],
 
     'public' => [

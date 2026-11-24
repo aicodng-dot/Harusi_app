@@ -110,7 +110,9 @@ class CustomerWorkspaceCreationTest extends TestCase
             // Add Guests without a spreadsheet: parse-and-review, bulk save and the CSV template.
             'customer.events.guests.review' => 'throttle:60,1', 'customer.events.guests.bulk' => 'throttle:30,1', 'customer.events.guests.import.sample_csv' => null,
             // Guests page bulk delete (JSON, confirmed).
-            'customer.events.guests.bulk_destroy' => 'throttle:10,1'];
+            'customer.events.guests.bulk_destroy' => 'throttle:10,1',
+            // "Guests added" confirmation with next steps.
+            'customer.events.guests.added' => null];
         // Self-service: own profile, edit/delete own event, edit/delete own guest (method, throttle, numeric ids).
         $selfService = [
             'customer.profile' => [['GET', 'HEAD'], null, []], 'customer.profile.update' => [['PUT'], 'throttle:20,1', []],

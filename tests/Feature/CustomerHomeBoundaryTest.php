@@ -149,7 +149,7 @@ class CustomerHomeBoundaryTest extends TestCase
         $this->assertContains('signed', Route::getRoutes()->getByName('invitations.media')->gatherMiddleware());
         // Add/Import/Edit/Delete Guest + paste/review/bulk/CSV template/bulk delete: 13 customer routes behind auth + role:customer, numeric event id.
         $guests = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_starts_with((string) $route->getName(), 'customer.events.guests'));
-        $this->assertCount(13, $guests);
+        $this->assertCount(14, $guests);
         foreach ($guests as $route) {
             $this->assertContains('auth', $route->gatherMiddleware());
             $this->assertContains('role:customer', $route->gatherMiddleware());
@@ -173,7 +173,8 @@ class CustomerHomeBoundaryTest extends TestCase
         // + 13 sharing routes and 2 public invitation-link routes,
         // + 4 owner RSVP routes and the guest RSVP reply (throttle:rsvp, key-scoped).
         $this->assertContains('throttle:rsvp', Route::getRoutes()->getByName('invitations.public.rsvp')->gatherMiddleware());
-        $this->assertCount(174, Route::getRoutes());
+        // + the "Guests added" confirmation screen.
+        $this->assertCount(175, Route::getRoutes());
         $before = $this->snapshot(DB::connection());
 
         $this->get('/customer')->assertRedirect(route('login'));

@@ -14,7 +14,7 @@ return [
     'defaults' => [
         'whatsapp' => [
             'name' => 'WhatsApp invitation',
-            'body' => "Hello {{guest_name}}!\n\nYou are warmly invited to {{event_name}}.\n\nDate: {{event_date}}\nTime: {{event_time}}\nVenue: {{venue}}\n\nYour personal QR invitation is here — please also tell us if you will attend:\n{{invitation_url}}\n\nPlease show your QR invitation at the entrance.\n\nWe look forward to celebrating with you!",
+            'body' => "Hello {{guest_name}}!\n\nYou are warmly invited to {{event_name}}.\n\nDate: {{event_date}}\nTime: {{event_time}}\nVenue: {{venue}}\n\nYour personal QR invitation is here. Please also tell us if you will attend:\n{{invitation_url}}\n\nPlease show your QR invitation at the entrance.\n\nWe look forward to celebrating with you!",
         ],
         'sms' => [
             'name' => 'SMS invitation',
@@ -101,7 +101,7 @@ return [
         'preview' => 'Preview for :name',
         'counter' => ':count characters',
         'sms_parts' => ':count SMS',
-        'unicode' => 'Special characters (emoji or accents) make each SMS shorter.',
+        'unicode' => 'Special characters (emoji, some accents) are removed from SMS so it stays a normal text message.',
         'save_template' => 'Save this message as a template',
         'template_name' => 'Template name',
         'next' => 'Continue',
@@ -225,6 +225,7 @@ return [
         'save_failed' => 'Could not save your progress. Check your connection and try again.',
         'chars' => ':count characters',
         'sms_parts' => ':count SMS',
+        'sms_long' => 'long: some phones send this as MMS. Use the SMS template or shorten it.',
     ],
 
     'public' => [

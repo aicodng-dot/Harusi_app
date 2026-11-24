@@ -25,7 +25,7 @@
     // Which tab / sidebar item is current.
     $csActive = match (true) {
         $csIn(['customer.events.dashboard', 'customer.events.setup']) => 'home',
-        $csIn(['customer.events.guests.create', 'customer.events.guests.store', 'customer.events.guests.review', 'customer.events.guests.bulk'])
+        $csIn(['customer.events.guests.create', 'customer.events.guests.store', 'customer.events.guests.review', 'customer.events.guests.bulk', 'customer.events.guests.added'])
             || $csStarts('customer.events.guests.import') => 'add',
         $csIn(['customer.events.invitation.guests', 'customer.events.invitation.guest']) || $csStarts('customer.events.guests.') => 'guests',
         $csStarts('customer.events.template') || $csIn(['customer.events.invitation', 'customer.events.invitation.save']) => 'card',
@@ -50,7 +50,7 @@
         $csEventId === 0 => route('customer.home'),
         $csActive === 'home' && $csName === 'customer.events.dashboard' => route('customer.home'),
         $csIn(['customer.events.guests.review', 'customer.events.guests.bulk']) || $csStarts('customer.events.guests.import') => route('customer.events.guests.create', ['event' => $csEventId]),
-        $csIn(['customer.events.invitation.guest', 'customer.events.guests.edit', 'customer.events.guests.update', 'customer.events.share.guest']) => route('customer.events.invitation.guests', ['event' => $csEventId]),
+        $csIn(['customer.events.invitation.guest', 'customer.events.guests.edit', 'customer.events.guests.update', 'customer.events.share.guest', 'customer.events.guests.added']) => route('customer.events.invitation.guests', ['event' => $csEventId]),
         $csStarts('customer.events.share.') => route('customer.events.share', ['event' => $csEventId]),
         $csIn(['customer.events.invitation', 'customer.events.invitation.save']) => route('customer.events.template', ['event' => $csEventId]),
         default => route('customer.events.dashboard', ['event' => $csEventId]),

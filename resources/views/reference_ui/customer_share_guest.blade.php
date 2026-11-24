@@ -29,6 +29,7 @@
             'save_failed' => $t('js.save_failed'),
             'chars' => $t('js.chars', ['count' => '__COUNT__']),
             'sms_parts' => $t('js.sms_parts', ['count' => '__COUNT__']),
+            'sms_long' => $t('js.sms_long'),
             'state' => __('customer_share.statuses', [], $language),
             'problems' => __('customer_share.problems', [], $language),
         ],
@@ -75,7 +76,7 @@
                     <div class="sh-actions">
                         <div class="sh-send sh-send-2">
                             <a class="cu-button cu-button-primary sh-big sh-wa" target="_blank" rel="noopener noreferrer" href="{{ ShareMessage::whatsappUrl($phone, $message) }}" data-sh-action="whatsapp">{{ $t('session.open_whatsapp') }}</a>
-                            <a class="cu-button cu-button-ghost sh-big" href="{{ ShareMessage::smsUrl($phone, $message) }}" data-sh-action="sms">{{ $t('session.open_sms') }}</a>
+                            <a class="cu-button cu-button-ghost sh-big" href="{{ ShareMessage::smsUrl($phone, ShareMessage::render($templates['default_sms']['body'], $values)) }}" data-sh-action="sms">{{ $t('session.open_sms') }}</a>
                         </div>
                         <div class="sh-confirm" data-sh-confirm hidden role="group" aria-labelledby="sh-confirm-q">
                             <p id="sh-confirm-q"><strong data-sh-confirm-q></strong><small>{{ $t('session.did_send_text') }}</small></p>
