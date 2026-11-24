@@ -285,6 +285,15 @@ function initSession(main) {
     let index = Math.min(cfg.position, total);
     let image = null;
     let dismissed = false; // "No, try again" hides the question until the app is opened again
+    const options = main.querySelector('.sx-options');
+    // Prepare the card image so "Share card image" can run inside the tap.
+    const prefetch = () => {
+        const g = guest();
+        if (!g || g.unavailable || !navigator.canShare || image) return;
+        const wanted = g.id;
+        loadImage(g.card, safeName(g.name)).then((file) => { if (guest()?.id === wanted) image = file; }).catch(() => { image = null; });
+    };
+    options?.addEventListener('toggle', () => { if (options.open) prefetch(); });
 
     const guest = () => list[index];
     const values = (g) => ({ ...cfg.values, guest_name: g.name, invitation_url: g.url ?? '' });
@@ -331,11 +340,12 @@ function initSession(main) {
     const drawState = () => {
         const g = guest();
         const asking = g.state === 'initiated' && !dismissed && !g.unavailable;
-        els.state.hidden = !g.state;
+        els.state.hidden = !g.state || asking;
         els.state.className = `sh-state is-pill ${({ confirmed: 'ok', initiated: 'warn', skipped: 'muted' })[g.state] ?? ''}`;
         els.state.textContent = g.state ? i18n.state[g.state] : '';
         els.confirm.hidden = !asking;
-        els.send.classList.toggle('is-quiet', asking || g.state === 'confirmed');
+        els.send.hidden = asking;
+        els.send.classList.toggle('is-quiet', g.state === 'confirmed');
         els.send.querySelectorAll('[data-sh-send-label]').forEach((l) => { l.textContent = g.state ? i18n.send_again : i18n.send; });
         els.undo.hidden = g.state !== 'confirmed';
         els.skip.textContent = g.state === 'confirmed' ? els.skip.dataset.next : els.skip.dataset.skip;
@@ -351,13 +361,13 @@ function initSession(main) {
         els.recipient.hidden = false;
         els.done.hidden = true;
         els.nav.hidden = false;
+        main.querySelector('.sx-options')?.toggleAttribute('hidden', false);
         const g = guest();
         els.of.textContent = fill(i18n.of, { __N__: index + 1, __TOTAL__: total });
         els.name.textContent = g.name;
         els.initials.textContent = g.initials.replace(' & ', '');
-        els.initials.className = `rc-avatar t${g.id % 4}`;
-        els.pass.textContent = g.pass;
-        els.phone.textContent = g.phone_display || '—';
+        els.initials.className = `rc-avatar sx-avatar t${g.id % 4}`;
+        els.phone.textContent = [g.phone_display || '', g.pass].filter(Boolean).join(' · ');
         els.nophone.hidden = g.phone !== '' || cfg.channel === 'share';
         els.nophone.textContent = cfg.channel === 'sms' ? i18n.no_phone_sms : i18n.no_phone;
         els.unavailable.hidden = !g.unavailable;
@@ -384,11 +394,8 @@ function initSession(main) {
         drawState();
         drawList();
         els.prev.disabled = index === 0;
-        // Prepare the card image now so "Share card image" can run inside the tap.
-        if (!g.unavailable && navigator.canShare) {
-            const wanted = g.id;
-            loadImage(g.card, safeName(g.name)).then((file) => { if (guest()?.id === wanted) image = file; }).catch(() => { image = null; });
-        }
+        // The card image is only fetched when "Options" is opened (saves mobile data).
+        if (options?.open) prefetch();
         els.name.setAttribute('tabindex', '-1');
         els.name.focus({ preventScroll: true });
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -398,7 +405,9 @@ function initSession(main) {
         els.recipient.hidden = true;
         els.nav.hidden = true;
         els.done.hidden = false;
+        main.querySelector('.sx-options')?.toggleAttribute('hidden', true);
         const c = counts();
+        $('[data-sh-done-text]').textContent = fill(i18n.done_sent[Math.min(c.confirmed, 2)], { __COUNT__: c.confirmed.toLocaleString() });
         $('[data-sh-none]').hidden = c.confirmed > 0;
         const left = list.map((g, i) => ({ g, i })).filter(({ g }) => !g.state || g.state === 'initiated');
         $('[data-sh-left]').hidden = left.length === 0;
@@ -449,13 +458,15 @@ function initSession(main) {
         }
     });
     els.text.addEventListener('input', updateLinks);
-    $('[data-sh-sent]').addEventListener('click', async () => {
+    // Instant: move on at once and save in the background (kept even if the page goes away).
+    $('[data-sh-sent]').addEventListener('click', () => {
         const g = guest();
-        try {
-            const result = await save({ action: 'confirmed', guest_id: g.id, channel: cfg.channel, position: index + 1 });
-            setState(result.state);
-            setTimeout(() => show(index + 1), 400);
-        } catch { drawState(); }
+        const before = g.state;
+        g.state = 'confirmed';
+        save({ action: 'confirmed', guest_id: g.id, channel: cfg.channel, position: index + 1 }, true)
+            .then((result) => { g.state = result.state ?? 'confirmed'; drawList(); counts(); })
+            .catch(() => { g.state = before; drawList(); counts(); });
+        show(index + 1);
     });
     $('[data-sh-notyet]').addEventListener('click', () => { dismissed = true; drawState(); els.send.querySelector('[data-sh-action]:not([hidden])')?.focus(); });
     els.undo.addEventListener('click', async () => {
@@ -463,10 +474,14 @@ function initSession(main) {
         try { const result = await save({ action: 'unconfirm', guest_id: g.id, channel: cfg.channel }); setState(result.state); } catch { /* toast shown */ }
     });
     els.prev.addEventListener('click', () => show(index - 1));
-    els.skip.addEventListener('click', async () => {
+    els.skip.addEventListener('click', () => {
         const g = guest();
         if (g && g.state !== 'confirmed') {
-            try { const result = await save({ action: 'skipped', guest_id: g.id, channel: cfg.channel, position: index + 1 }); g.state = result.state; } catch { return; }
+            const before = g.state;
+            g.state = 'skipped';
+            save({ action: 'skipped', guest_id: g.id, channel: cfg.channel, position: index + 1 }, true)
+                .then((result) => { g.state = result.state ?? 'skipped'; drawList(); counts(); })
+                .catch(() => { g.state = before; drawList(); counts(); });
         }
         show(index + 1);
     });
@@ -528,7 +543,11 @@ function initGuest(main) {
     main.querySelector('[data-sh-confirm-q]').textContent = fill(i18n.did_send, { __NAME__: cfg.name });
     // Opened earlier but not confirmed (e.g. the page reloaded after WhatsApp): ask now.
     if (cfg.state === 'initiated') confirmBox.hidden = false;
-    if (navigator.canShare) loadImage(cfg.card, safeName(cfg.name)).then((file) => { image = file; }).catch(() => {});
+    // Card image only when "Options" is opened (saves mobile data).
+    const more = main.querySelector('.sh-more-options');
+    more?.addEventListener('toggle', () => {
+        if (more.open && !image && navigator.canShare) loadImage(cfg.card, safeName(cfg.name)).then((file) => { image = file; }).catch(() => {});
+    });
 
     const record = (action) => post(cfg.routes.record, { guest_id: cfg.guest, channel: channel ?? 'whatsapp', action, template: editor.select?.value ?? null }, action === 'initiated')
         .then((result) => {

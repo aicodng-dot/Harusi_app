@@ -906,3 +906,59 @@ a.db-stat-link:hover { border-color: var(--cu-brand); }
 .sh-start-options { justify-self: start; color: #fff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 760px) { .sh-start { grid-template-columns: 1fr minmax(320px, auto); } .sh-start-options { grid-column: 1 / -1; } }
 .sh-stats-4 .sh-stat:last-child { grid-column: auto; }
+
+/* ----- Sending, minimal (sx-*): one guest, one button ------------------------------- */
+.sx-page .is-main { padding-top: 6px; }
+.sx-top { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0 0 8px; }
+.sx-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cu-surface-2); color: var(--cu-ink); cursor: pointer; }
+.sx-icon svg { width: 20px; height: 20px; }
+.sx-progress progress { display: block; width: 100%; height: 6px; accent-color: var(--cu-brand); }
+.sx-count { min-width: 52px; color: var(--cu-muted); font-size: 14px; font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+.sx-guest, .sx-done { display: grid; justify-items: center; gap: 6px; padding: 28px 4px 8px; text-align: center; }
+.sx-guest[hidden], .sx-done[hidden] { display: none; }
+.sx-avatar { width: 76px !important; height: 76px !important; font-size: 24px !important; }
+.sx-name { margin: 8px 0 0; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.sx-name:focus { outline: none; }
+.sx-phone { margin: 0; color: var(--cu-muted); font-size: 15px; }
+.sx-note { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--cu-radius-s); background: var(--cu-surface-2); color: #34423d; font-size: 13.5px; }
+.sx-note.is-warn { background: var(--cu-warn-soft); color: var(--cu-warn); }
+.sx-note.is-bad { background: var(--cu-bad-soft); color: var(--cu-bad); }
+.sx-send, .sx-ask { display: grid; gap: 10px; width: 100%; max-width: 420px; margin-top: 22px; }
+.sx-send[hidden], .sx-ask[hidden] { display: none; }
+.cu-button.sx-main { width: 100%; min-height: 58px; gap: 10px; border-radius: 16px; font-size: 17px; }
+.cu-button.sx-main svg { width: 22px; height: 22px; flex: none; }
+.sx-hint { margin: 2px 0 0; color: var(--cu-muted); font-size: 13.5px; text-align: center; }
+.sx-send.is-quiet .cu-button.sx-main { min-height: 50px; border: 1.5px solid var(--cu-line-strong); background: #fff; color: var(--cu-brand-ink); font-size: 15.5px; }
+.sx-send.is-quiet .sx-hint { display: none; }
+.sx-ask-q { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+.sx-text { min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--cu-brand-ink); font: 700 15px/1.2 var(--cu-font); cursor: pointer; }
+.sx-text:disabled { opacity: .35; cursor: default; }
+.sx-bottom { position: sticky; bottom: 0; z-index: 30; display: flex; justify-content: space-between; margin: 18px -4px 0; padding: 8px 4px max(8px, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgb(247 246 241 / 0%), var(--cu-bg) 30%); }
+.sx-bottom[hidden] { display: none; }
+.sx-skip { color: var(--cu-muted); }
+.sx-options { margin-top: 10px; }
+.sx-options > summary { width: max-content; margin: 0 auto; padding: 10px 14px; color: var(--cu-muted); font-size: 14px; font-weight: 700; list-style: none; cursor: pointer; }
+.sx-options > summary::-webkit-details-marker { display: none; }
+.sx-options > summary::after { content: " ▾"; }
+.sx-options[open] > summary::after { content: " ▴"; }
+.sx-options-body { padding: 6px 0 0; }
+.sx-options-body .sh-layout { margin-top: 0; }
+.sx-done .ga-check { margin-bottom: 4px; }
+.sx-left-title { margin: 10px 0 0; color: var(--cu-muted); font-size: 13.5px; font-weight: 700; }
+.sx-done .sh-list { width: 100%; max-width: 420px; }
+.sx-done .cu-button.sx-main { max-width: 420px; margin-top: 14px; }
+
+/* Share page (hub), minimal */
+.sx-hero { display: grid; justify-items: center; gap: 4px; margin-top: 10px; padding: 26px 18px 20px; border: 1px solid var(--cu-line); border-radius: var(--cu-radius-l); background: var(--cu-surface); box-shadow: var(--cu-shadow); text-align: center; }
+.sx-big { margin: 0; font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sx-big span { color: var(--cu-muted); font-size: 26px; font-weight: 700; }
+.sx-cap { margin: 4px 0 14px; color: var(--cu-muted); font-size: 15px; font-weight: 600; }
+.sx-hero > .cu-button.sx-main { max-width: 420px; }
+.sx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 440px; }
+.sx-pair form { display: contents; }
+.sx-pair-guest { max-width: none; margin-top: 18px; }
+.sx-line { display: flex; justify-content: center; gap: 22px; margin: 14px 0 0; color: var(--cu-muted); font-size: 14.5px; }
+.sx-line strong { color: var(--cu-ink); font-size: 16px; }
+.sx-foot { margin: 16px 0 0; color: var(--cu-muted); font-size: 13px; text-align: center; }
+.sh-who-page + .sx-ask, .sh-who-page ~ .sx-ask { margin-left: auto; margin-right: auto; }
+.sh-page .sx-ask { margin-left: auto; margin-right: auto; text-align: center; }

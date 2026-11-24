@@ -74,27 +74,28 @@
             </section>
         @else
             @if ($canShare)
-                <div class="sh-confirm sh-confirm-big" data-sh-confirm hidden role="group" aria-labelledby="sh-confirm-q">
-                    <p id="sh-confirm-q"><strong data-sh-confirm-q></strong><small>{{ $t('session.did_send_text') }}</small></p>
-                    <div>
-                        <button type="button" class="cu-button cu-button-primary" data-sh-sent>{{ $t('session.sent') }}</button>
-                        <button type="button" class="cu-button cu-button-ghost" data-sh-notyet>{{ $t('session.not_sent') }}</button>
-                    </div>
+                <div class="sx-ask" data-sh-confirm hidden role="group" aria-labelledby="sh-confirm-q">
+                    <p id="sh-confirm-q" class="sx-ask-q" data-sh-confirm-q></p>
+                    <button type="button" class="cu-button cu-button-primary sx-main" data-sh-sent>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                        {{ $t('session.sent') }}
+                    </button>
+                    <button type="button" class="sx-text" data-sh-notyet>{{ $t('session.not_sent') }}</button>
                 </div>
-                <div class="sh-send sh-send-stack">
-                    <a class="cu-button cu-button-primary sh-big sh-wa" href="{{ ShareMessage::whatsappUrl($phone, $message) }}" data-sh-action="whatsapp">
+                <div class="sh-send sx-pair sx-pair-guest">
+                    <a class="cu-button cu-button-primary sx-main sh-wa" href="{{ ShareMessage::whatsappUrl($phone, $message) }}" data-sh-action="whatsapp">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2m0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9m4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3"/></svg>
-                        {{ $t('session.send_whatsapp') }}
+                        {{ $t('channels.whatsapp') }}
                     </a>
-                    <a class="cu-button cu-button-ghost sh-big" href="{{ ShareMessage::smsUrl($phone, ShareMessage::render($templates['default_sms']['body'], $values)) }}" data-sh-action="sms">
+                    <a class="cu-button cu-button-ghost sx-main" href="{{ ShareMessage::smsUrl($phone, ShareMessage::render($templates['default_sms']['body'], $values)) }}" data-sh-action="sms">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
-                        {{ $t('session.send_sms') }}
+                        {{ $t('channels.sms') }}
                     </a>
-                    <p class="sh-send-help">{{ $t('session.send_help_guest') }}</p>
                 </div>
+                <p class="sx-hint">{{ $t('session.hint_guest') }}</p>
             @endif
             <details class="cu-details sh-more-options" @unless ($canShare) open @endunless>
-                <summary>{{ $t('session.more_options') }}</summary>
+                <summary>{{ $t('session.options') }}</summary>
                 <div class="sh-layout">
                     <figure class="sh-card">
                         <img src="{{ $cardUrl }}" alt="{{ $t('public.card_alt', ['name' => $guest->name]) }}" decoding="async" loading="lazy">
@@ -134,7 +135,7 @@
                     @endforeach
                 </ul>
             @endif
-            <p class="sh-note">{{ $t('honesty') }}</p>
+            <p class="sx-foot">{{ $t('hub.foot') }}</p>
         </section>
     </main>
 </div>

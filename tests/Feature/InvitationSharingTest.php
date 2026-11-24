@@ -62,7 +62,7 @@ class InvitationSharingTest extends TestCase
         $this->generate([$this->f['guests']['single']]);
         $page = $this->actingAs($this->f['owner'])->get(route('customer.events.share', ['event' => 101]))->assertOk();
         $this->assertSame(['guests' => 3, 'with_phone' => 3, 'cards' => 1, 'not_shared' => 3, 'initiated' => 0, 'confirmed' => 0, 'skipped' => 0, 'awaiting' => 3], $page->viewData('stats'));
-        $page->assertSee(__('customer_share.honesty', [], 'sw'))->assertDontSee('Delivered')->assertDontSee('Imefika');
+        $page->assertSee(__('customer_share.hub.foot', [], 'sw'))->assertDontSee('Delivered')->assertDontSee('Imefika');
 
         foreach ([
             route('customer.events.share', ['event' => 101]),
@@ -267,7 +267,7 @@ class InvitationSharingTest extends TestCase
 
         $hub = $this->actingAs($this->f['owner'])->get(route('customer.events.share', ['event' => 101, 'lang' => 'en']))->assertOk();
         $this->assertSame(2, $hub->viewData('ready'), 'opened-but-unconfirmed guests are still to send');
-        $hub->assertSee('Send on WhatsApp')->assertSee('Send SMS')->assertSee('name="audience" value="not_shared"', false);
+        $hub->assertSee('2')->assertSee('guests to send')->assertSee('WhatsApp')->assertSee('SMS')->assertSee('name="audience" value="not_shared"', false);
 
         $quick = ['audience' => 'not_shared', 'with_phone' => '1', 'skip_done' => '1', 'channel' => 'whatsapp', 'template' => 'default_whatsapp',
             'message' => __('customer_share.defaults.whatsapp.body', [], 'sw')];
@@ -276,7 +276,7 @@ class InvitationSharingTest extends TestCase
         $this->assertEqualsCanonicalizing([$g['single']->id, $g['double']->id], json_decode($first->recipient_ids, true));
 
         $page = $this->actingAs($this->f['owner'])->get(route('customer.events.share.sessions.show', ['event' => 101, 'session' => $first->id, 'lang' => 'en']))->assertOk();
-        $page->assertSee('Send on WhatsApp')->assertSee('Did you send it')->assertDontSee('data-sh-next-guest', false)->assertDontSee('target="_blank" rel="noopener noreferrer" data-sh-action', false);
+        $page->assertSee('Send on WhatsApp')->assertSee('Sent')->assertDontSee('data-sh-next-guest', false)->assertDontSee('target="_blank" rel="noopener noreferrer" data-sh-action', false);
 
         // Starting again closes the earlier unfinished run: the hub offers exactly one "Continue".
         $this->actingAs($this->f['owner'])->post(route('customer.events.share.sessions.store', ['event' => 101]), ['channel' => 'sms', 'template' => 'default_sms', 'message' => '{{guest_name}} {{invitation_url}}'] + $quick)->assertRedirect();
