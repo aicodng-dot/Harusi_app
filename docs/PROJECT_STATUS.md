@@ -2,7 +2,18 @@
 
 Additive UI task UI-REF-001 is COMPLETE as reference documentation only (2026-10-30), documenting all 39 approved PangaEvents references. Approved-design implementation and screen QA remain incomplete; Phase4 backend authorization is active. The latest completed source task is P4-047, verified at 2,579 tests / 46,472 assertions on 2026-11-11. [39-screen plan](REFERENCE_UI_IMPLEMENTATION.md).
 
-## CURRENT - 2026-11-24 (customer experience)
+## CURRENT - 2026-11-29 (fix list: sending, launch, dashboard, cards, support)
+
+- **Invitations in four steps:** Choose Design → Edit Card → Add Guests → Send. There is no separate "create cards" step: each guest's card is made automatically when it is sent, previewed or downloaded. "Continue Invitation" always opens the next unfinished step.
+- **Sending:** one big Send button per guest opens WhatsApp (also for numbers not saved in the phone) or Messages with the guest's personal link on its own line. Coming back to PangaEvents moves on to the next guest, with Undo for 6 seconds. Opening WhatsApp is not counted as sent — the customer confirms with "Did you send it?".
+- **Launch:** a new launch screen says "Weddings & Celebrations"; Sign in is the first page (Create account is a link). Shown once; later launches open Sign in.
+- **Dashboard and My Events:** invites, expected admissions, checked in, remaining, Single / Double / Special-Family passes and unused / partly used / fully used / cancelled passes per event.
+- **Cards:** "Kimapenzi" removed; larger previews; customers can upload their own finished design (any common image or a PDF, any size) and the guest name and QR are added automatically.
+- **Support number:** an optional support phone per event, shown to guests as "Need help?" (falls back to the organizer's phone).
+- **Speed:** cached template previews, compression and caching rules for Apache, one repeated database check removed. Production must not use `php artisan serve` — see the [deployment checklist](DEPLOYMENT_CPANEL.md#fix-list-release--2026-11-29).
+- **Testing:** full automated suite 3,058 tests passing (zero failures). Browser checks on a copy of the database at phone and computer size. Not checked on real phones or on the production server; the database migration has not been run on the real database. [Details](PROJECT_PLAN.md#fix-list--2026-11-27-to-2026-11-29-sending-launch-dashboard-cards-support-speed).
+
+## Previous - 2026-11-24 (customer experience)
 
 - **Adding guests no longer needs Excel.** A new Add Guests page offers: type guests (several rows, "Add another guest"), paste a list of names (one per line, e.g. from WhatsApp), paste names with phone / pass / number of people in any order, Excel/CSV upload, and picking phone contacts (Chrome on Android). Every method shows an editable review before anything is saved. A phone number is now optional.
 - **Excel/CSV import** accepts everyday column names, needs only a name column, offers Excel and CSV templates, and can send every row (including problem rows) to the editable review.

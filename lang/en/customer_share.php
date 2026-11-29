@@ -18,11 +18,14 @@ return [
         ],
         'sms' => [
             'name' => 'SMS invitation',
-            'body' => 'Hello {{guest_name}}! You are invited to {{event_name}} on {{event_date}} at {{venue}}. Invitation and RSVP: {{invitation_url}}',
+            'body' => "Hello {{guest_name}}! You are invited to {{event_name}} on {{event_date}} at {{venue}}.
+Your invitation and RSVP:
+{{invitation_url}}",
         ],
         'short' => [
             'name' => 'Short reminder',
-            'body' => '{{guest_name}}, here is your invitation to {{event_name}}: {{invitation_url}}',
+            'body' => "{{guest_name}}, here is your invitation to {{event_name}}:
+{{invitation_url}}",
         ],
     ],
     'placeholders' => [
@@ -125,9 +128,13 @@ return [
     ],
 
     'session' => [
+        'preparing' => 'Preparing card…',
+        'auto_sent' => 'Opened for :name',
+        'undo_short' => 'Undo',
+        'auto_next' => 'Go to the next guest automatically when I come back',
         'close' => 'Close',
-        'hint_whatsapp' => 'Press Send in WhatsApp, then come back.',
-        'hint_sms' => 'Press Send in Messages, then come back.',
+        'hint_whatsapp' => 'Press Send in WhatsApp, then come back. The next guest opens by itself.',
+        'hint_sms' => 'Press Send in Messages, then come back. The next guest opens by itself.',
         'hint_share' => 'Pick the chat and send, then come back.',
         'hint_guest' => 'Press Send in the app, then come back.',
         'options' => 'Options',
@@ -265,6 +272,9 @@ return [
     ],
 
     'public' => [
+        'help_title' => 'Need help?',
+        'help_body' => 'Call or message the event organizer.',
+        'help_call' => 'Call :phone',
         'title' => 'Your invitation',
         'dear' => 'Dear :name,',
         'invited' => 'you are invited to',

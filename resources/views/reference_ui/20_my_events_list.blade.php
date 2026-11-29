@@ -59,10 +59,6 @@
                 <p class="ev-alert ev-alert-status" role="status">{{ __('customer.'.$workspaceStatus, [], $language) }}</p>
             @endif
 
-            @if (! $loadError && is_array($overview ?? null) && $overview['events'] > 0)
-                @include('reference_ui.partials.customer_overview', ['overview' => $overview, 'focusEvent' => $events?->first()])
-            @endif
-
             @if ($loadError)
                 <section class="ev-state ev-state-error" role="alert" aria-labelledby="ev-error-title">
                     <span class="ev-state-icon is-error"><x-events-icon name="alert"/></span>
@@ -129,8 +125,16 @@
                                     ? __('event_type.types.'.$event->event_type, [], $language) : null;
                             @endphp
                             <li class="ev-card" data-event-id="{{ $event->id }}" data-status="{{ $state }}">
+                                @php
+                                    $coverArt = ['wedding' => 'Wedding', 'send_off' => 'Send_Off', 'kitchen_party' => 'Kitchen_Party', 'other' => 'Other_Celebration'][$event->event_type ?? ''] ?? null;
+                                    $ps = $passes[(int) $event->id] ?? \App\Services\Events\EventPassSummary::EMPTY;
+                                @endphp
                                 <div class="ev-cover" aria-hidden="true">
-                                    <img src="{{ asset('assets/pangaevents-mark.svg') }}" width="68" height="76" alt="" loading="lazy">
+                                    @if ($coverArt)
+                                        <img class="ev-cover-photo" src="{{ asset('assets/reference_ui/04_Choose_Event_Type/04_Choose_Event_Type_'.$coverArt.'.webp') }}" width="368" height="340" alt="" loading="lazy" decoding="async">
+                                    @else
+                                        <img src="{{ asset('assets/pangaevents-mark.svg') }}" width="68" height="76" alt="" loading="lazy">
+                                    @endif
                                     @if ($typeLabel)
                                         <span class="ev-cover-type">{{ $typeLabel }}</span>
                                     @endif
@@ -148,6 +152,16 @@
                                         <li @class(['is-missing' => blank($event->venue_name)])><x-events-icon name="pin"/><span>{{ filled($event->venue_name) ? $event->venue_name : $t('venue_missing') }}</span></li>
                                         <li><x-events-icon name="guests"/><span>{{ $choice('guests', (int) $event->guests_count) }}</span></li>
                                     </ul>
+                                    @if ($ps['all'] > 0)
+                                        <dl class="ev-sum">
+                                            <div><dt>{{ __('event_dashboard.summary.invites', [], $language) }}</dt><dd>{{ number_format($ps['invites']) }}</dd></div>
+                                            <div><dt>{{ __('event_dashboard.summary.expected', [], $language) }}</dt><dd>{{ number_format($ps['expected']) }}</dd></div>
+                                            <div><dt>{{ __('event_dashboard.summary.checked_in', [], $language) }}</dt><dd>{{ number_format($ps['checked_in']) }}</dd></div>
+                                            <div><dt>{{ __('event_dashboard.summary.remaining', [], $language) }}</dt><dd>{{ number_format($ps['remaining']) }}</dd></div>
+                                        </dl>
+                                        <span class="ev-sum-bar" role="img" aria-label="{{ __('event_dashboard.summary.percent', ['percent' => $ps['percent']], $language) }}"><span style="width: {{ $ps['percent'] }}%"></span></span>
+                                        <p class="ev-sum-pass">{{ __('my_events.pass_line', ['single' => number_format($ps['single']), 'double' => number_format($ps['double']), 'special' => number_format($ps['special']), 'cancelled' => number_format($ps['cancelled'])], $language) }}</p>
+                                    @endif
                                     @if ($multipleWorkspaces && filled($event->workspace_name))
                                         <p class="ev-workspace">{{ $t('workspace', ['name' => $event->workspace_name]) }}</p>
                                     @endif
@@ -194,6 +208,11 @@
                         @endif
                     </section>
                 @endif
+            @endif
+
+            {{-- Account totals, quick actions and recent activity come after the events themselves. --}}
+            @if (! $loadError && is_array($overview ?? null) && $overview['events'] > 0)
+                @include('reference_ui.partials.customer_overview', ['overview' => $overview, 'focusEvent' => $events?->first()])
             @endif
 
             <div class="ev-account">

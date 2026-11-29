@@ -272,12 +272,10 @@ if (configEl) {
         form.submit();
     });
 
-    document.querySelectorAll('[data-rc-download]').forEach((button) => button.addEventListener('click', () => {
-        const ids = selected();
-        if (ids.length === 0) {
-            notify(config.messages.selectFirst, 'warn');
-            return;
-        }
+    // Cards are made on demand: bring missing / out-of-date cards up to date (in batches, with progress)
+    // before the ZIP is built. Up-to-date cards are skipped by the server, so this is quick when nothing changed.
+    document.querySelectorAll('[data-rc-download]').forEach((button) => button.addEventListener('click', () => run(async (ids) => {
+        if (!config.readOnly) await batches(ids, config.routes.generate, config.messages.generating);
         const dl = document.getElementById('rc-download-form');
         dl.querySelectorAll('input[name="guests[]"], input[name="guest_ids"]').forEach((el) => el.remove());
         dl.querySelector('input[name="format"]').value = button.dataset.rcDownload;
@@ -287,7 +285,7 @@ if (configEl) {
         field.value = ids.slice(0, 2000).join(',');
         dl.append(field);
         dl.submit();
-    }));
+    })));
 
     refreshCount();
 }

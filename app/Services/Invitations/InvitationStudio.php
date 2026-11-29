@@ -108,7 +108,16 @@ class InvitationStudio
     public function switchTemplate(object $event, int $userId, string $template, string $language): void
     {
         ['doc' => $doc, 'saved' => $saved] = $this->design($event, $language);
-        if (! $saved || $doc['template'] === $template || ! InvitationTemplateCatalog::isValid($template)) {
+        if (! $saved || ! InvitationTemplateCatalog::isValid($template)) {
+            return;
+        }
+        if ($doc['template'] === $template) {
+            // Choosing a built-in design stops using an uploaded one.
+            if (! empty($doc['artwork']['id'])) {
+                $doc['artwork']['id'] = null;
+                $this->save($event, $userId, $doc, null);
+            }
+
             return;
         }
         $fresh = InvitationDesign::defaults($template, $event->event_type, $language);
@@ -122,7 +131,8 @@ class InvitationStudio
     /** @return array{spec: array, warnings: list<string>} */
     public function spec(object $event, array $doc): array
     {
-        return InvitationDesign::resolve($doc, $event, $this->photos->path((int) $event->id, $doc['photo']['id'] ?? null));
+        return InvitationDesign::resolve($doc, $event, $this->photos->path((int) $event->id, $doc['photo']['id'] ?? null),
+            $this->photos->path((int) $event->id, $doc['artwork']['id'] ?? null));
     }
 
     // ----- Rendering -------------------------------------------------------------

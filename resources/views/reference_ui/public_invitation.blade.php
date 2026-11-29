@@ -75,6 +75,16 @@
         </dl>
         <p class="pi-note">{{ $t('show_qr') }}@if ($rsvp) {{ $r('qr_note') }}@endif</p>
         <a class="cu-button cu-button-primary pi-download" href="{{ route('invitations.public.card', ['key' => $key, 'download' => 1]) }}" download="{{ $fileName }}">{{ $t('download') }}</a>
+        @if ($support)
+            <section class="pi-help" aria-labelledby="pi-help-title">
+                <h2 id="pi-help-title">{{ $t('help_title') }}</h2>
+                <p>{{ $t('help_body') }}</p>
+                <div class="pi-help-actions">
+                    <a class="cu-button cu-button-ghost" href="tel:{{ $support }}">{{ $t('help_call', ['phone' => $support]) }}</a>
+                    <a class="cu-button cu-button-ghost" href="https://wa.me/{{ ltrim($support, '+') }}" rel="noopener noreferrer">WhatsApp</a>
+                </div>
+            </section>
+        @endif
         <nav class="pi-lang" aria-label="Language">
             @foreach (['sw' => 'Kiswahili', 'en' => 'English'] as $locale => $name)
                 <a href="{{ route('invitations.public', ['key' => $key, 'lang' => $locale]) }}" lang="{{ $locale }}" @if ($language === $locale) aria-current="true" @endif>{{ $name }}</a>

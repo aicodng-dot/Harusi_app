@@ -71,7 +71,7 @@
                 <span class="welcome-dot"></span>
             </div>
 
-            <a class="welcome-start" href="{{ route('register', ['lang' => $language]) }}" data-single-nav>
+            <a class="welcome-start" href="{{ route('login', ['lang' => $language]) }}" data-single-nav>
                 <span>{{ $t('start') }}</span>
                 <svg class="welcome-start-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -80,7 +80,7 @@
 
             <p class="welcome-login">
                 {{ $t('have_account') }}
-                <a href="{{ route('login', ['lang' => $language]) }}" data-single-nav>{{ $t('log_in') }}</a>
+                <a href="{{ route('register', ['lang' => $language]) }}" data-single-nav>{{ $t('log_in') }}</a>
             </p>
         </footer>
     </div>

@@ -26,8 +26,10 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
 
         $page->assertOk()->assertViewIs('reference_ui.13_choose_invitation_template')
             ->assertSee('<html lang="sw">', false)->assertSee('Chagua Muundo wa Kadi')->assertSee('Chagua muundo unaopenda kwa tukio lako.')
-            ->assertSee('Tukio Ulilochagua')->assertSee('Neema &amp; Baraka', false)->assertSee('14 Desemba 2026 · Grand Hall, Dar es Salaam')
-            ->assertSeeInOrder(['Harusi', 'Send-Off', 'Kitchen Party', 'Sherehe', 'Maua', 'Maridadi', 'Kisasa'])
+            // Previews carry the event's own names; the chips are event types only, plus "upload my own design".
+            ->assertSee('Neema &amp; Baraka', false)
+            ->assertSee('href="'.route('customer.events.invitation.upload', ['event' => 101]).'"', false)
+            ->assertSeeInOrder(['Harusi', 'Send-Off', 'Kitchen Party', 'Sherehe'])
             ->assertSeeInOrder(['Floral Classic', 'Peony Romance'])
             ->assertSee('Tumia Muundo Huu')->assertSee('Onyesha miundo zaidi')
             ->assertSee('href="'.route('customer.events.dashboard', ['event' => 101]).'"', false)

@@ -10,6 +10,10 @@ Business-event listeners call the service and catch/report failures. Pledge/paym
 
 Sources: [service](../app/Services/Notifications/NotificationService.php), [provider](../app/Services/Notifications/MetaWhatsappProvider.php), [webhook](../app/Http/Controllers/Webhooks/MetaWhatsappWebhookController.php), [template config](../config/notification_templates.php). Unit/feature tests use HTTP fakes; no message was sent by this audit.
 
+## CURRENT — phone-based sharing (2026-11-29)
+
+Customers send invitations from their own phone, without a paid gateway: the sending run opens `https://wa.me/<digits>?text=<personal message>` (works for numbers that are not saved in the phone's contacts) or `sms:<number>?&body=<text>`. The personal link `/i/<key>` sits on its own line. The app cannot see whether the customer pressed Send in WhatsApp or Messages, so returning to PangaEvents moves on to the next guest but leaves the guest as "Sharing started" (`initiated`); only the customer's "Did you send it? — Yes" records `confirmed`. The Meta API path above is unchanged (`WHATSAPP_PROVIDER=meta` with credentials; tests pin the provider and fake every HTTP call). [Details](PROJECT_PLAN.md#fix-list--2026-11-27-to-2026-11-29-sending-launch-dashboard-cards-support-speed).
+
 ## TARGET / PLANNED
 
 Reuse the current service/provider. Add authorized bilingual invitation/code/pledge/meeting/thanks/congratulations/update workflows only when source modules exist. Validate approved Meta templates/language codes with the actual account; configured template names do not prove approval. Verify webhook HMAC over raw body with app secret before processing. Match provider message IDs to authorized logged attempts; apply explicit idempotent status transitions and replay controls.

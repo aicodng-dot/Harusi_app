@@ -86,16 +86,25 @@ if (form) {
         let previewKey = null;
         image.addEventListener('error', () => { if (image.getAttribute('src')) dialogError.hidden = false; });
         image.addEventListener('load', () => { dialogError.hidden = true; });
-        form.addEventListener('click', (event) => {
-            const button = event.target.closest('[data-tp-preview]');
-            if (!button) return;
-            event.preventDefault();
+        const open = (button) => {
             previewKey = button.dataset.tpPreview;
             document.getElementById('tp-dialog-title').textContent = button.dataset.name;
             dialogError.hidden = true;
             image.alt = button.getAttribute('aria-label');
             image.src = button.dataset.src;
             dialog.showModal();
+        };
+        form.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-tp-preview]');
+            if (!button) return;
+            event.preventDefault();
+            open(button);
+        });
+        // One tap on a design: see it big, then "Use this design" (no scrolling to a bottom button).
+        form.addEventListener('change', (event) => {
+            if (dialog.open || !event.target.matches('[data-tp-template]') || form.querySelector('fieldset')?.disabled) return;
+            const button = event.target.closest('.tp-card')?.querySelector('[data-tp-preview]');
+            if (button) open(button);
         });
         dialog.addEventListener('click', (event) => {
             if (event.target === dialog || event.target.closest('[data-tp-close]')) dialog.close();

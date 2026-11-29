@@ -19,6 +19,7 @@
         ],
         'batch' => \App\Http\Controllers\CustomerInvitationController::GENERATE_BATCH,
         'whatsapp' => $whatsapp,
+        'readOnly' => $readOnly ?? false,
         'messages' => [
             'selectFirst' => $t('guests.select_first'), 'generating' => $t('guests.generating'), 'sending' => $t('guests.sending'),
             'generated' => $t('guests.generated'), 'problems' => $t('guests.problems'), 'sendResult' => $t('guests.send_result'),

@@ -1,14 +1,16 @@
 <?php
 
 return [
-    'page_title' => 'PangaEvents',
-    'tagline_line_one' => 'Manage Your Event',
-    'tagline_line_two' => 'With Ease',
+    'page_title' => 'PangaEvents · Wedding & event invitations',
+    'kind' => 'Weddings & Celebrations',
+    'tagline' => 'Beautiful invitations, RSVP and QR entry for your wedding or event.',
     'features' => [
-        'Digital Invitations',
-        'Guest Management',
-        'QR Admission',
+        'Invitation cards',
+        'WhatsApp & SMS',
+        'Guest list & RSVP',
+        'QR check-in',
     ],
-    'progress' => 'Step 1 of 5',
-    'continue' => 'Tap anywhere to continue',
+    'sign_in' => 'Sign in',
+    'new_here' => 'New here?',
+    'create_account' => 'Create an account',
 ];

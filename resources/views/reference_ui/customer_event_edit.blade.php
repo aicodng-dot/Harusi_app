@@ -60,6 +60,14 @@
                     </div>
                     @isset($formErrors['venue_name'])<p class="ag-error" id="ev-venue-error">{{ $formErrors['venue_name'] }}</p>@endisset
                 </div>
+                <div>
+                    <label class="ag-label" for="ev-support">{{ __('customer_manage.event.support_label', [], $language) }}</label>
+                    <div @class(['ag-input', 'is-invalid' => isset($formErrors['support_phone'])])>
+                        <input id="ev-support" type="tel" name="support_phone" value="{{ $values['support_phone'] ?? '' }}" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="+255 7XX XXX XXX" aria-describedby="ev-support-help @isset($formErrors['support_phone']) ev-support-error @endisset" @if (isset($formErrors['support_phone'])) aria-invalid="true" @endif>
+                    </div>
+                    <p class="cm-help" id="ev-support-help">{{ __('customer_manage.event.support_help', [], $language) }}</p>
+                    @isset($formErrors['support_phone'])<p class="ag-error" id="ev-support-error">{{ $formErrors['support_phone'] }}</p>@endisset
+                </div>
                 <div class="is-actions">
                     <button type="submit" class="is-primary">{{ $t('save') }}</button>
                     <a class="is-secondary" href="{{ route('customer.events.dashboard', ['event' => $event->id]) }}">{{ __('customer_manage.cancel', [], $language) }}</a>

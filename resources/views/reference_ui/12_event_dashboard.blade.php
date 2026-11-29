@@ -127,57 +127,6 @@
                     <a class="db-continue" href="{{ $dashboardUrl }}">{{ $t('retry') }}</a>
                 </section>
             @else
-                <section class="db-stats" aria-label="{{ $t('stats') }}">
-                    <article class="db-stat" data-stat="guests">
-                        <span class="db-stat-icon is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['guests'] !!}</svg></span>
-                        <div class="db-stat-body">
-                            <h3 class="db-stat-label">{{ $t('guests') }}</h3>
-                            <p class="db-stat-value">{{ number_format($stats['guests']) }}</p>
-                        </div>
-                        <p class="db-stat-desc">{{ $t('guests_desc') }}</p>
-                    </article>
-                    <article class="db-stat" data-stat="invitations">
-                        <span class="db-stat-icon is-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['mail'] !!}</svg></span>
-                        <div class="db-stat-body">
-                            <h3 class="db-stat-label">{{ $t('invitations') }}</h3>
-                            <p class="db-stat-value">{{ number_format($stats['invitations_sent']) }}</p>
-                        </div>
-                        <p class="db-stat-desc">{{ $t('invitations_desc') }}</p>
-                    </article>
-                    <a class="db-stat db-stat-link" data-stat="confirmed" href="{{ route('customer.events.rsvp', ['event' => $event->id]) }}">
-                        <span class="db-stat-icon is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $icons['check'] !!}</svg></span>
-                        <div class="db-stat-body">
-                            <h3 class="db-stat-label">{{ $t('confirmed') }}</h3>
-                            <p class="db-stat-value">{{ number_format($stats['rsvp_confirmed']) }}</p>
-                        </div>
-                        <p class="db-stat-desc">{{ $stats['rsvp_invited'] > 0 ? $t('confirmed_live', ['pending' => number_format($stats['rsvp_pending'])]) : $t('confirmed_none') }}</p>
-                    </a>
-                    <article class="db-stat" data-stat="scanner">
-                        <span class="db-stat-icon is-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['scanner'] !!}</svg></span>
-                        <div class="db-stat-body">
-                            <h3 class="db-stat-label">{{ $t('scanner') }}</h3>
-                            <p class="db-stat-value is-small">{{ number_format($stats['scanners']) }}</p>
-                            <p @class(['db-stat-flag', 'is-off' => $stats['scanners'] === 0])>{{ $stats['scanners'] > 0 ? $t('scanner_ready') : $t('scanner_none') }}</p>
-                        </div>
-                        <p class="db-stat-desc">{{ $stats['scanners'] > 0 ? $t('scanner_desc_ready') : $t('scanner_desc_none') }}</p>
-                    </article>
-                </section>
-
-                {{-- Admission entries are counted separately from individual guests. --}}
-                <section class="db-entries" aria-labelledby="db-entries-title" data-stat="entries">
-                    <span class="db-stat-icon is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['door'] !!}</svg></span>
-                    <div class="db-entries-body">
-                        <h3 id="db-entries-title" class="db-stat-label">{{ $t('entries') }}</h3>
-                        @if ($stats['permitted_entries'] > 0)
-                            <p class="db-entries-used">{{ $t('entries_used', ['used' => number_format($stats['used_entries']), 'permitted' => number_format($stats['permitted_entries'])]) }}</p>
-                            <div class="db-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ $stats['permitted_entries'] }}" aria-valuenow="{{ $stats['used_entries'] }}" aria-labelledby="db-entries-title"><span style="width: {{ $stats['entries_percent'] }}%"></span></div>
-                            <p class="db-stat-desc">{{ $choice('entries_detail', $stats['admitted_guests'], ['remaining' => number_format($stats['remaining_entries'])]) }}</p>
-                        @else
-                            <p class="db-stat-desc">{{ $t('entries_none') }}</p>
-                        @endif
-                    </div>
-                </section>
-
                 {{-- One entry point for the whole invitation process: the server picks the next step. --}}
                 @if ($invitation !== null)
                     <section class="db-next db-invite" aria-labelledby="db-invite-title" data-invitation-next="{{ $invitation['next'] }}">
@@ -227,6 +176,86 @@
                     <a class="db-setup-link" href="{{ $setupUrl }}">{{ $t('setup_link', ['done' => $progress['completed'], 'total' => $progress['total'], 'percent' => $progress['percent']]) }}</a>
                 </section>
                 @endif
+                @php $ps = $stats['passes']; $pct = fn (int $n) => $ps['all'] > 0 ? round($n * 100 / $ps['all'], 2) : 0; @endphp
+                {{-- At a glance: invites, expected admissions, checked in, remaining. --}}
+                <section class="db-summary" aria-labelledby="db-sum-title" data-stat="entries">
+                    <div class="db-sum-head">
+                        <h2 id="db-sum-title">{{ $t('summary.title') }}</h2>
+                        <span class="db-sum-live">{{ $t('summary.percent', ['percent' => $ps['percent']]) }}</span>
+                    </div>
+                    <dl class="db-kpis">
+                        <div class="db-kpi" data-kpi="invites"><dt>{{ $t('summary.invites') }}</dt><dd>{{ number_format($ps['invites']) }}</dd></div>
+                        <div class="db-kpi" data-kpi="expected"><dt>{{ $t('summary.expected') }}</dt><dd>{{ number_format($ps['expected']) }}</dd></div>
+                        <div class="db-kpi is-accent" data-kpi="checked_in"><dt>{{ $t('summary.checked_in') }}</dt><dd>{{ number_format($stats['used_entries']) }}</dd></div>
+                        <div class="db-kpi" data-kpi="remaining"><dt>{{ $t('summary.remaining') }}</dt><dd>{{ number_format($stats['remaining_entries']) }}</dd></div>
+                    </dl>
+                    @if ($stats['permitted_entries'] > 0)
+                        <div class="db-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ $stats['permitted_entries'] }}" aria-valuenow="{{ $stats['used_entries'] }}" aria-label="{{ $t('entries') }}"><span style="width: {{ $stats['entries_percent'] }}%"></span></div>
+                        <p class="db-sum-foot"><strong>{{ $t('entries_used', ['used' => number_format($stats['used_entries']), 'permitted' => number_format($stats['permitted_entries'])]) }}</strong> · {{ $choice('entries_detail', $stats['admitted_guests'], ['remaining' => number_format($stats['remaining_entries'])]) }}</p>
+                    @else
+                        <p class="db-sum-foot">{{ $t('entries_none') }}</p>
+                    @endif
+                </section>
+
+                <div class="db-panels">
+                    <section class="db-panel" aria-labelledby="db-pass-title" data-stat="passes">
+                        <h2 id="db-pass-title">{{ $t('summary.passes') }}</h2>
+                        <ul class="db-pass-types">
+                            <li><span class="db-pass-badge is-single" aria-hidden="true">1</span><span class="db-pass-name">{{ $t('summary.single') }}</span><strong>{{ number_format($ps['single']) }}</strong></li>
+                            <li><span class="db-pass-badge is-double" aria-hidden="true">2</span><span class="db-pass-name">{{ $t('summary.double') }}</span><strong>{{ number_format($ps['double']) }}</strong></li>
+                            <li><span class="db-pass-badge is-special" aria-hidden="true">+</span><span class="db-pass-name">{{ $t('summary.special') }}@if ($ps['special'] > 0)<small>{{ $t('summary.people', ['count' => number_format($ps['special_people'])]) }}</small>@endif</span><strong>{{ number_format($ps['special']) }}</strong></li>
+                        </ul>
+                    </section>
+                    <section class="db-panel" aria-labelledby="db-usage-title" data-stat="usage">
+                        <h2 id="db-usage-title">{{ $t('summary.usage') }}</h2>
+                        <div class="db-stack" aria-hidden="true">
+                            <span class="is-unused" style="width: {{ $pct($ps['unused']) }}%"></span><span class="is-partial" style="width: {{ $pct($ps['partial']) }}%"></span><span class="is-full" style="width: {{ $pct($ps['full']) }}%"></span><span class="is-cancelled" style="width: {{ $pct($ps['cancelled']) }}%"></span>
+                        </div>
+                        <ul class="db-usage">
+                            @foreach (['unused', 'partial', 'full', 'cancelled'] as $key)
+                                <li><span class="db-dot is-{{ $key }}" aria-hidden="true"></span><span>{{ $t('summary.'.$key) }}</span><strong>{{ number_format($ps[$key]) }}</strong></li>
+                            @endforeach
+                        </ul>
+                    </section>
+                </div>
+
+                <h2 class="db-section-title">{{ $t('summary.invitations') }}</h2>
+                <section class="db-stats" aria-label="{{ $t('stats') }}">
+                    <article class="db-stat" data-stat="guests">
+                        <span class="db-stat-icon is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['guests'] !!}</svg></span>
+                        <div class="db-stat-body">
+                            <h3 class="db-stat-label">{{ $t('guests') }}</h3>
+                            <p class="db-stat-value">{{ number_format($stats['guests']) }}</p>
+                        </div>
+                        <p class="db-stat-desc">{{ $t('guests_desc') }}</p>
+                    </article>
+                    <article class="db-stat" data-stat="invitations">
+                        <span class="db-stat-icon is-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['mail'] !!}</svg></span>
+                        <div class="db-stat-body">
+                            <h3 class="db-stat-label">{{ $t('invitations') }}</h3>
+                            <p class="db-stat-value">{{ number_format($stats['invitations_sent']) }}</p>
+                        </div>
+                        <p class="db-stat-desc">{{ $t('invitations_desc') }}</p>
+                    </article>
+                    <a class="db-stat db-stat-link" data-stat="confirmed" href="{{ route('customer.events.rsvp', ['event' => $event->id]) }}">
+                        <span class="db-stat-icon is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $icons['check'] !!}</svg></span>
+                        <div class="db-stat-body">
+                            <h3 class="db-stat-label">{{ $t('confirmed') }}</h3>
+                            <p class="db-stat-value">{{ number_format($stats['rsvp_confirmed']) }}</p>
+                        </div>
+                        <p class="db-stat-desc">{{ $stats['rsvp_invited'] > 0 ? $t('confirmed_live', ['pending' => number_format($stats['rsvp_pending'])]) : $t('confirmed_none') }}</p>
+                    </a>
+                    <article class="db-stat" data-stat="scanner">
+                        <span class="db-stat-icon is-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons['scanner'] !!}</svg></span>
+                        <div class="db-stat-body">
+                            <h3 class="db-stat-label">{{ $t('scanner') }}</h3>
+                            <p class="db-stat-value is-small">{{ number_format($stats['scanners']) }}</p>
+                            <p @class(['db-stat-flag', 'is-off' => $stats['scanners'] === 0])>{{ $stats['scanners'] > 0 ? $t('scanner_ready') : $t('scanner_none') }}</p>
+                        </div>
+                        <p class="db-stat-desc">{{ $stats['scanners'] > 0 ? $t('scanner_desc_ready') : $t('scanner_desc_none') }}</p>
+                    </article>
+                </section>
+
             @endif
         </main>
 

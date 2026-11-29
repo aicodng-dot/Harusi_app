@@ -40,6 +40,7 @@ class CustomerEventManageController extends Controller
             'event_name' => $this->text($request->input('event_name')),
             'event_datetime' => is_string($request->input('event_datetime')) ? trim($request->input('event_datetime')) : '',
             'venue_name' => $this->text($request->input('venue_name')),
+            'support_phone' => $this->text($request->input('support_phone')),
         ];
         [$details, $errors] = $this->validate($input, $row, $language);
         if ($errors !== []) {
@@ -92,6 +93,7 @@ class CustomerEventManageController extends Controller
             'event_name' => (string) $row->event_name,
             'event_datetime' => $row->event_date ? Carbon::parse($row->event_date)->format('Y-m-d').'T'.$time : '',
             'venue_name' => (string) ($row->venue_name ?? ''),
+            'support_phone' => (string) ($row->support_phone ?? ''),
         ];
     }
 
@@ -123,7 +125,20 @@ class CustomerEventManageController extends Controller
             $errors['venue_name'] = $t($input['venue_name'] === '' ? 'venue_required' : 'venue_invalid');
         }
 
-        return [$errors === [] ? ['event_name' => $input['event_name'], 'event_date' => $date, 'event_time' => $time, 'venue_name' => $input['venue_name']] : [], $errors];
+        // Optional organizer support number, stored in international form (+255...).
+        $support = null;
+        if ($input['support_phone'] === null || mb_strlen((string) $input['support_phone']) > 40) {
+            $errors['support_phone'] = __('customer_manage.event.support_invalid', [], $language);
+        } elseif ($input['support_phone'] !== '') {
+            $digits = \App\Services\Sharing\ShareMessage::phoneDigits($input['support_phone']);
+            if ($digits === '') {
+                $errors['support_phone'] = __('customer_manage.event.support_invalid', [], $language);
+            } else {
+                $support = '+'.$digits;
+            }
+        }
+
+        return [$errors === [] ? ['event_name' => $input['event_name'], 'event_date' => $date, 'event_time' => $time, 'venue_name' => $input['venue_name'], 'support_phone' => $support] : [], $errors];
     }
 
     private function text(mixed $value): ?string

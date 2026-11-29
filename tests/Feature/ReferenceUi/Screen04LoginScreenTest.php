@@ -25,7 +25,7 @@ class Screen04LoginScreenTest extends TestCase
             ->assertSee('<html lang="sw">', false)
             ->assertSeeInOrder([
                 'Ingia kwenye Akaunti',
-                'Simamia matukio yako, mialiko, wageni, skana na ripoti.',
+                'Karibu tena. Simamia harusi au sherehe yako: kadi za mwaliko, wageni, uthibitisho na kuingia kwa QR.',
                 'Barua Pepe au Namba ya Simu',
                 'Nenosiri',
                 'Nikumbuke',

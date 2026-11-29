@@ -46,6 +46,7 @@ class CustomerHomeController extends Controller
             'counts' => array_fill_keys(self::FILTERS, 0),
             'loadError' => false,
             'overview' => null,
+            'passes' => [],
         ];
         $status = 200;
 
@@ -70,6 +71,9 @@ class CustomerHomeController extends Controller
                     ->selectSub(fn (Builder $q) => $q->from('guests as g')->whereColumn('g.event_id', 'e.id')->selectRaw('count(*)'), 'guests_count')
                     ->paginate(self::PER_PAGE)
                     ->withQueryString();
+                $pageIds = collect($data['events']->items())->pluck('id')->all();
+                $data['passes'] = app(\App\Services\Events\EventPassSummary::class)
+                    ->forEvents($connection, $pageIds, $this->authorizedEvents($connection, $user)->whereIn('e.id', $pageIds)->select('e.id'));
             }
         } catch (QueryException $exception) {
             // Never show SQL, bindings or account details; keep the page usable.
@@ -108,7 +112,7 @@ class CustomerHomeController extends Controller
             ->leftJoin('guests as g', function ($join): void {
                 $join->on('g.id', '=', 'a.guest_id')->on('g.event_id', '=', 'a.event_id');
             })
-            ->whereIn('a.event_id', $eventIds())->orderByDesc('a.id')->limit(6)
+            ->whereIn('a.event_id', $eventIds())->where('a.action', '!=', 'card_generated')->orderByDesc('a.id')->limit(4)
             ->get(['a.action', 'a.details', 'a.created_at', 'a.event_id', 'ev.event_name', 'g.name as guest_name'])
             ->map(function (object $row): object {
                 $details = json_decode((string) $row->details, true);

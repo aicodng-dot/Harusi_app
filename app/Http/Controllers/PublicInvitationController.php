@@ -10,6 +10,7 @@ use App\Services\Sharing\ShareMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -52,9 +53,24 @@ class PublicInvitationController extends Controller
             'rsvp' => $settings['enabled'] ? $rsvp->forGuest((int) $event->id, (int) $guest->id) : null,
             'rsvpOpen' => $rsvp->isOpen($event, $settings),
             'rsvpSettings' => $settings,
+            'support' => self::supportPhone($event),
             // A fresh key per page view: a double tap or refresh of this form is applied once.
             'submissionKey' => bin2hex(random_bytes(16)),
         ])->withHeaders(self::HEADERS);
+    }
+
+    /** The organizer's number for "Need help?": the event's support number, else the owner's phone. */
+    public static function supportPhone(object $event): ?string
+    {
+        $phone = (string) ($event->support_phone ?? '');
+        if ($phone === '' && ! empty($event->workspace_id)) {
+            $phone = (string) (DB::table('workspace_users as wu')->join('users as u', 'u.id', '=', 'wu.user_id')
+                ->where('wu.workspace_id', $event->workspace_id)->where('wu.role', 'owner')->where('wu.is_active', true)
+                ->orderBy('wu.id')->value('u.phone_number') ?? '');
+        }
+        $digits = ShareMessage::phoneDigits($phone);
+
+        return $digits === '' ? null : '+'.$digits;
     }
 
     public function respond(Request $request, string $key, InvitationLinks $links, RsvpService $rsvp): RedirectResponse

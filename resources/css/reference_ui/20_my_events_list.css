@@ -891,3 +891,15 @@ button {
         transition: none;
     }
 }
+
+/* Event cover photo by type, and a per-event admission summary on each card. */
+.ev-cover img.ev-cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+.ev-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+.ev-sum div { padding: 6px 8px; border-radius: 10px; background: #f3f6f4; }
+.ev-sum dt { color: #5d6670; font-size: 11px; font-weight: 600; line-height: 1.2; }
+.ev-sum dd { margin: 2px 0 0; color: #0f1b26; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ev-sum div:nth-child(3) { background: #fbf1dc; }
+.ev-sum-bar { display: block; height: 6px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: #e7ece9; }
+.ev-sum-bar span { display: block; height: 100%; border-radius: inherit; background: #17463a; }
+.ev-sum-pass { margin: 6px 0 0; color: #5d6670; font-size: 12px; line-height: 1.4; }
+@media (min-width: 640px) { .ev-sum { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

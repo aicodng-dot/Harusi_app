@@ -99,7 +99,8 @@ class InvitationSharingTest extends TestCase
         // SMS uses the short SMS text in plain GSM characters, so phones send a normal SMS (not MMS).
         preg_match('/sms:\+255712000214\?&body=([^"]+)/', $html, $sms);
         $body = rawurldecode($sms[1]);
-        $this->assertStringContainsString('Mwaliko na kuthibitisha kuhudhuria', $body);
+        $this->assertStringContainsString('Mwaliko wako na kuthibitisha kuhudhuria', $body);
+        $this->assertMatchesRegularExpression('/\R'.preg_quote($url, '/').'\z/', $body, 'the link sits on its own line so phones make it tappable');
         $this->assertFalse(\App\Services\Sharing\ShareMessage::segments($body)['unicode']);
         $this->assertLessThanOrEqual(2, \App\Services\Sharing\ShareMessage::segments($body)['segments']);
         // The guest list shows a Share action for the guest.
@@ -117,7 +118,9 @@ class InvitationSharingTest extends TestCase
 
         $page = $this->get('/i/'.$key)->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $page->assertSee('Asha Mrema')->assertSee('Neema &amp; Baraka', false)->assertDontSee('John Komba')
-            ->assertDontSee('712000214')->assertDontSee('+255');
+            ->assertDontSee('712000214')->assertDontSee('754000288');
+        // "Need help?" shows the organizer's contact (event support number, else the owner's phone), never a guest's.
+        $page->assertSee('tel:'.\App\Http\Controllers\PublicInvitationController::supportPhone(DB::table('events')->find(101)), false);
         $card = $this->get('/i/'.$key.'/card.png')->assertOk();
         $this->assertSame('image/png', $card->headers->get('Content-Type'));
         $this->get('/i/'.str_repeat('A', 32))->assertNotFound()->assertSee(__('customer_share.public.not_found_title', [], 'sw'));
@@ -197,28 +200,30 @@ class InvitationSharingTest extends TestCase
             ->post(route('customer.events.share.sessions.store', ['event' => 101]), $data + ['channel' => 'whatsapp', 'message' => 'Hi {{guest_name}} {{invitation_url}}']);
         $store(['audience' => 'all', 'message' => 'Hi {{guest_name}}'])->assertSessionHasErrors('message');
         $store(['audience' => 'all', 'message' => 'Hi {{phone}} {{invitation_url}}'])->assertSessionHasErrors('message');
-        $store(['audience' => 'pass', 'pass' => ['special'], 'with_phone' => '1'])->assertSessionHasErrors('audience');
         $response = $store(['audience' => 'all', 'with_phone' => '1', 'skip_done' => '1', 'template' => 'default_whatsapp']);
         $run = DB::table('invitation_share_sessions')->first();
         $response->assertRedirect(route('customer.events.share.sessions.show', ['event' => 101, 'session' => $run->id]));
-        $this->assertSame([$g['single']->id], json_decode($run->recipient_ids, true), 'no card, no phone and already-sent guests are left out');
+        // No phone and already-sent guests are left out; a guest without a card is kept (the card is made on demand).
+        $this->assertEqualsCanonicalizing([$g['single']->id, $g['special']->id], json_decode($run->recipient_ids, true));
 
         $all = $store(['audience' => 'all', 'skip_done' => '0']);
         $run2 = DB::table('invitation_share_sessions')->orderByDesc('id')->first();
-        $this->assertEqualsCanonicalizing([$g['single']->id, $g['double']->id, $noPhone->id], json_decode($run2->recipient_ids, true));
+        $this->assertEqualsCanonicalizing([$g['single']->id, $g['double']->id, $noPhone->id, $g['special']->id], json_decode($run2->recipient_ids, true));
         $show = $this->actingAs($this->f['owner'])->get(route('customer.events.share.sessions.show', ['event' => 101, 'session' => $run2->id]))->assertOk();
         $recipients = collect($show->viewData('recipients'))->keyBy('id');
         $this->assertSame('255755000251', $recipients[$g['double']->id]['phone']);
         $this->assertSame('', $recipients[$noPhone->id]['phone']);
         $this->assertNotNull($recipients[$g['double']->id]['elsewhere'], 'already confirmed elsewhere is flagged');
         $this->assertMatchesRegularExpression('#/i/[A-Za-z0-9_-]{32}$#', $recipients[$noPhone->id]['url']);
+        $this->assertFalse($recipients[$g['single']->id]['needs_card']);
+        $this->assertTrue($recipients[$g['special']->id]['needs_card'], 'no card yet: the run makes it when this guest comes up');
 
         $progress = fn (array $data, $user = null) => $this->actingAs($user ?? $this->f['owner'])
             ->postJson(route('customer.events.share.sessions.progress', ['event' => 101, 'session' => $run2->id]), $data);
         $progress(['action' => 'initiated', 'guest_id' => $g['single']->id, 'position' => 0])->assertOk()->assertJson(['state' => 'initiated']);
         $progress(['action' => 'confirmed', 'guest_id' => $g['single']->id, 'position' => 1])->assertOk()->assertJson(['state' => 'confirmed']);
         $progress(['action' => 'skipped', 'guest_id' => $noPhone->id, 'position' => 2])->assertOk()->assertJson(['state' => 'skipped']);
-        $progress(['action' => 'confirmed', 'guest_id' => $g['special']->id])->assertNotFound(); // not in this run
+        $progress(['action' => 'confirmed', 'guest_id' => 999999])->assertNotFound(); // not in this run
         $progress(['action' => 'pause', 'position' => 2])->assertOk();
         $this->assertSame('paused', DB::table('invitation_share_sessions')->where('id', $run2->id)->value('status'));
         $this->assertSame(2, (int) DB::table('invitation_share_sessions')->where('id', $run2->id)->value('position'));
@@ -253,6 +258,17 @@ class InvitationSharingTest extends TestCase
         $this->assertSame(['John Komba'], collect($this->actingAs($this->f['owner'])->get(route('customer.events.share.history', ['event' => 101, 'q' => 'komba']))->viewData('rows')->items())->pluck('name')->all());
 
         $this->assertSame($before, $this->snapshot());
+
+        // On-demand card inside a run: only the run's owner, only guests in the run.
+        $prepare = fn (int $guestId, $user = null) => $this->actingAs($user ?? $this->f['owner'])
+            ->postJson(route('customer.events.share.sessions.prepare', ['event' => 101, 'session' => $run->id]), ['guest_id' => $guestId]);
+        $prepare($g['double']->id)->assertNotFound();
+        $prepare($g['special']->id, $manager)->assertNotFound();
+        $made = $prepare($g['special']->id)->assertOk()->assertJson(['ok' => true]);
+        $this->assertMatchesRegularExpression('#/i/[A-Za-z0-9_-]{32}$#', $made->json('url'));
+        $this->assertSame('current', $prepare($g['special']->id)->assertOk()->json('status'), 'a second call reuses the card');
+        $this->assertFalse(collect($this->actingAs($this->f['owner'])->get(route('customer.events.share.sessions.show', ['event' => 101, 'session' => $run->id]))
+            ->viewData('recipients'))->firstWhere('id', $g['special']->id)['needs_card']);
         Http::assertNothingSent();
     }
 

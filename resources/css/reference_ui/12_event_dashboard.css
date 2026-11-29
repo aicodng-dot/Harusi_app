@@ -683,3 +683,51 @@ body {
 
 /* "Your Invitation" entry: same card as the next-step card, placed just above it. */
 .db-invite { margin-bottom: max(12px, calc(22 * var(--rp, 0.45px))); }
+
+/* ---- Summary at a glance (invites / expected / checked in / remaining), passes and usage ---- */
+.db-summary {
+    margin-top: 16px; padding: 18px 16px 16px; border-radius: 20px; color: #fff;
+    background: linear-gradient(150deg, #17463a 0%, #0b3d33 60%, #082c24 100%);
+    box-shadow: 0 14px 30px rgba(11, 61, 51, .22);
+}
+.db-sum-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.db-sum-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.db-sum-live { color: #f3d28c; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.db-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
+.db-kpi { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .08); }
+.db-kpi dt { color: rgba(255, 255, 255, .76); font-size: 12.5px; font-weight: 600; }
+.db-kpi dd { margin: 4px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.db-kpi.is-accent { background: #f3d28c; color: #10201b; }
+.db-kpi.is-accent dt { color: rgba(16, 32, 27, .75); }
+.db-summary .db-bar { margin-top: 14px; background: rgba(255, 255, 255, .18); }
+.db-summary .db-bar span { background: #f3d28c; }
+.db-sum-foot { margin: 10px 0 0; color: rgba(255, 255, 255, .82); font-size: 13px; line-height: 1.45; }
+.db-sum-foot strong { color: #fff; }
+
+.db-panels { display: grid; gap: 12px; margin-top: 12px; }
+.db-panel { padding: 16px; border: 1px solid var(--db-border); border-radius: 18px; background: var(--db-card); }
+.db-panel h2, .db-section-title { margin: 0 0 12px; color: var(--db-ink); font-size: 16px; font-weight: 800; }
+.db-section-title { margin: 22px 0 10px; }
+.db-pass-types, .db-usage { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.db-pass-types li, .db-usage li { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #eef3f1; }
+.db-pass-types li:last-child, .db-usage li:last-child { border-bottom: 0; }
+.db-pass-types strong, .db-usage strong { margin-left: auto; color: var(--db-ink); font-size: 18px; font-variant-numeric: tabular-nums; }
+.db-pass-name { display: flex; flex-direction: column; color: var(--db-ink); font-size: 14.5px; font-weight: 600; }
+.db-pass-name small { color: var(--db-muted); font-size: 12px; font-weight: 500; }
+.db-pass-badge { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 10px; font-size: 14px; font-weight: 800; }
+.db-pass-badge.is-single { background: var(--db-mint); color: var(--db-evergreen); }
+.db-pass-badge.is-double { background: #fbf1e3; color: var(--db-gold-ink); }
+.db-pass-badge.is-special { background: #efeafb; color: #5b45a8; }
+.db-stack { display: flex; height: 12px; overflow: hidden; margin-bottom: 8px; border-radius: 999px; background: #eef3f1; }
+.db-stack span { display: block; height: 100%; }
+.db-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; }
+.db-usage li > span:nth-child(2) { color: var(--db-ink); font-size: 14.5px; }
+.is-unused { background: #c9d6d1; }
+.is-partial { background: #e2b45a; }
+.is-full { background: #1f7a55; }
+.is-cancelled { background: #c8574b; }
+
+@media (min-width: 640px) {
+    .db-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .db-panels { grid-template-columns: 1fr 1fr; }
+}

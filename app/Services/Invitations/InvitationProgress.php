@@ -12,14 +12,16 @@ use Illuminate\Support\Facades\DB;
  *   design  -> no design chosen yet
  *   card    -> design chosen but the card has never been saved
  *   guests  -> card saved, no guests to invite yet
- *   cards   -> some guests' cards are missing or out of date
  *   share   -> every card is ready, some guests not yet sent to
  *   manage  -> every guest has been sent their invitation
  */
 class InvitationProgress
 {
-    /** The five customer-facing stages, in order. */
-    public const STAGES = ['design', 'card', 'guests', 'cards', 'share'];
+    /**
+     * The four customer-facing stages, in order. Cards are no longer a separate step: each guest's
+     * card is made automatically when their invitation is shared (CustomerShareController::prepare).
+     */
+    public const STAGES = ['design', 'card', 'guests', 'share'];
 
     public function __construct(private InvitationStudio $studio, private InvitationDelivery $delivery) {}
 
@@ -37,7 +39,11 @@ class InvitationProgress
         if ($guestIds !== []) {
             ['spec' => $spec] = $this->studio->spec($event, $design['doc']);
             $ready = count(array_filter($this->studio->cardStates($event, $guestIds, $spec), fn ($card) => $card['state'] === 'current'));
-            $sent = count(array_filter($this->delivery->statuses((int) $event->id, $guestIds), fn ($status) => in_array($status, ['sent', 'delivered', 'read'], true)));
+            $api = $this->delivery->statuses((int) $event->id, $guestIds);
+            $shared = app(\App\Services\Sharing\ShareRecords::class)->eventStatuses((int) $event->id);
+            // Sent = delivered through the WhatsApp API or confirmed as sent from the customer's phone.
+            $sent = count(array_filter($guestIds, fn ($id) => in_array($api[$id] ?? null, ['sent', 'delivered', 'read'], true)
+                || ($shared[$id]['status'] ?? null) === 'confirmed'));
         }
         $guests = count($guestIds);
 
@@ -45,7 +51,6 @@ class InvitationProgress
             ! $design['saved'] && ! InvitationTemplateCatalog::isValid($event->invitation_template) => 'design',
             ! $design['saved'] => 'card',
             $guests === 0 => 'guests',
-            $ready < $guests => 'cards',
             $sent < $guests => 'share',
             default => 'manage',
         };
@@ -70,8 +75,9 @@ class InvitationProgress
         return match ($stage) {
             'design' => 'customer.events.template',
             'card' => 'customer.events.invitation',
-            'guests', 'cards' => 'customer.events.invitation.guests',
-            default => 'customer.events.invitation.status',
+            'guests' => 'customer.events.guests.create',
+            'cards' => 'customer.events.invitation.guests',
+            default => 'customer.events.share',
         };
     }
 }

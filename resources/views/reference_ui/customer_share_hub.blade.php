@@ -29,11 +29,6 @@
                 <h2>{{ $t('hub.no_guests_title') }}</h2>
                 <a class="cu-button cu-button-primary" href="{{ route('customer.events.guests.create', $ev) }}">{{ $t('hub.no_guests_action') }}</a>
             </section>
-        @elseif ($stats['cards'] === 0)
-            <section class="sh-empty">
-                <h2>{{ $t('hub.no_cards_title') }}</h2>
-                <a class="cu-button cu-button-primary" href="{{ route('customer.events.invitation.guests', $ev + ['invite' => 'not_generated']) }}">{{ $t('hub.no_cards_action') }}</a>
-            </section>
         @elseif (! $readOnly)
             <section class="sx-hero" aria-labelledby="sx-hero-title">
                 @if ($run)

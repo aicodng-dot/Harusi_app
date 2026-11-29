@@ -285,6 +285,7 @@ function initSession(main) {
     let index = Math.min(cfg.position, total);
     let image = null;
     let dismissed = false; // "No, try again" hides the question until the app is opened again
+    const awayKey = `sh-away-${cfg.session}`;
     const options = main.querySelector('.sx-options');
     // Prepare the card image so "Share card image" can run inside the tap.
     const prefetch = () => {
@@ -296,6 +297,20 @@ function initSession(main) {
     options?.addEventListener('toggle', () => { if (options.open) prefetch(); });
 
     const guest = () => list[index];
+
+    // Cards are made on the fly: ask the server for this guest's card + link just before their turn
+    // (and the next guest's in the background), so nobody has to "generate cards" first.
+    const preparing = new Map();
+    const ensure = (g) => {
+        if (!g || !g.needs_card) return Promise.resolve(g);
+        if (!preparing.has(g.id)) {
+            preparing.set(g.id, post(cfg.routes.prepare, { guest_id: g.id })
+                .then((result) => { g.url = result.url; g.needs_card = false; return g; })
+                .catch(() => { g.needs_card = false; g.unavailable = true; return g; }));
+        }
+        return preparing.get(g.id);
+    };
+    const ahead = () => { ensure(list[index + 1]); };
     const values = (g) => ({ ...cfg.values, guest_name: g.name, invitation_url: g.url ?? '' });
     const save = (data, keepalive = false) => post(cfg.routes.progress, data, keepalive).catch(() => { toast(els.toast, i18n.save_failed); throw new Error('save'); });
 
@@ -376,8 +391,17 @@ function initSession(main) {
             const date = g.elsewhere.at ? new Date(String(g.elsewhere.at).replace(' ', 'T')).toLocaleDateString(i18n.locale) : '';
             els.already.textContent = fill(i18n.already, { __CHANNEL__: i18n.channels[g.elsewhere.channel] ?? '', __DATE__: date });
         }
-        els.card.hidden = g.unavailable;
-        if (!g.unavailable) {
+        const waiting = !!g.needs_card;
+        els.send.classList.toggle('is-preparing', waiting);
+        els.send.querySelectorAll('[data-sh-send-label]').forEach((l) => { if (waiting) l.textContent = i18n.preparing; });
+        if (waiting) {
+            const wanted = g.id;
+            ensure(g).then(() => { if (guest()?.id === wanted) show(index); });
+        } else {
+            ahead();
+        }
+        els.card.hidden = g.unavailable || waiting;
+        if (!g.unavailable && !waiting) {
             els.card.src = g.card;
             els.card.alt = g.name;
             els.openLink.href = g.url;
@@ -386,12 +410,13 @@ function initSession(main) {
         els.text.value = render(cfg.message, values(g));
         main.querySelectorAll('[data-sh-action], [data-sh-copy], [data-sh-share-image], [data-sh-download]').forEach((el) => {
             el.toggleAttribute('hidden', el.hasAttribute('data-sh-action') && !el.hasAttribute('data-secondary') && el.dataset.shAction !== cfg.channel);
-            el.setAttribute('aria-disabled', g.unavailable ? 'true' : 'false');
-            el.classList.toggle('is-disabled', g.unavailable);
+            el.setAttribute('aria-disabled', g.unavailable || waiting ? 'true' : 'false');
+            el.classList.toggle('is-disabled', g.unavailable || waiting);
         });
         els.confirmQ.textContent = fill(i18n.did_send, { __NAME__: g.name });
         updateLinks();
         drawState();
+        if (waiting) els.send.querySelectorAll('[data-sh-send-label]').forEach((l) => { l.textContent = i18n.preparing; });
         drawList();
         els.prev.disabled = index === 0;
         // The card image is only fetched when "Options" is opened (saves mobile data).
@@ -432,6 +457,8 @@ function initSession(main) {
         if (!g || g.unavailable) return;
         dismissed = false;
         if (g.state !== 'confirmed') g.state = 'initiated';
+        // Remember that we left for the app (survives the page being reloaded on return).
+        try { sessionStorage.setItem(awayKey, String(g.id)); } catch { /* private mode */ }
         drawState();
         drawList();
         // keepalive: the request completes even though the app opens and this page goes away.
@@ -442,7 +469,7 @@ function initSession(main) {
         const target = event.target.closest('[data-sh-action], [data-sh-copy], [data-sh-share-image]');
         if (!target) return;
         const g = guest();
-        if (!g || g.unavailable) { event.preventDefault(); return; }
+        if (!g || g.unavailable || g.needs_card) { event.preventDefault(); return; }
         if (target.matches('[data-sh-action]')) {
             const channel = target.dataset.shAction;
             if (channel === 'share') {
@@ -513,8 +540,51 @@ function initSession(main) {
         });
     }
 
-    // Back from WhatsApp / Messages (tab restored from memory): ask straight away.
-    const ask = () => { if (guest()?.state === 'initiated' && !dismissed) { drawState(); $('[data-sh-sent]')?.focus({ preventScroll: true }); } };
+    // Back from WhatsApp / Messages: go straight to the next guest, with a short "Opened for X · Undo"
+    // bar. Opening WhatsApp/SMS is NOT proof the message was sent, so the guest stays "Sharing started"
+    // (recorded when Send was tapped) and is never marked sent here. Undo returns to that guest, where
+    // "Did you send it?" confirms it. With auto-next off, the question shows on return as before.
+    const autoBox = $('[data-sh-autonext]');
+    try { cfg.auto_next = localStorage.getItem('sh-auto-next') !== '0'; } catch { /* default on */ }
+    if (autoBox) {
+        autoBox.checked = cfg.auto_next;
+        autoBox.addEventListener('change', () => {
+            cfg.auto_next = autoBox.checked;
+            try { localStorage.setItem('sh-auto-next', autoBox.checked ? '1' : '0'); } catch { /* ignore */ }
+        });
+    }
+    const undoBar = $('[data-sh-undobar]');
+    let undoTimer = null;
+    let lastAuto = null;
+    const hideUndo = () => { if (undoBar) undoBar.hidden = true; clearTimeout(undoTimer); };
+    undoBar?.querySelector('button')?.addEventListener('click', async () => {
+        if (lastAuto === null) return;
+        const i = lastAuto;
+        lastAuto = null;
+        hideUndo();
+        show(i); // state is still "initiated", so "Did you send it?" is shown for this guest
+    });
+    const autoNext = () => {
+        const g = guest();
+        let away = null;
+        try { away = sessionStorage.getItem(awayKey); } catch { /* private mode */ }
+        if (!g || g.state !== 'initiated' || dismissed || !cfg.auto_next || away !== String(g.id)) return false;
+        try { sessionStorage.removeItem(awayKey); } catch { /* private mode */ }
+        const i = index;
+        show(i + 1); // records the new position only; the guest's share state is left unchanged
+        if (undoBar) {
+            lastAuto = i;
+            undoBar.querySelector('[data-sh-undobar-text]').textContent = fill(i18n.auto_sent, { __NAME__: g.name });
+            undoBar.hidden = false;
+            clearTimeout(undoTimer);
+            undoTimer = setTimeout(hideUndo, 6000);
+        }
+        return true;
+    };
+    const ask = () => {
+        if (autoNext()) return;
+        if (guest()?.state === 'initiated' && !dismissed) { drawState(); $('[data-sh-sent]')?.focus({ preventScroll: true }); }
+    };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ask(); });
     window.addEventListener('pageshow', ask);
 

@@ -1,14 +1,16 @@
 <?php
 
 return [
-    'page_title' => 'PangaEvents',
-    'tagline_line_one' => 'Simamia Tukio Lako',
-    'tagline_line_two' => 'Kwa Urahisi',
+    'page_title' => 'PangaEvents · Mialiko ya harusi na sherehe',
+    'kind' => 'Harusi na Sherehe',
+    'tagline' => 'Kadi nzuri za mwaliko, uthibitisho wa kuhudhuria na kuingia kwa QR kwa harusi au sherehe yako.',
     'features' => [
-        'Digital Invitations',
-        'Guest Management',
-        'QR Admission',
+        'Kadi za mwaliko',
+        'WhatsApp na SMS',
+        'Orodha ya wageni',
+        'Kuingia kwa QR',
     ],
-    'progress' => 'Hatua ya 1 kati ya 5',
-    'continue' => 'Gusa popote kuendelea',
+    'sign_in' => 'Ingia',
+    'new_here' => 'Mgeni hapa?',
+    'create_account' => 'Fungua akaunti',
 ];

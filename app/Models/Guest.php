@@ -47,7 +47,9 @@ class Guest extends Model
     protected static function booted(): void
     {
         static::saving(function (Guest $guest): void {
-            $hasEventId = Schema::hasColumn($guest->getTable(), 'event_id');
+            // Remembered per process: a guest import used to run one schema query per guest.
+            static $hasEventIdColumn = [];
+            $hasEventId = $hasEventIdColumn[$guest->getConnectionName() ?? 'default'] ??= Schema::hasColumn($guest->getTable(), 'event_id');
 
             if ($hasEventId) {
                 $guest->event_id ??= Event::defaultEvent()->id;

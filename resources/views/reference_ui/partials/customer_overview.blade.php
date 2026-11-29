@@ -26,7 +26,7 @@
                 @if ($focus)
                     <a class="ov-action is-primary" href="{{ route('customer.events.guests.create', ['event' => $focus->id]) }}"><span aria-hidden="true">＋</span>{{ $o('actions.add_guests') }}</a>
                     <a class="ov-action" href="{{ route('customer.events.template', ['event' => $focus->id]) }}"><span aria-hidden="true">✎</span>{{ $o('actions.design') }}</a>
-                    <a class="ov-action" href="{{ route('customer.events.invitation.guests', ['event' => $focus->id]) }}"><span aria-hidden="true">⤓</span>{{ $o('actions.cards') }}</a>
+                    <a class="ov-action" href="{{ route('customer.events.share', ['event' => $focus->id]) }}"><span aria-hidden="true">⤓</span>{{ $o('actions.cards') }}</a>
                 @endif
                 <a class="ov-action" href="{{ route('customer.events.create') }}"><span aria-hidden="true">＋</span>{{ $o('actions.create') }}</a>
                 <a class="ov-action" href="{{ route('customer.help') }}"><span aria-hidden="true">?</span>{{ $o('actions.help') }}</a>

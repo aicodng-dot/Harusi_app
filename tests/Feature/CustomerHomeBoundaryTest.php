@@ -139,9 +139,9 @@ class CustomerHomeBoundaryTest extends TestCase
         foreach (['customer.events.create', 'customer.events.type', 'customer.events.details', 'customer.events.store', 'customer.events.setup', 'customer.events.dashboard', 'customer.events.template', 'customer.events.template.store'] as $name) {
             $this->assertContains('role:customer', Route::getRoutes()->getByName($name)->gatherMiddleware());
         }
-        // Invitation workflow: 14 customer routes (incl. Continue Invitation) behind auth + role:customer, plus the signed media link.
+        // Invitation workflow: 15 customer routes (incl. Continue Invitation and Upload own design) behind auth + role:customer, plus the signed media link.
         $invitation = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_starts_with((string) $route->getName(), 'customer.events.invitation'));
-        $this->assertCount(14, $invitation);
+        $this->assertCount(15, $invitation);
         foreach ($invitation as $route) {
             $this->assertContains('role:customer', $route->gatherMiddleware());
             $this->assertSame('[0-9]+', $route->wheres['event']);
@@ -155,10 +155,10 @@ class CustomerHomeBoundaryTest extends TestCase
             $this->assertContains('role:customer', $route->gatherMiddleware());
             $this->assertSame('[0-9]+', $route->wheres['event']);
         }
-        // Invitation Sharing Center: 13 customer routes (auth + role:customer, numeric ids) and the
+        // Invitation Sharing Center: 14 customer routes (incl. on-demand card in a run) (auth + role:customer, numeric ids) and the
         // throttled guest-facing invitation link pair (/i/{key}, /i/{key}/card.png; key-scoped, no session).
         $share = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_starts_with((string) $route->getName(), 'customer.events.share'));
-        $this->assertCount(13, $share);
+        $this->assertCount(14, $share);
         foreach ($share as $route) {
             $this->assertContains('auth', $route->gatherMiddleware());
             $this->assertContains('role:customer', $route->gatherMiddleware());
@@ -173,8 +173,9 @@ class CustomerHomeBoundaryTest extends TestCase
         // + 13 sharing routes and 2 public invitation-link routes,
         // + 4 owner RSVP routes and the guest RSVP reply (throttle:rsvp, key-scoped).
         $this->assertContains('throttle:rsvp', Route::getRoutes()->getByName('invitations.public.rsvp')->gatherMiddleware());
-        // + the "Guests added" confirmation screen.
-        $this->assertCount(175, Route::getRoutes());
+        // + the "Guests added" confirmation screen,
+        // + "upload my own design" and the on-demand card inside a sending run.
+        $this->assertCount(177, Route::getRoutes());
         $before = $this->snapshot(DB::connection());
 
         $this->get('/customer')->assertRedirect(route('login'));

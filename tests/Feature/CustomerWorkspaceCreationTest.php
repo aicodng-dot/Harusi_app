@@ -102,7 +102,7 @@ class CustomerWorkspaceCreationTest extends TestCase
         $invitation = ['customer.events.invitation', 'customer.events.invitation.continue', 'customer.events.invitation.save', 'customer.events.invitation.preview', 'customer.events.invitation.photo.store',
             'customer.events.invitation.photo', 'customer.events.invitation.thumb', 'customer.events.invitation.guests', 'customer.events.invitation.generate',
             'customer.events.invitation.send', 'customer.events.invitation.download', 'customer.events.invitation.guest', 'customer.events.invitation.card',
-            'customer.events.invitation.status'];
+            'customer.events.invitation.status', 'customer.events.invitation.upload'];
         // Add Guest (reference 15) and Import Guests (reference 16): GET pages plus throttled POSTs.
         $guests = ['customer.events.guests.create' => null, 'customer.events.guests.store' => 'throttle:60,1',
             'customer.events.guests.import' => null, 'customer.events.guests.import.preview' => 'throttle:20,1',
@@ -126,6 +126,8 @@ class CustomerWorkspaceCreationTest extends TestCase
             'customer.events.share.select' => [['POST'], 'throttle:30,1', ['event']], 'customer.events.share.sessions.store' => [['POST'], 'throttle:20,1', ['event']],
             'customer.events.share.sessions.show' => [['GET', 'HEAD'], null, ['event', 'session']],
             'customer.events.share.sessions.progress' => [['POST'], 'throttle:240,1', ['event', 'session']],
+            // Per-guest card made on demand inside a sending run (no pre-generation step).
+            'customer.events.share.sessions.prepare' => [['POST'], 'throttle:240,1', ['event', 'session']],
             'customer.events.share.guest' => [['GET', 'HEAD'], null, ['event', 'guest']], 'customer.events.share.record' => [['POST'], 'throttle:240,1', ['event']],
             'customer.events.share.history' => [['GET', 'HEAD'], null, ['event']], 'customer.events.share.templates' => [['GET', 'HEAD'], null, ['event']],
             'customer.events.share.templates.store' => [['POST'], 'throttle:30,1', ['event']],
@@ -191,10 +193,10 @@ class CustomerWorkspaceCreationTest extends TestCase
             $this->assertSame([], array_values(preg_grep('/^(auth|role:|admin|scanner|can:)/', $route->gatherMiddleware())));
         }
         $this->assertContains('throttle:5,1', Route::getRoutes()->getByName('register.store')->gatherMiddleware());
-        // + 14 invitation-workflow customer routes, the signed invitation media route, the 6 Add/Import Guest routes,
+        // + 15 invitation-workflow customer routes (incl. upload own design), the signed invitation media route, the 6 Add/Import Guest routes,
         // the 9 customer self-service routes, the customer Help page, the 7 admin customer-management routes,
-        // the 13 Sharing Center routes, the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply.
-        $this->assertCount(100 + count($onboarding) + 8 + 14 + 1 + count($guests) + 9 + 1 + 7 + 13 + 2 + 4 + 1, Route::getRoutes());
+        // the 14 Sharing Center routes (incl. on-demand card), the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply.
+        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1, Route::getRoutes());
     }
 
     #[DataProvider('languages')]

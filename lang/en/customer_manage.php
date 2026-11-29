@@ -35,6 +35,9 @@ return [
     ],
 
     'event' => [
+        'support_label' => 'Organizer support number (optional)',
+        'support_help' => 'Guests see this number on their invitation page if they need help. Leave empty to use your account phone.',
+        'support_invalid' => 'Enter a valid phone number, e.g. +255 712 345 678.',
         'page_title' => 'Edit event',
         'title' => 'Edit event details',
         'intro' => 'Changes appear on invitations you generate after saving. Cards made earlier are marked as needing an update.',

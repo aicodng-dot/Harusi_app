@@ -18,11 +18,14 @@ return [
         ],
         'sms' => [
             'name' => 'Mwaliko wa SMS',
-            'body' => 'Habari {{guest_name}}! Umealikwa kwenye {{event_name}} tarehe {{event_date}}, {{venue}}. Mwaliko na kuthibitisha kuhudhuria: {{invitation_url}}',
+            'body' => "Habari {{guest_name}}! Umealikwa kwenye {{event_name}} tarehe {{event_date}}, {{venue}}.
+Mwaliko wako na kuthibitisha kuhudhuria:
+{{invitation_url}}",
         ],
         'short' => [
             'name' => 'Kikumbusho kifupi',
-            'body' => '{{guest_name}}, huu ni mwaliko wako wa {{event_name}}: {{invitation_url}}',
+            'body' => "{{guest_name}}, huu ni mwaliko wako wa {{event_name}}:
+{{invitation_url}}",
         ],
     ],
     'placeholders' => [
@@ -125,9 +128,13 @@ return [
     ],
 
     'session' => [
+        'preparing' => 'Inaandaa kadi…',
+        'auto_sent' => 'Imefunguliwa kwa :name',
+        'undo_short' => 'Tendua',
+        'auto_next' => 'Nenda kwa mgeni anayefuata mwenyewe nikirudi',
         'close' => 'Funga',
-        'hint_whatsapp' => 'Bonyeza Tuma ndani ya WhatsApp, kisha rudi.',
-        'hint_sms' => 'Bonyeza Tuma kwenye Ujumbe, kisha rudi.',
+        'hint_whatsapp' => 'Bonyeza Tuma ndani ya WhatsApp, kisha rudi. Mgeni anayefuata atafunguka mwenyewe.',
+        'hint_sms' => 'Bonyeza Tuma kwenye Ujumbe, kisha rudi. Mgeni anayefuata atafunguka mwenyewe.',
         'hint_share' => 'Chagua mazungumzo na utume, kisha rudi.',
         'hint_guest' => 'Bonyeza Tuma kwenye programu, kisha rudi.',
         'options' => 'Chaguo',
@@ -265,6 +272,9 @@ return [
     ],
 
     'public' => [
+        'help_title' => 'Unahitaji msaada?',
+        'help_body' => 'Mpigie au mtumie ujumbe mratibu wa sherehe.',
+        'help_call' => 'Piga :phone',
         'title' => 'Mwaliko wako',
         'dear' => 'Mpendwa :name,',
         'invited' => 'umealikwa kwenye',

@@ -20,13 +20,13 @@ class Screen02WelcomeScreenTest extends TestCase
             ->assertViewHas('language', 'sw')
             ->assertSeeInOrder([
                 'Karibu PangaEvents',
-                'Rahisisha mipango ya matukio yako.',
+                'Mialiko ya harusi na sherehe kwa urahisi.',
                 'Unda Tukio',
                 'Tuma Mialiko',
                 'Skana Wageni',
-                'Anza',
-                'Tayari una akaunti?',
                 'Ingia',
+                'Mgeni hapa?',
+                'Fungua akaunti',
             ])
             ->assertSee('10_Welcome_How_It_Works_Card_1.webp')
             ->assertSee('10_Welcome_How_It_Works_Card_2.webp')
@@ -35,13 +35,13 @@ class Screen02WelcomeScreenTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_splash_navigation_opens_welcome(): void
+    public function test_splash_leads_to_sign_in_first_and_welcome_still_opens(): void
     {
         $welcome = route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'sw']);
 
         $this->get(route('reference_ui.01_splash_screen.show'))
             ->assertOk()
-            ->assertSee('href="'.e($welcome).'"', false);
+            ->assertSee('href="'.e(route('login', ['lang' => 'sw'])).'"', false);
 
         $this->get($welcome)->assertOk()->assertViewIs('reference_ui.10_welcome_how_it_works');
     }
@@ -69,7 +69,7 @@ class Screen02WelcomeScreenTest extends TestCase
             ->assertOk()
             ->assertViewHas('language', 'en')
             ->assertSessionHas('login_language', 'en')
-            ->assertSeeInOrder(['Welcome to PangaEvents', 'Create an Event', 'Send Invitations', 'Scan Guests', 'Get Started', 'Already have an account?', 'Log in'])
+            ->assertSeeInOrder(['Welcome to PangaEvents', 'Create an Event', 'Send Invitations', 'Scan Guests', 'Sign in', 'New here?', 'Create an account'])
             ->assertSee('href="'.e(route('register', ['lang' => 'en'])).'"', false)
             ->assertSee('href="'.e(route('login', ['lang' => 'en'])).'"', false)
             ->assertSee('class="welcome-language is-active"', false)
@@ -78,7 +78,7 @@ class Screen02WelcomeScreenTest extends TestCase
         // The preference survives a later visit without ?lang= and reaches registration.
         $this->get(route('reference_ui.10_welcome_how_it_works.show'))
             ->assertViewHas('language', 'en')
-            ->assertSee('Get Started');
+            ->assertSee('Sign in');
         $this->get(route('register'))->assertOk()->assertViewHas('language', 'en');
 
         // SW switches back.

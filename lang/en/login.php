@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Log in to your account',
-    'description' => 'Manage your events, invitations, guests, scanning and reports.',
+    'description' => 'Welcome back. Manage your wedding or event: invitation cards, guests, RSVP and QR entry.',
     'identifier' => 'Email or Phone Number',
     'password' => 'Password',
     'remember' => 'Remember me',

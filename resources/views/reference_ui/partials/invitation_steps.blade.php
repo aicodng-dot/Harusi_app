@@ -1,5 +1,5 @@
 {{--
-    Five-stage invitation indicator: Choose Design -> Customize Card -> Add Guests -> Create Cards -> Share.
+    Four-stage invitation indicator: Choose Design -> Customize Card -> Add Guests -> Send.
     $progress comes from App\Services\Invitations\InvitationProgress (saved data only);
     $stage is the stage this screen represents. Completed stages link back to their screen.
 --}}
@@ -7,6 +7,8 @@
     use App\Services\Invitations\InvitationProgress;
 
     $st = fn (string $key, array $replace = []) => __('invitation_studio.steps.'.$key, $replace, $language);
+    // "cards" is no longer its own step (cards are made automatically when sharing).
+    $stage = $stage === 'cards' ? 'share' : $stage;
     $pageStep = array_search($stage, InvitationProgress::STAGES, true) + 1;
 @endphp
 <nav class="inv-steps" aria-label="{{ $st('aria') }}">

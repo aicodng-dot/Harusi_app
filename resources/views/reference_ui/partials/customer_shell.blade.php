@@ -52,7 +52,7 @@
         $csIn(['customer.events.guests.review', 'customer.events.guests.bulk']) || $csStarts('customer.events.guests.import') => route('customer.events.guests.create', ['event' => $csEventId]),
         $csIn(['customer.events.invitation.guest', 'customer.events.guests.edit', 'customer.events.guests.update', 'customer.events.share.guest', 'customer.events.guests.added']) => route('customer.events.invitation.guests', ['event' => $csEventId]),
         $csStarts('customer.events.share.') => route('customer.events.share', ['event' => $csEventId]),
-        $csIn(['customer.events.invitation', 'customer.events.invitation.save']) => route('customer.events.template', ['event' => $csEventId]),
+        $csIn(['customer.events.invitation', 'customer.events.invitation.save', 'customer.events.invitation.upload']) => route('customer.events.template', ['event' => $csEventId]),
         default => route('customer.events.dashboard', ['event' => $csEventId]),
     };
     $csTitle = $csEventId > 0 ? ($csEventName !== '' ? $csEventName : $cs('event.label')) : 'PangaEvents';

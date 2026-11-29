@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Ingia kwenye Akaunti',
-    'description' => 'Simamia matukio yako, mialiko, wageni, skana na ripoti.',
+    'description' => 'Karibu tena. Simamia harusi au sherehe yako: kadi za mwaliko, wageni, uthibitisho na kuingia kwa QR.',
     'identifier' => 'Barua Pepe au Namba ya Simu',
     'password' => 'Nenosiri',
     'remember' => 'Nikumbuke',

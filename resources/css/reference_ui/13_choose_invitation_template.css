@@ -758,3 +758,17 @@ fieldset[disabled] .tp-card {
 
 /* The one primary action stays reachable while browsing a long gallery. */
 .tp-form > .tp-submit { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 8px 22px rgba(15, 27, 38, .22); }
+
+/* Upload my own design: one clear row above the gallery. */
+.tp-upload { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; padding: 16px; border: 1.5px dashed #9fb8ad; border-radius: 18px; background: #f4f8f6; color: #10201b; text-decoration: none; }
+.tp-upload:hover, .tp-upload:focus-visible { border-color: #17463a; background: #eaf4ef; }
+.tp-upload-icon { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; background: #17463a; color: #fff; }
+.tp-upload-icon svg { width: 24px; height: 24px; }
+.tp-upload > span:nth-child(2) { display: grid; gap: 2px; }
+.tp-upload strong { font-size: 16px; }
+.tp-upload small { color: #5d6670; font-size: 13px; }
+.tp-upload-chev { width: 22px; height: 22px; margin-left: auto; flex: none; color: #17463a; }
+.tp-preview-bg { background: linear-gradient(110deg, #f1ece1 30%, #f8f5ee 50%, #f1ece1 70%); background-size: 200% 100%; animation: tp-shimmer 1.3s linear infinite; }
+@keyframes tp-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .tp-preview-bg { animation: none; } }
+.tp-dialog-body img { width: 100%; height: auto; }

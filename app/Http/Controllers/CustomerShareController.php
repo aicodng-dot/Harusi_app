@@ -61,8 +61,8 @@ class CustomerShareController extends Controller
             'skipped' => $count('skipped'),
         ];
         $stats['awaiting'] = $stats['guests'] - $stats['confirmed'];
-        // Who the one-tap "Send" would include: not confirmed yet, with a phone and a card.
-        $ready = count(array_filter($active, fn ($g) => $g['phone'] && $g['card'] && ($statuses[$g['id']]['status'] ?? null) !== 'confirmed'));
+        // Who the one-tap "Send" would include: not confirmed yet, with a phone (cards are made on the fly).
+        $ready = count(array_filter($active, fn ($g) => $g['phone'] && ($statuses[$g['id']]['status'] ?? null) !== 'confirmed'));
 
         return response()->view('reference_ui.customer_share_hub', [
             'language' => $language,
@@ -145,7 +145,8 @@ class CustomerShareController extends Controller
                 'pass' => in_array($g['pass_type'], $data['pass'] ?? [], true),
                 'selection' => in_array($g['id'], $selection, true),
             };
-            if (! $in || $g['status'] === Guest::STATUS_CANCELLED || ! $g['card'] || ($withPhone && ! $g['phone']) || ($skipDone && $share === 'confirmed')) {
+            // Cards are made on the fly during the run (prepare), so a missing card no longer excludes a guest.
+            if (! $in || $g['status'] === Guest::STATUS_CANCELLED || ($withPhone && ! $g['phone']) || ($skipDone && $share === 'confirmed')) {
                 continue;
             }
             $recipients[] = $g['id'];
@@ -198,6 +199,9 @@ class CustomerShareController extends Controller
         $ids = json_decode($run->recipient_ids, true) ?: [];
         $guests = DB::table('guests')->where('event_id', $full->id)->whereIn('id', $ids)->get(['id', 'name', 'phone_number', 'pass_type', 'allowed_entries', 'status'])->keyBy('id');
         $links = $this->links->forGuests($full, array_keys($guests->all()));
+        // A card made with an earlier design is remade too (prepare) before it is sent.
+        ['spec' => $spec] = $this->studio->spec($full, $this->studio->design($full, $language)['doc']);
+        $cardStates = $this->studio->cardStates($full, array_map('intval', array_keys($guests->all())), $spec);
         $here = $this->records->statuses((int) $full->id, $ids, (int) $run->id);
         $overall = $this->records->statuses((int) $full->id, $ids);
         $values = ShareMessage::eventValues($full, $language);
@@ -216,7 +220,10 @@ class CustomerShareController extends Controller
                 'pass' => __('invitation_studio.guests.passes.'.$g->pass_type, ['count' => (int) $g->allowed_entries], $language),
                 'initials' => InvitationDesign::initials((string) $g->name),
                 'url' => $links[(int) $g->id]['url'] ?? null,
-                'unavailable' => $g->status === Guest::STATUS_CANCELLED || ($links[(int) $g->id]['url'] ?? null) === null,
+                'unavailable' => $g->status === Guest::STATUS_CANCELLED,
+                // No card / link yet: the page asks prepare() for it just before this guest's turn.
+                'needs_card' => $g->status !== Guest::STATUS_CANCELLED
+                    && (($links[(int) $g->id]['url'] ?? null) === null || ($cardStates[(int) $g->id]['state'] ?? 'none') !== 'current'),
                 'card' => route('customer.events.invitation.card', ['event' => $full->id, 'guest' => $g->id, 'format' => 'png']),
                 'state' => $here[(int) $g->id]['status'] ?? null,
                 'elsewhere' => ($overall[(int) $g->id]['status'] ?? null) === 'confirmed' && ($here[(int) $g->id]['status'] ?? null) !== 'confirmed'
@@ -280,6 +287,28 @@ class CustomerShareController extends Controller
         }
 
         return response()->json($result)->withHeaders($this->privateEventHeaders());
+    }
+
+    /**
+     * Makes (or refreshes) one recipient's card and personal link just before their turn in a run,
+     * so the customer never has to generate cards first. Only guests in this run, one at a time.
+     */
+    public function prepare(Request $request, string $event, string $session, WorkspaceAccess $access): JsonResponse
+    {
+        [$user, $row, $language] = $this->context($request, $event, $access, true);
+        $run = $this->ownedSession((int) $row->id, (int) $user->getKey(), $session);
+        $data = $request->validate(['guest_id' => ['required', 'integer', 'min:1']]);
+        $guestId = (int) $data['guest_id'];
+        abort_unless(in_array($guestId, json_decode($run->recipient_ids, true) ?: [], true), 404);
+        $full = $this->studio->event((int) $row->id);
+        if ((int) ini_get('max_execution_time') > 0) {
+            @set_time_limit(max(60, (int) ini_get('max_execution_time')));
+        }
+        $result = $this->studio->generate($full, [$guestId], (int) $user->getKey(), $language)[0] ?? ['status' => 'failed'];
+        $url = in_array($result['status'], ['generated', 'current'], true) ? ($this->links->forGuests($full, [$guestId])[$guestId]['url'] ?? null) : null;
+
+        return response()->json(['ok' => $url !== null, 'url' => $url, 'status' => $result['status']], $url === null ? 422 : 200)
+            ->withHeaders($this->privateEventHeaders());
     }
 
     // ----- One guest -----------------------------------------------------------------

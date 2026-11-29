@@ -69,25 +69,18 @@
             @endif
             <p id="tp-alert" class="tp-alert tp-alert-error" role="alert" @unless ($formError || $templateError) hidden @endunless>{{ $formError ?? ($templateError ? $t('check_fields') : '') }}</p>
 
-            {{-- Selected event: x48-816 / y332-486, thumb 187x117, Badilisha x659-798. --}}
-            <section class="tp-event" aria-label="{{ $t('selected_event') }}" data-event-id="{{ $event->id }}">
-                <span @class(['tp-event-thumb', 'is-placeholder' => $thumb === null]) aria-hidden="true">
-                    @if ($thumb)
-                        <img src="{{ asset('assets/reference_ui/04_Choose_Event_Type/04_Choose_Event_Type_'.$thumb.'.webp') }}" alt="" width="368" height="340">
-                    @else
-                        <img class="tp-event-mark" src="{{ asset('assets/pangaevents-mark.svg') }}" alt="" width="68" height="76">
-                    @endif
-                </span>
-                <div class="tp-event-body">
-                    <p class="tp-event-label">{{ $t('selected_event') }}</p>
-                    <h2 class="tp-event-name">{{ $event->event_name }}</h2>
-                    <p class="tp-event-meta">{{ $meta }}</p>
-                </div>
-                <a class="tp-change" href="{{ route('customer.home') }}">{{ $t('change_event') }}</a>
-            </section>
+            {{-- Already have a finished card? Upload it instead of choosing one here. --}}
+            @unless ($readOnly)
+                <a class="tp-upload" href="{{ route('customer.events.invitation.upload', ['event' => $event->id]) }}">
+                    <span class="tp-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+                    <span><strong>{{ __('invitation_studio.upload.tile', [], $language) }}</strong><small>{{ __('invitation_studio.upload.tile_help', [], $language) }}</small></span>
+                    <svg class="tp-upload-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+            @endunless
 
             <nav class="tp-chips" aria-label="{{ $t('categories_label') }}">
-                @foreach (array_merge(['featured'], InvitationTemplateCatalog::EVENT_CATEGORIES, InvitationTemplateCatalog::STYLE_CATEGORIES) as $option)
+                {{-- Event types only; style filters were too many to scan. Search still finds any style. --}}
+                @foreach (array_merge(['featured'], InvitationTemplateCatalog::EVENT_CATEGORIES) as $option)
                     <a @class(['tp-chip', 'is-active' => $category === $option])
                        href="{{ $pageUrl(['category' => $option, 'template' => $selected, 'q' => $search]) }}"
                        data-tp-keep @if ($category === $option) aria-current="true" @endif>{{ $t('categories.'.$option) }}</a>

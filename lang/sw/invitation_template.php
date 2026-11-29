@@ -13,7 +13,7 @@ return [
     'categories_label' => 'Aina za miundo',
     'families' => [
         'luxury_gold' => 'Dhahabu ya Kifahari', 'minimal_modern' => 'Kisasa Rahisi', 'floral_elegance' => 'Maua Maridadi',
-        'royal_traditional' => 'Kifalme cha Jadi', 'romantic_botanical' => 'Mimea ya Kimapenzi', 'modern_photo' => 'Picha ya Kisasa',
+        'royal_traditional' => 'Kifalme cha Jadi', 'romantic_botanical' => 'Bustani ya Maua', 'modern_photo' => 'Picha ya Kisasa',
         'black_gold' => 'Nyeusi na Dhahabu', 'cultural' => 'Sherehe ya Kitamaduni', 'clean_minimalist' => 'Safi na Rahisi', 'editorial' => 'Mtindo wa Jarida',
     ],
     'categories' => [
@@ -28,7 +28,7 @@ return [
         'luxury' => 'Kifahari',
         'traditional' => 'Kiasili',
         'botanical' => 'Majani',
-        'romantic' => 'Kimapenzi',
+        'romantic' => 'Mioyo na Upendo',
         'photo' => 'Picha',
         'editorial' => 'Kijarida',
         'faith' => 'Kiimani',

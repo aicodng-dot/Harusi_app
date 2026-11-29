@@ -32,6 +32,9 @@ class InvitationDesign
 
     public const PHOTO_BORDERS = ['none', 'line', 'double', 'thick'];
 
+    /** Uploaded design: guest name + QR "below" the design (own strip) or "over" its bottom. */
+    public const ARTWORK_MODES = ['below', 'over'];
+
     /** Offsets are logical card units (1200 x 1600); the renderer also clamps them to the card. */
     public const MAX_DX = 1200;
 
@@ -57,6 +60,9 @@ class InvitationDesign
             'align' => null,
             'decor' => ['art' => true, 'pattern' => null, 'frame' => null, 'background' => null, 'items' => []],
             'photo' => ['id' => null, 'zoom' => 1.0, 'x' => 0.5, 'y' => 0.4, 'shape' => null, 'border' => null],
+            // The customer's own ready-made card design (uploaded image). When set it replaces the
+            // template's artwork and text; guest name + QR are still added. mode: below | over.
+            'artwork' => ['id' => null, 'mode' => 'below'],
             'layout' => ['blocks' => [], 'photo' => []],
             'qr' => ['position' => $definition['qr_position'], 'size' => 'm'],
             'content' => array_merge(
@@ -186,6 +192,15 @@ class InvitationDesign
             }
         }
 
+        $artwork = (array) ($input['artwork'] ?? []);
+        if (array_key_exists('id', $artwork)) {
+            $artwork['id'] === null || (is_string($artwork['id']) && preg_match('/\A[a-f0-9]{32}\z/', $artwork['id']) === 1)
+                ? $doc['artwork']['id'] = $artwork['id'] : $errors[] = 'artwork.id';
+        }
+        if (array_key_exists('mode', $artwork)) {
+            in_array($artwork['mode'], self::ARTWORK_MODES, true) ? $doc['artwork']['mode'] = $artwork['mode'] : $errors[] = 'artwork.mode';
+        }
+
         $qr = (array) ($input['qr'] ?? []);
         if (array_key_exists('position', $qr)) {
             in_array($qr['position'], ['left', 'center', 'right'], true) ? $doc['qr']['position'] = $qr['position'] : $errors[] = 'qr.position';
@@ -289,7 +304,7 @@ class InvitationDesign
      * @param  object  $event  row with event_name, bride_name, groom_name, venue_name, event_date, event_time, event_type
      * @return array{spec: array, warnings: list<string>}
      */
-    public static function resolve(array $doc, object $event, ?string $photoFile = null): array
+    public static function resolve(array $doc, object $event, ?string $photoFile = null, ?string $artworkFile = null): array
     {
         $template = InvitationTemplateCatalog::get($doc['template']) ?? InvitationTemplateCatalog::get(self::defaultTemplate($event->event_type ?? null));
         $content = $doc['content'];
@@ -388,6 +403,8 @@ class InvitationDesign
                 'shape' => self::photoShape($template, $doc['photo']['shape'] ?? null), 'border' => $doc['photo']['border'] ?? 'double'],
             'arrange' => ['blocks' => $doc['layout']['blocks'] ?? [], 'photo' => $doc['layout']['photo'] ?? []],
             'decor_items' => $doc['decor']['items'] ?? [],
+            'artwork' => $artworkFile === null ? null
+                : ['file' => $artworkFile, 'id' => (string) ($doc['artwork']['id'] ?? ''), 'mode' => $doc['artwork']['mode'] ?? 'below'],
             'text' => [
                 'label' => self::pick($content['label'] ?? null, InvitationWording::label($language, $eventType)),
                 'host_line' => $effectiveMode === 'couple' || ! $layoutHasHosts ? '' : ($columns && $mode === 'both_families' ? '' : $hostLine),

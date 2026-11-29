@@ -12,8 +12,10 @@
         'placeholders' => \App\Services\Sharing\ShareMessage::PLACEHOLDERS,
         'max' => \App\Services\Sharing\ShareMessage::MAX_LENGTH,
         'csrf' => csrf_token(),
+        'auto_next' => true,
         'routes' => [
             'progress' => route('customer.events.share.sessions.progress', $ev + ['session' => $run->id]),
+            'prepare' => route('customer.events.share.sessions.prepare', $ev + ['session' => $run->id]),
             'hub' => route('customer.events.share', $ev),
         ],
         'i18n' => [
@@ -30,6 +32,8 @@
             'image_unsupported' => $t('js.image_unsupported'),
             'save_failed' => $t('js.save_failed'),
             'saved_all' => $t('session.saved_all'),
+            'preparing' => $t('session.preparing'),
+            'auto_sent' => $t('session.auto_sent', ['name' => '__NAME__']),
             'send_again' => $t('session.send_again_'.$run->channel),
             'send' => $t('session.send_'.$run->channel),
             'done_sent' => [trans_choice('customer_share.session.done_sent', 0, [], $language), trans_choice('customer_share.session.done_sent', 1, [], $language), trans_choice('customer_share.session.done_sent', 2, ['count' => '__COUNT__'], $language)],
@@ -156,12 +160,20 @@
                         <button type="button" class="cu-button cu-button-ghost" data-sh-save-all>{{ $t('session.save_all') }}</button>
                     </div>
                 </details>
+                <label class="sx-auto">
+                    <input type="checkbox" data-sh-autonext checked>
+                    <span>{{ $t('session.auto_next') }}</span>
+                </label>
                 <details class="cu-details">
                     <summary>{{ $t('session.list') }} ({{ count($recipients) }})</summary>
                     <ul class="sh-list" data-sh-list></ul>
                 </details>
             </div>
         </details>
+        <div class="sx-undobar" data-sh-undobar role="status" aria-live="polite" hidden>
+            <span data-sh-undobar-text></span>
+            <button type="button">{{ $t('session.undo_short') }}</button>
+        </div>
         <p class="sh-toast" data-sh-toast role="status" aria-live="polite" hidden></p>
     </main>
 </div>

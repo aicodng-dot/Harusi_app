@@ -78,6 +78,7 @@ Route::prefix('/customer/events/{event}/invitation')->whereNumber('event')->name
         Route::get('/continue', [CustomerInvitationController::class, 'resume'])->name('.continue');
         Route::post('/', [CustomerInvitationController::class, 'save'])->middleware('throttle:60,1')->name('.save');
         Route::post('/preview', [CustomerInvitationController::class, 'preview'])->middleware('throttle:120,1')->name('.preview');
+        Route::get('/upload', [CustomerInvitationController::class, 'upload'])->name('.upload');
         Route::post('/photo', [CustomerInvitationController::class, 'uploadPhoto'])->middleware('throttle:20,1')->name('.photo.store');
         Route::get('/photo/{photo}', [CustomerInvitationController::class, 'photo'])->where('photo', '[a-f0-9]{32}')->name('.photo');
         Route::get('/templates/{template}.webp', [CustomerInvitationController::class, 'thumbnail'])->where('template', '[a-z0-9_]{1,40}')->middleware('throttle:600,1')->name('.thumb');
@@ -117,6 +118,7 @@ Route::prefix('/customer/events/{event}/share')->whereNumber('event')->name('cus
         Route::post('/sessions', [CustomerShareController::class, 'store'])->middleware('throttle:20,1')->name('.sessions.store');
         Route::get('/sessions/{session}', [CustomerShareController::class, 'session'])->whereNumber('session')->name('.sessions.show');
         Route::post('/sessions/{session}', [CustomerShareController::class, 'progress'])->whereNumber('session')->middleware('throttle:240,1')->name('.sessions.progress');
+        Route::post('/sessions/{session}/prepare', [CustomerShareController::class, 'prepare'])->whereNumber('session')->middleware('throttle:240,1')->name('.sessions.prepare');
         Route::get('/guests/{guest}', [CustomerShareController::class, 'guest'])->whereNumber('guest')->name('.guest');
         Route::post('/record', [CustomerShareController::class, 'record'])->middleware('throttle:240,1')->name('.record');
         Route::get('/history', [CustomerShareController::class, 'history'])->name('.history');

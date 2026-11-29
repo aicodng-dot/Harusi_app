@@ -105,7 +105,7 @@ class InvitationLinks
         $guest = DB::table('guests')->where('id', $link->guest_id)->where('event_id', $link->event_id)
             ->first(['id', 'event_id', 'name', 'pass_type', 'allowed_entries', 'status']);
         $event = DB::table('events')->where('id', $link->event_id)
-            ->first(['id', 'event_name', 'bride_name', 'groom_name', 'venue_name', 'event_date', 'event_time', 'event_type', 'status']);
+            ->first(['id', 'event_name', 'bride_name', 'groom_name', 'venue_name', 'support_phone', 'event_date', 'event_time', 'event_type', 'status', 'workspace_id']);
         $qr = DB::table('qr_codes')->where('guest_id', $link->guest_id)->orderBy('id')->first(['qr_token', 'is_active', 'revoked_at']);
         $card = DB::table('invitation_cards')->where('event_id', $link->event_id)->where('guest_id', $link->guest_id)->first();
         if ($guest === null || $event === null || $qr === null || $card === null

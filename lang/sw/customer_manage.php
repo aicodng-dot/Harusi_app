@@ -35,6 +35,9 @@ return [
     ],
 
     'event' => [
+        'support_label' => 'Namba ya msaada ya mratibu (si lazima)',
+        'support_help' => 'Wageni wataona namba hii kwenye ukurasa wa mwaliko wakihitaji msaada. Ukiacha wazi tutatumia namba ya akaunti yako.',
+        'support_invalid' => 'Weka namba sahihi ya simu, mfano +255 712 345 678.',
         'page_title' => 'Hariri tukio',
         'title' => 'Hariri taarifa za tukio',
         'intro' => 'Mabadiliko yataonekana kwenye mialiko utakayotengeneza baada ya kuhifadhi. Kadi zilizotengenezwa awali zitaonyeshwa kuwa zinahitaji kusasishwa.',

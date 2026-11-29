@@ -417,3 +417,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .rc-start { display: grid; gap: 12px; margin: 16px 0 0; padding: 24px 18px; border: 1px dashed #cdd6d2; border-radius: 16px; text-align: center; }
 .rc-start h2 { margin: 0; font-size: 18px; }
 .rc-start p { margin: 0; color: var(--is-muted); line-height: 1.45; }
+
+/* Full-size card view and a larger preview on wide screens. */
+.ed-zoom { padding: 0; border: 0; background: none; color: #17463a; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.ed-full { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 12px; background: rgba(8, 18, 15, .92); overflow: auto; }
+.ed-full img { width: min(100%, 900px); height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.ed-full-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }

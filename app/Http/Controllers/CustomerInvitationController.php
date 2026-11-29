@@ -92,6 +92,9 @@ class CustomerInvitationController extends Controller
         if ($doc['photo']['id'] !== null && app(InvitationPhotoStore::class)->path((int) $full->id, $doc['photo']['id']) === null) {
             $errors[] = 'photo.id';
         }
+        if (($doc['artwork']['id'] ?? null) !== null && app(InvitationPhotoStore::class)->path((int) $full->id, $doc['artwork']['id']) === null) {
+            $errors[] = 'artwork.id';
+        }
         if ($errors !== []) {
             return response()->json(['ok' => false, 'errors' => $errors, 'message' => __('invitation_studio.invalid', [], $language)], 422);
         }
@@ -104,6 +107,25 @@ class CustomerInvitationController extends Controller
 
         return response()->json(['ok' => true, 'version' => $version, 'warnings' => $warnings, 'message' => __('invitation_studio.saved', [], $language)])
             ->withHeaders($this->privateEventHeaders());
+    }
+
+    /**
+     * "Use my own design": upload a finished card (any image, or a PDF converted in the browser),
+     * preview it with the guest name + QR, and save it as this event's card design.
+     */
+    public function upload(Request $request, string $event, WorkspaceAccess $access): Response
+    {
+        [, $row, $language] = $this->context($request, $event, $access, true);
+        $full = $this->studio->event((int) $row->id);
+        $design = $this->studio->design($full, $language);
+
+        return response()->view('reference_ui.customer_card_upload', [
+            'language' => $language,
+            'event' => $full,
+            'design' => $design,
+            'current' => $design['doc']['artwork']['id'] ?? null,
+            'mode' => $design['doc']['artwork']['mode'] ?? 'below',
+        ])->withHeaders($this->privateEventHeaders());
     }
 
     /** Live preview of an unsaved draft, rendered by the same engine as the final cards. */
@@ -156,7 +178,13 @@ class CustomerInvitationController extends Controller
         abort_unless(InvitationTemplateCatalog::isValid($template), 404);
         $bytes = $this->studio->thumbnail($this->studio->event((int) $row->id), $template, $language, $request->query('size') === 'large');
 
-        return response($bytes, 200, ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, max-age=3600', 'Referrer-Policy' => 'no-referrer']);
+        // Thumbnails change only when the event or catalog changes: let the browser revalidate cheaply.
+        $etag = '"'.substr(hash('sha256', $bytes), 0, 32).'"';
+        if ($request->headers->get('If-None-Match') === $etag) {
+            return response('', 304, ['ETag' => $etag, 'Cache-Control' => 'private, max-age=86400']);
+        }
+
+        return response($bytes, 200, ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, max-age=86400', 'ETag' => $etag, 'Referrer-Policy' => 'no-referrer']);
     }
 
     /**
@@ -237,6 +265,7 @@ class CustomerInvitationController extends Controller
         [$user, $row, $language] = $this->context($request, $event, $access);
         $full = $this->studio->event((int) $row->id);
         $record = $this->eventGuest((int) $full->id, $guest);
+        $this->freshen($row, $user, $full, [$record->id], $language, $access);
         $design = $this->studio->design($full, $language);
         ['spec' => $spec, 'warnings' => $warnings] = $this->studio->spec($full, $design['doc']);
         $state = $this->studio->cardStates($full, [$record->id], $spec)[$record->id] ?? ['state' => 'none', 'generated_at' => null];
@@ -270,7 +299,9 @@ class CustomerInvitationController extends Controller
         [$user, $row] = $this->context($request, $event, $access);
         abort_unless(in_array($format, ['png', 'jpg', 'pdf'], true), 404);
         $record = $this->eventGuest((int) $row->id, $guest);
-        $card = $this->studio->card($this->studio->event((int) $row->id), $record->id);
+        $full = $this->studio->event((int) $row->id);
+        $this->freshen($row, $user, $full, [$record->id], CustomerHomeController::language($request, $user), $access);
+        $card = $this->studio->card($full, $record->id);
         abort_if($card === null, 404);
         $disk = Storage::disk('invitations');
         $path = $format === 'pdf' ? $card->pdf_path : $card->png_path;
@@ -353,6 +384,23 @@ class CustomerInvitationController extends Controller
         }
 
         return [$user, $row, CustomerHomeController::language($request, $user)];
+    }
+
+    /**
+     * There is no separate "create cards" step any more, so a card is (re)made on demand before it is
+     * shown or downloaded: only missing or out-of-date cards are rendered (generate() is idempotent and
+     * keeps the guest's existing QR credential). Read-only viewers and archived events get the stored card.
+     */
+    private function freshen(object $row, $user, object $full, array $guestIds, string $language, WorkspaceAccess $access): void
+    {
+        if ($row->status !== Event::STATUS_ACTIVE
+            || ! $access->allows(DB::connection(), (int) $user->getKey(), (int) $row->workspace_id, 'event.update', (int) $row->id)) {
+            return;
+        }
+        if ((int) ini_get('max_execution_time') > 0) {
+            @set_time_limit(max(60, (int) ini_get('max_execution_time')));
+        }
+        $this->studio->generate($full, $guestIds, (int) $user->getKey(), $language);
     }
 
     /** Validated, de-duplicated guest ids that all belong to the event (else 404/422). */

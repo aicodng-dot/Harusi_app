@@ -13,7 +13,7 @@ return [
     'categories_label' => 'Design categories',
     'families' => [
         'luxury_gold' => 'Luxury Gold', 'minimal_modern' => 'Minimal Modern', 'floral_elegance' => 'Floral Elegance',
-        'royal_traditional' => 'Royal Traditional', 'romantic_botanical' => 'Romantic Botanical', 'modern_photo' => 'Modern Photo',
+        'royal_traditional' => 'Royal Traditional', 'romantic_botanical' => 'Flower Garden', 'modern_photo' => 'Modern Photo',
         'black_gold' => 'Black & Gold', 'cultural' => 'Cultural Celebration', 'clean_minimalist' => 'Clean Minimalist', 'editorial' => 'Premium Editorial',
     ],
     'categories' => [
@@ -28,7 +28,7 @@ return [
         'luxury' => 'Luxury',
         'traditional' => 'Traditional',
         'botanical' => 'Botanical',
-        'romantic' => 'Romantic',
+        'romantic' => 'Hearts & Love',
         'photo' => 'Photo',
         'editorial' => 'Editorial',
         'faith' => 'Faith',

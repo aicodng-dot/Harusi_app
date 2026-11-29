@@ -64,4 +64,5 @@ return [
     'event_created' => 'Tukio lako ":name" limeundwa.',
     'signed_in' => 'Umeingia kama :name',
     'logout' => 'Toka',
+    'pass_line' => 'Mmoja :single · Wawili :double · Familia :special · Zilizofutwa :cancelled',
 ];

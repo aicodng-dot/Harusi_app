@@ -18,10 +18,12 @@ class Screen01SplashScreenTest extends TestCase
             ->assertOk()
             ->assertViewIs('reference_ui.01_splash_screen')
             ->assertViewHas('language', 'sw')
-            ->assertSee('Simamia Tukio Lako')
-            ->assertSee('Gusa popote kuendelea')
-            ->assertSee(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'sw']), false)
-            ->assertCookieMissing(SplashScreenController::COMPLETION_COOKIE);
+            ->assertSeeInOrder(['PangaEvents', 'Harusi na Sherehe', 'Kadi za mwaliko', 'Ingia', 'Mgeni hapa?', 'Fungua akaunti'])
+            // Sign in is the main action; creating an account is the secondary link.
+            ->assertSee('class="splash-primary" href="'.e(route('login', ['lang' => 'sw'])).'"', false)
+            ->assertSee('href="'.e(route('register', ['lang' => 'sw'])).'"', false)
+            // Shown once: the next launch opens Sign in directly.
+            ->assertCookie(SplashScreenController::COMPLETION_COOKIE, '1');
 
         $this->assertDatabaseCount('users', 0);
     }
@@ -31,13 +33,19 @@ class Screen01SplashScreenTest extends TestCase
         $this->get(route('reference_ui.01_splash_screen.show', ['lang' => 'en']))
             ->assertOk()
             ->assertViewHas('language', 'en')
-            ->assertSee('Manage Your Event')
+            ->assertSee('Weddings &amp; Celebrations', false)
+            ->assertSee('Sign in')
             ->assertSessionHas('login_language', 'en');
 
         $this->get(route('reference_ui.01_splash_screen.show'))
             ->assertOk()
             ->assertViewHas('language', 'en')
-            ->assertSee('Tap anywhere to continue');
+            ->assertSee('Create an account');
+
+        // After the first launch the language switch on the splash still works (no bounce to Sign in).
+        $this->withCookie(SplashScreenController::COMPLETION_COOKIE, '1')
+            ->get(route('reference_ui.01_splash_screen.show', ['lang' => 'sw']))
+            ->assertOk()->assertViewHas('language', 'sw')->assertSee('Harusi na Sherehe');
     }
 
     public function test_completion_sets_a_safe_cookie_and_hands_off_to_welcome(): void

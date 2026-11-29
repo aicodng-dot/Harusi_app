@@ -5,8 +5,8 @@ return [
     'language' => 'Language',
     'brand' => 'PangaEvents',
     'heading' => 'Welcome to PangaEvents',
-    'intro_line_one' => 'Make planning your events simple.',
-    'intro_line_two' => 'Simple events. Lasting moments.',
+    'intro_line_one' => 'Wedding and event invitations made simple.',
+    'intro_line_two' => 'Cards, WhatsApp & SMS, RSVP and QR entry.',
     'steps_label' => 'How it works',
     'steps' => [
         [
@@ -22,7 +22,7 @@ return [
             'body' => 'Admit guests quickly using the QR code scanner.',
         ],
     ],
-    'start' => 'Get Started',
-    'have_account' => 'Already have an account?',
-    'log_in' => 'Log in',
+    'start' => 'Sign in',
+    'have_account' => 'New here?',
+    'log_in' => 'Create an account',
 ];

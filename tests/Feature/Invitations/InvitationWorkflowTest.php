@@ -301,6 +301,8 @@ class InvitationWorkflowTest extends TestCase
     public function test_whatsapp_send_records_provider_response_prevents_duplicates_and_tracks_webhooks(): void
     {
         $f = $this->invitationFixture();
+        // Pin the provider so the test never depends on the environment's WHATSAPP_PROVIDER; Http::fake intercepts every call.
+        config(['services.whatsapp.provider' => 'meta']);
         config(['services.whatsapp.meta' => ['api_base_url' => 'https://graph.example.test', 'api_version' => 'v21.0', 'access_token' => 'test-token',
             'phone_number_id' => '123', 'app_secret' => 'webhook-secret', 'invitation_template' => 'pangaevents_invitation', 'invitation_template_language' => 'sw']]);
         Http::fake(['graph.example.test/*' => Http::response(['messages' => [['id' => 'wamid.TEST1']]], 200)]);

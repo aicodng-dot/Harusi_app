@@ -17,7 +17,7 @@ use Illuminate\Database\Connection;
  */
 class EventDashboardStats
 {
-    public function __construct(private readonly EventSetupProgress $progress) {}
+    public function __construct(private readonly EventSetupProgress $progress, private readonly EventPassSummary $passes) {}
 
     public function forEvent(Connection $connection, object $event): array
     {
@@ -50,6 +50,7 @@ class EventDashboardStats
             'remaining_entries' => max(0, $permitted - $used),
             'admitted_guests' => (int) ($admissions->admitted_guests ?? 0),
             'entries_percent' => $permitted === 0 ? 0 : (int) min(100, round($used * 100 / $permitted)),
+            'passes' => $this->passes->forEvent($connection, $eventId),
         ];
     }
 }

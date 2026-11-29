@@ -671,3 +671,28 @@ if (configEl) {
     showState();
     renderPreview();
 }
+
+// "View full size": the current preview over the whole screen (pinch-zoom works there).
+document.getElementById('ed-zoom')?.addEventListener('click', () => {
+    const img = document.getElementById('ed-preview-img');
+    if (!img?.src) return;
+    const layer = document.createElement('div');
+    layer.className = 'ed-full';
+    layer.setAttribute('role', 'dialog');
+    layer.setAttribute('aria-modal', 'true');
+    const big = document.createElement('img');
+    big.src = img.src;
+    big.alt = img.alt;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'ed-full-close';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '×';
+    layer.append(big, close);
+    const done = () => { layer.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (event) => { if (event.key === 'Escape') done(); };
+    layer.addEventListener('click', (event) => { if (event.target !== big) done(); });
+    document.addEventListener('keydown', onKey);
+    document.body.append(layer);
+    close.focus();
+});

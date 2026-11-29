@@ -5,8 +5,8 @@ return [
     'language' => 'Lugha',
     'brand' => 'PangaEvents',
     'heading' => 'Karibu PangaEvents',
-    'intro_line_one' => 'Rahisisha mipango ya matukio yako.',
-    'intro_line_two' => 'Simple events. Lasting moments.',
+    'intro_line_one' => 'Mialiko ya harusi na sherehe kwa urahisi.',
+    'intro_line_two' => 'Kadi, WhatsApp na SMS, uthibitisho na kuingia kwa QR.',
     'steps_label' => 'Jinsi inavyofanya kazi',
     'steps' => [
         [
@@ -22,7 +22,7 @@ return [
             'body' => 'Thibitisha wageni haraka kwa kutumia skana ya msimbo wa QR.',
         ],
     ],
-    'start' => 'Anza',
-    'have_account' => 'Tayari una akaunti?',
-    'log_in' => 'Ingia',
+    'start' => 'Ingia',
+    'have_account' => 'Mgeni hapa?',
+    'log_in' => 'Fungua akaunti',
 ];

@@ -92,6 +92,14 @@ class InvitationRenderer
         $geometry = $this->geometry();
         $this->protectFooter($geometry['footer']);
 
+        if (! empty($spec['artwork']['file'])) {
+            // The customer's own design: their artwork, then the standard guest box + QR tile.
+            $this->artwork($geometry['footer']);
+            $this->footerBase($geometry['footer']);
+
+            return $this->finish($width, $ss);
+        }
+
         $this->background();
         if (($spec['pattern'] ?? 'none') !== 'none') {
             $this->o->pattern($spec['pattern'], $colors['decor'], $colors['accent'], $colors['border'], crc32($spec['template'] ?? 'x'));
@@ -121,6 +129,12 @@ class InvitationRenderer
             $this->warnings[] = 'low_contrast';
         }
 
+        return $this->finish($width, $ss);
+    }
+
+    /** Downsamples the supersampled work canvas to the requested width. */
+    private function finish(int $width, int $ss): GdImage
+    {
         if ($ss === 1) {
             return $this->c->image;
         }
@@ -577,6 +591,44 @@ class InvitationRenderer
             'rounded' => $this->c->roundedRect($x, $y, $w, $h, 40, $color),
             default => $this->c->rect($x, $y, $w, $h, $color),
         };
+    }
+
+    /**
+     * Uploaded card design. "below": the whole design, uncropped, above the guest strip.
+     * "over": the design fills the card and the guest box + QR sit on a soft panel at the bottom.
+     */
+    private function artwork(array $footer): void
+    {
+        $art = $this->spec['artwork'];
+        $bg = $this->spec['colors']['bg'];
+        $this->c->fill($bg);
+        $source = @imagecreatefromjpeg($art['file']);
+        if (! $source instanceof GdImage) {
+            $this->warnings[] = 'artwork_missing';
+
+            return;
+        }
+        $sw = imagesx($source);
+        $sh = imagesy($source);
+        if (($art['mode'] ?? 'below') === 'over') {
+            $scale = max(Canvas::WIDTH / $sw, Canvas::HEIGHT / $sh);
+            $w = $sw * $scale;
+            $h = $sh * $scale;
+            $this->c->image($source, (Canvas::WIDTH - $w) / 2, (Canvas::HEIGHT - $h) / 2, $w, $h);
+            $top = $footer['top'] - 34;
+            $this->c->roundedRect(60, $top, Canvas::WIDTH - 120, Canvas::HEIGHT - $top - 40, 28, $bg, 0.92);
+        } else {
+            $areaX = 40;
+            $areaY = 40;
+            $areaW = Canvas::WIDTH - 80;
+            $areaH = $footer['top'] - 40 - $areaY;
+            $scale = min($areaW / $sw, $areaH / $sh);
+            $w = $sw * $scale;
+            $h = $sh * $scale;
+            $this->c->image($source, $areaX + ($areaW - $w) / 2, $areaY + ($areaH - $h) / 2, $w, $h);
+        }
+        imagedestroy($source);
+        $this->layoutMap['artwork'] = [0, 0, Canvas::WIDTH, $footer['top'], 'protected'];
     }
 
     private function footerBase(array $footer): void

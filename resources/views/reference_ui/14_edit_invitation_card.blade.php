@@ -101,7 +101,10 @@
             </div>
             <figcaption class="ed-spinner" id="ed-spinner" hidden>{{ $t('edit.preview_loading') }}</figcaption>
         </figure>
-        <p class="ed-note">{{ $t('edit.sample_note') }}</p>
+        <p class="ed-note">{{ $t('edit.sample_note') }} <button type="button" class="ed-zoom" id="ed-zoom">{{ $t('upload.view_large') }}</button></p>
+        @if (! empty($doc['artwork']['id']))
+            <p class="is-alert is-alert-info">{{ $t('upload.using_own') }} <a href="{{ route('customer.events.invitation.upload', ['event' => $event->id]) }}">{{ $t('upload.manage_own') }}</a></p>
+        @endif
         <noscript><p class="is-alert is-alert-warn">JavaScript is required for the live card editor.</p></noscript>
 
         <div class="ed-toolbar">
@@ -114,6 +117,7 @@
                 <span id="ed-arrange-label">{{ $t('arrange.mode_on') }}</span>
             </button>
             <a class="ed-tool" href="{{ route('customer.events.template', ['event' => $event->id, 'template' => $doc['template']]) }}" data-ed-nav>{{ $t('edit.change_design') }} · {{ $template['name'] }}</a>
+            <a class="ed-tool" href="{{ route('customer.events.invitation.upload', ['event' => $event->id]) }}" data-ed-nav>{{ $t('upload.tile') }}</a>
         </div>
 
         </div>

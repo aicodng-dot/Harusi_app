@@ -53,24 +53,24 @@ class InvitationProgressTest extends TestCase
         $this->assertSame(['card', 2, ['design']], [$this->next()['next'], $this->next()['step'], $this->next()['done']]);
         $continue()->assertRedirect(route('customer.events.invitation', ['event' => 101]));
 
-        // 3/4. Card saved; guests exist, none has a card: create all three.
+        // 3/4. Card saved; guests exist, none has a card yet: go straight to sending (cards are made on demand).
         $this->save($f);
         $state = $this->next();
-        $this->assertSame(['cards', 4, 3, 0, 3], [$state['next'], $state['step'], $state['counts']['guests'], $state['counts']['ready'], $state['counts']['to_create']]);
-        $continue()->assertRedirect(route('customer.events.invitation.guests', ['event' => 101]));
+        $this->assertSame(['share', 4, 3, 0, 3], [$state['next'], $state['step'], $state['counts']['guests'], $state['counts']['ready'], $state['counts']['to_create']]);
+        $continue()->assertRedirect(route('customer.events.share', ['event' => 101]));
 
         // Some ready, some not: only the remaining one is counted.
         $this->generate($f, ['single', 'double']);
         $this->assertSame([2, 1], [$this->next()['counts']['ready'], $this->next()['counts']['to_create']]);
 
-        // 5. All cards ready -> share.
+        // All cards ready -> still share.
         $this->generate($f, ['special']);
-        $this->assertSame(['share', 5], [$this->next()['next'], $this->next()['step']]);
-        $continue()->assertRedirect(route('customer.events.invitation.status', ['event' => 101]));
+        $this->assertSame(['share', 4, 0], [$this->next()['next'], $this->next()['step'], $this->next()['counts']['to_create']]);
+        $continue()->assertRedirect(route('customer.events.share', ['event' => 101]));
 
-        // A design change makes every card need updating again.
+        // A design change makes every card need updating again (made again as each guest is sent).
         $this->save($f, ['colors' => ['bg' => '#fff0f0']]);
-        $this->assertSame(['cards', 3], [$this->next()['next'], $this->next()['counts']['to_create']]);
+        $this->assertSame(['share', 3], [$this->next()['next'], $this->next()['counts']['to_create']]);
         $this->generate($f, ['single', 'double', 'special']);
 
         // 6. Everyone sent -> manage.
@@ -79,7 +79,7 @@ class InvitationProgressTest extends TestCase
                 'recipient_phone' => '+255700000000', 'status' => 'sent', 'provider' => 'meta']);
         }
         $this->assertSame(['manage', 'share', InvitationProgress::STAGES], [$this->next()['next'], $this->next()['stage'], $this->next()['done']]);
-        $continue()->assertRedirect(route('customer.events.invitation.status', ['event' => 101]));
+        $continue()->assertRedirect(route('customer.events.share', ['event' => 101]));
     }
 
     public function test_event_without_guests_is_sent_to_guests_and_cancelled_guests_do_not_count(): void
@@ -90,7 +90,7 @@ class InvitationProgressTest extends TestCase
 
         $this->assertSame(['guests', 3, 0], [$this->next()['next'], $this->next()['step'], $this->next()['counts']['guests']]);
         $this->actingAs($f['owner'])->get(route('customer.events.invitation.continue', ['event' => 101]))
-            ->assertRedirect(route('customer.events.invitation.guests', ['event' => 101]));
+            ->assertRedirect(route('customer.events.guests.create', ['event' => 101]));
     }
 
     public function test_continue_is_read_only_and_limited_to_the_event_owner(): void
@@ -112,11 +112,11 @@ class InvitationProgressTest extends TestCase
         $url = route('customer.events.invitation.continue', ['event' => 101]);
 
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()
-            ->assertSee('Mialiko Yako')->assertSee('Endelea na Mialiko')->assertSee('Hatua 1 kati ya 5 — Chagua Muundo')
+            ->assertSee('Mialiko Yako')->assertSee('Endelea na Mialiko')->assertSee('Hatua 1 kati ya 4 — Chagua Muundo')
             ->assertSee('href="'.$url.'" data-db-invitation', false);
         $this->save($f);
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101, 'lang' => 'en']))
-            ->assertSee('Your Invitation')->assertSee('Continue Invitation')->assertSee('Step 4 of 5 — Create Cards')->assertSee('Next: create 3 guest cards.');
+            ->assertSee('Your Invitation')->assertSee('Continue Invitation')->assertSee('Step 4 of 4 — Send')->assertSee('Next: send your invitations by WhatsApp or SMS.');
     }
 
     public function test_gallery_shows_the_step_the_large_preview_and_one_clear_action(): void
@@ -125,7 +125,7 @@ class InvitationProgressTest extends TestCase
         $large = route('customer.events.invitation.thumb', ['event' => 101, 'template' => 'floral_classic', 'lang' => 'sw', 'size' => 'large']);
 
         $page = $this->actingAs($f['owner'])->get(route('customer.events.template', ['event' => 101]));
-        $page->assertOk()->assertSee('Hatua 1 kati ya 5 — Chagua Muundo')->assertSee('Chagua muundo unaoupenda. Unaweza kuubadilisha wakati wowote.')
+        $page->assertOk()->assertSee('Hatua 1 kati ya 4 — Chagua Muundo')->assertSee('Chagua muundo unaoupenda. Unaweza kuubadilisha wakati wowote.')
             ->assertSee('Tumia Muundo Huu na Endelea')->assertSee('data-src="'.e($large).'"', false)->assertSee('Tazama')->assertDontSee('Muundo wako wa sasa');
         $this->assertSame(1, substr_count($page->getContent(), 'aria-current="step"'));
 
@@ -144,7 +144,7 @@ class InvitationProgressTest extends TestCase
         // Completed stages link back; this page stays the current one.
         $this->save($f);
         $this->actingAs($f['owner'])->get(route('customer.events.template', ['event' => 101, 'lang' => 'en']))
-            ->assertSee('Step 1 of 5 — Choose Design')->assertSee('href="'.route('customer.events.invitation', ['event' => 101]).'" title="Customize Card"', false);
+            ->assertSee('Step 1 of 4 — Choose Design')->assertSee('href="'.route('customer.events.invitation', ['event' => 101]).'" title="Customize Card"', false);
     }
 
     public function test_missing_artwork_never_breaks_a_design(): void

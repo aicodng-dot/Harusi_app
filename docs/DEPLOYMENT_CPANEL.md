@@ -51,3 +51,21 @@ Root portable-backups is now excluded from ordinary Git discovery; no indexed pa
 ## IMPLEMENTED — P3-019 recovery source guard (2026-10-21)
 
 The recovery --apply writer now refuses outside exact effective local/testing environments. Do not change an environment label as a deployment/provisioning shortcut; labels do not identify a database or validate owner/restore readiness. Existing account cleanup and real recovery require separate reviewed procedures. No hosted database was changed. [Scope](RECOVERY_SCRIPT_SAFETY.md).
+
+## Fix list release — 2026-11-29
+
+PLANNED — none of these steps has been run on production. They are written for this release (four-step invitation flow, own-design upload, support phone, pass summaries).
+
+1. **Backup first.** Full database dump (`mysqldump --single-transaction --routines`) and a copy of `storage/app` (invitation cards, uploaded designs and photos, private QR images) plus `.env` and any signing keys. Check that the dump restores into a scratch database before continuing. Keep the previous release folder for rollback.
+2. **Maintenance window:** `php artisan down` (optional — the migration is additive).
+3. **Code:** deploy the commit; `composer install --no-dev --optimize-autoloader`.
+4. **Frontend:** `npm ci` (uses `package-lock.json`; adds `pdfjs-dist` 4.10.38, production audit 0 vulnerabilities) then `npm run build`. Upload `public/build` if Node is not available on the host. `public/build` is not in Git.
+5. **Database:** `php artisan migrate --force` — runs only `2026_11_27_000000_add_support_phone_to_events` (adds nullable `events.support_phone`, varchar 40). No data is changed; existing events show the owner's phone until a support number is set. Rollback of this step: `php artisan migrate:rollback --step=1` (drops only that column).
+6. **Environment (`.env`):** `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://<real domain>` (guest links and `wa.me`/SMS messages use it — an IP address may not be tappable on phones), `SESSION_SECURE_COOKIE=true`, real mailer, `WHATSAPP_PROVIDER` as intended (`meta` only with real Meta credentials; phone-based sharing needs none). Never regenerate `APP_KEY`.
+7. **Caches:** `php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache` (re-run after every `.env` or code change; `php artisan optimize:clear` to undo).
+8. **Web server:** document root = `public/`. Use Apache (cPanel/XAMPP) or Nginx/LiteSpeed with PHP-FPM — never `php artisan serve` (single request at a time; it was the main cause of the slowness seen locally). Enable `mod_deflate`, `mod_expires` and `mod_headers` so the rules in `public/.htaccess` apply (gzip for text; one-year immutable caching for hashed `build/` assets; 30 days for images). PHP: `upload_max_filesize`/`post_max_size` ≥ 12M (designs are limited to 10 MB), `memory_limit` ≥ 256M, GD with JPEG/PNG/WEBP and ZipArchive.
+9. **HTTPS and domain:** valid certificate on the real domain, HTTP → HTTPS redirect, `APP_URL` matching it; check that `/i/<key>` links open from WhatsApp and SMS on a real phone.
+10. **Smoke test:** sign in as a customer → open an event → Continue Invitation → send one test invitation to your own phone → open the link → card, RSVP and "Need help?" box visible; upload a PDF and an image design; download one PNG, one PDF and a ZIP; scan the QR at a gate with a test guest, then cancel that guest.
+11. **Rollback:** `php artisan down`; restore the previous release folder and its `public/build`; `php artisan migrate:rollback --step=1` only if the column must go (otherwise leave it — older code ignores it); `php artisan optimize:clear` then re-cache; `php artisan up`. Restore the database dump only if data was damaged — it loses changes made since the backup.
+
+Existing QR codes, admissions and saved designs are not changed by this release. Cards made with an older design are re-rendered the next time they are previewed, downloaded or sent (same QR).

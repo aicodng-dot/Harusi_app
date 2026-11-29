@@ -64,4 +64,5 @@ return [
     'event_created' => 'Your event ":name" has been created.',
     'signed_in' => 'Signed in as :name',
     'logout' => 'Sign out',
+    'pass_line' => 'Single :single · Double :double · Family :special · Cancelled :cancelled',
 ];
