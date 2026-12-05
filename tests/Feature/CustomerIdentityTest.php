@@ -188,7 +188,7 @@ class CustomerIdentityTest extends TestCase
 
     public function test_customer_login_aliases_preserve_existing_labels_and_always_redirect_by_persisted_role(): void
     {
-        foreach (['login' => 'Sign in to Kadify', 'admin.login' => 'Platform Administration', 'scanner.login' => 'Scan Guests'] as $name => $label) {
+        foreach (['login' => 'PangaEvents', 'admin.login' => 'Platform Administration', 'scanner.login' => 'Scan Guests'] as $name => $label) {
             $this->get(route($name))->assertOk()->assertSee($label);
         }
         $this->assertFalse(Route::has('customer.login'));

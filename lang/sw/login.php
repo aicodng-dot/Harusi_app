@@ -15,7 +15,7 @@ return [
     'show_password' => 'Onyesha nenosiri',
     'hide_password' => 'Ficha nenosiri',
     'language' => 'Lugha',
-    'back' => 'Rudi kwenye Karibu',
+    'back' => 'Rudi PangaEvents',
     'invalid_credentials' => 'Taarifa ulizoweka hazilingani na kumbukumbu zetu.',
     'identifier_required' => 'Weka barua pepe au namba yako ya simu.',
     'password_required' => 'Weka nenosiri lako.',

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_network_error">Hatukuweza kufikia PangaEvents. Angalia muunganisho wako wa intaneti kisha ujaribu tena.</string>
+    <string name="app_server_error">Hitilafu imetokea upande wetu. Hakuna kilichobadilishwa. Tafadhali jaribu tena.</string>
+    <string name="app_session_expired">Muda wa kuingia umekwisha. Ingia tena ili kuendelea.</string>
+    <string name="app_choose_file">Chagua faili</string>
+    <string name="app_no_file">Hakuna faili lililochaguliwa</string>
+    <string name="app_loading">Inapakia…</string>
+    <string name="app_open_browser_failed">Hakuna programu ya kufungua kiungo hiki.</string>
+</resources>

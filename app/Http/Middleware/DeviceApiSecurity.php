@@ -17,7 +17,11 @@ class DeviceApiSecurity
 
         $request->headers->set('Accept', 'application/json');
 
-        if (! $request->isSecure()) {
+        // Plain HTTP is allowed only for an explicitly opted-in local development
+        // server (the Android emulator reaches it at http://10.0.2.2). Never in production.
+        $localHttp = app()->environment('local') && config('app.device_api_allow_local_http') === true;
+
+        if (! $request->isSecure() && ! $localHttp) {
             return DeviceApiResponse::error('HTTPS is required.', 426);
         }
 

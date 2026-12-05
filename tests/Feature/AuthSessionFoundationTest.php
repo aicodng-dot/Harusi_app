@@ -170,7 +170,7 @@ class AuthSessionFoundationTest extends TestCase
 
     public function test_login_aliases_are_public_and_share_the_existing_login_action(): void
     {
-        foreach (['login' => 'Sign in to Kadify', 'admin.login' => 'Platform Administration', 'scanner.login' => 'Scan Guests'] as $route => $title) {
+        foreach (['login' => 'PangaEvents', 'admin.login' => 'Platform Administration', 'scanner.login' => 'Scan Guests'] as $route => $title) {
             $this->get(route($route))
                 ->assertOk()
                 ->assertSee($title)

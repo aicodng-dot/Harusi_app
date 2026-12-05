@@ -21,20 +21,20 @@ class RegistrationTest extends TestCase
                 ->assertSee('method="POST" action="'.route('register.store').'"', false)
                 ->assertSee('name="_token"', false)
                 ->assertSee('href="'.route('terms', ['lang' => $language]).'"', false)
+                ->assertSee('href="'.route('privacy', ['lang' => $language]).'"', false)
                 ->assertSee('aria-controls="register-password"', false)
-                ->assertSee('aria-controls="register-password_confirmation"', false)
                 ->assertSessionHas('login_language', $language);
 
-            foreach (['name', 'phone_number', 'email', 'password', 'password_confirmation', 'preferred_language', 'terms'] as $field) {
+            foreach (['name', 'email', 'password', 'terms'] as $field) {
                 $response->assertSee('name="'.$field.'"', false);
             }
-            $this->assertSame(2, substr_count($response->getContent(), 'data-register-toggle'));
+            $this->assertSame(1, substr_count($response->getContent(), 'data-panel-password'));
             $this->get(route('register'))->assertOk()->assertSee('<html lang="'.$language.'">', false);
 
             $this->get(route('terms', ['lang' => $language]))->assertOk()
                 ->assertSee('<html lang="'.$language.'">', false)
                 ->assertSee(__('terms.title', [], $language))
-                ->assertSee(__('terms.draft_title', [], $language))
+                ->assertSee(__('terms.intro', [], $language))
                 ->assertSee('href="'.route('register', ['lang' => $language]).'"', false);
 
             $this->get(route('login'))->assertOk()
@@ -53,7 +53,7 @@ class RegistrationTest extends TestCase
         $this->post(route('register.store'), $this->profile() + [
             'role' => User::ROLE_ADMIN, 'is_platform_admin' => true, 'is_active' => false,
             'event_id' => 999, 'workspace_id' => 999, 'gate_name' => 'Privileged gate',
-        ])->assertRedirect(route('login'))->assertSessionHas('status');
+        ])->assertRedirect(route('customer.home'));
 
         $user = User::query()->sole();
         $this->assertSame('Asha Mushi', $user->name);
@@ -70,7 +70,8 @@ class RegistrationTest extends TestCase
         $this->assertSame($workspaces, DB::table('workspaces')->count());
         $this->assertDatabaseCount('workspace_users', 0);
         $this->assertDatabaseCount('personal_access_tokens', 0);
-        $this->assertGuest();
+        $this->assertAuthenticatedAs($user);
+        $this->post(route('logout'))->assertRedirect(route('login'));
 
         $this->post(route('login.attempt'), [
             'identifier' => '0712345678', 'password' => 'correct-horse-123',

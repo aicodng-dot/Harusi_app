@@ -29,7 +29,7 @@
     <div class="ev-page">
         <header class="ev-header">
             <a class="ev-brand" href="{{ route('customer.home') }}">
-                <img src="{{ asset('assets/pangaevents-mark.svg') }}" width="68" height="76" alt="">
+                <img src="{{ asset('assets/workflow-01/mark.png') }}" width="68" height="76" alt="">
                 <span>PangaEvents</span>
             </a>
             <nav class="ev-languages" aria-label="{{ $t('language') }}">
@@ -48,6 +48,19 @@
         <main class="ev-main" id="ev-main" aria-labelledby="ev-heading">
             <h1 id="ev-heading" class="ev-heading">{{ $t('heading') }}</h1>
             <p class="ev-intro">{{ $t('intro') }}</p>
+
+            @if ($landingDesign || $hasAccountArtwork)
+                <aside class="ev-alert ev-alert-status" aria-label="{{ __('landing.designs', [], $language) }}">
+                    @if ($landingDesign)
+                        {{ __('landing.chosen', [], $language) }} · {{ $landingDesign[1] }}
+                        <a href="{{ route('landing') }}#designs">{{ __('landing.change', [], $language) }}</a>
+                    @endif
+                    @if ($hasAccountArtwork)
+                        {{ __('landing.artwork_on_account', [], $language) }}
+                        <a href="{{ route('customer.artwork') }}">{{ __('landing.artwork_manage', [], $language) }}</a>
+                    @endif
+                </aside>
+            @endif
 
             @if (is_string($eventCreated) && $eventCreated !== '')
                 <p class="ev-alert ev-alert-status" role="status" data-ev-created>{{ $t('event_created', ['name' => $eventCreated]) }}</p>
@@ -133,7 +146,7 @@
                                     @if ($coverArt)
                                         <img class="ev-cover-photo" src="{{ asset('assets/reference_ui/04_Choose_Event_Type/04_Choose_Event_Type_'.$coverArt.'.webp') }}" width="368" height="340" alt="" loading="lazy" decoding="async">
                                     @else
-                                        <img src="{{ asset('assets/pangaevents-mark.svg') }}" width="68" height="76" alt="" loading="lazy">
+                                        <img src="{{ asset('assets/workflow-01/mark.png') }}" width="68" height="76" alt="" loading="lazy">
                                     @endif
                                     @if ($typeLabel)
                                         <span class="ev-cover-type">{{ $typeLabel }}</span>

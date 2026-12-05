@@ -2,29 +2,46 @@
 
 return [
     'title' => 'Terms and Conditions',
-    'draft_title' => 'Draft for owner review',
-    'draft_notice' => 'This wording has not yet been approved by the service owner. The operator’s identity, support contact, privacy notice and any commercial terms must be confirmed before public launch.',
+    'intro' => 'These terms apply when you create a PangaEvents account or use its tools to organize events, manage invitations or check in guests.',
     'back' => 'Back to registration',
     'sections' => [
-        [
-            'title' => 'Using PangaEvents',
-            'body' => 'PangaEvents helps you manage events, invitations, guest lists, check-in and reports. Use it only for events and activities you are authorized to manage. Do not use the service for unlawful activity, impersonation or access to another person’s account or event.',
+        'contract' => [
+            'title' => 'Your agreement',
+            'paragraphs' => ['By accepting these terms when you register, you agree to them with the operator identified below. You must be an adult with capacity to enter this agreement. If you act for an organization, you must have authority to bind it. Staff may use the service only within the permissions they are granted.'],
         ],
-        [
-            'title' => 'Your account and security',
-            'body' => 'Provide accurate registration details, protect your password and sign out on shared devices. Use only the permissions assigned to your account. If you suspect unauthorized access, stop using the affected session and contact your account administrator.',
+        'account' => [
+            'title' => 'Account access and security',
+            'paragraphs' => ['Keep your account details accurate and your password confidential. Sign out on shared devices and promptly report suspected unauthorized access. Organizers must promptly remove access for staff who no longer need it.'],
         ],
-        [
-            'title' => 'Guest information',
-            'body' => 'Add guest information only when you have authority to collect and use it for the event. Explain its intended use to guests, keep it accurate and limit it to what the event needs. Do not share guest lists, tickets or reports with unauthorized people.',
+        'use' => [
+            'title' => 'Acceptable use and guest information',
+            'paragraphs' => ['Use PangaEvents only for lawful events you are authorized to manage. Do not impersonate others, send unsolicited or misleading messages, upload harmful material, bypass access controls or interfere with the service.',
+                'Collect and upload only the guest data needed for your event. You are responsible for providing any required notices, establishing a lawful basis, obtaining permissions and sharing invitations, guest lists and reports only with authorized recipients.'],
         ],
-        [
-            'title' => 'Event and admission decisions',
-            'body' => 'The event organizer remains responsible for invitations, guest records and admission rules. Check the event and guest details before admitting a guest or changing a record. Review unexpected scanner results with the event organizer before taking action.',
+        'content' => [
+            'title' => 'Your content and PangaEvents materials',
+            'paragraphs' => ['You retain your rights in content you upload. You authorize the operator and its service providers to store, process and deliver that content as needed to provide the service you request. Only upload artwork, photos and information you have the right to use and share.',
+                'The operator and its licensors retain their rights in the platform, branding and materials they provide. These terms give you permission to use those materials only as needed to use the service for your events.'],
         ],
-        [
-            'title' => 'Connectivity and records',
-            'body' => 'Plan for connectivity interruptions and verify that important changes have been saved. Keep appropriate copies of records you are authorized to retain. Report incorrect records or technical problems to your account administrator.',
+        'event' => [
+            'title' => 'Events, delivery and admission',
+            'paragraphs' => ['Organizers remain responsible for invitation accuracy, recipients, admission rules and decisions at their events. Delivery and scanning can be affected by connectivity, devices and external providers. Check important records and prepare for interruptions. Only retain or export records you are authorized to keep.'],
+        ],
+        'commercial' => [
+            'title' => 'Paid services, cancellations and refunds',
+            'paragraphs' => ['If you order a paid service, the applicable price, charges, payment terms and any cancellation or refund conditions will be disclosed before you commit to the order. Separate order terms apply to that purchase. Your mandatory consumer rights continue to apply.'],
+        ],
+        'closure' => [
+            'title' => 'Closing an account and restricting access',
+            'paragraphs' => ['You may request account closure using the support contact below. The operator may restrict access where necessary to address unlawful use, a serious breach or a security risk. We will give notice where reasonably practicable and permitted by law. The Privacy Policy explains when records may be retained.'],
+        ],
+        'liability' => [
+            'title' => 'Responsibility and legal rights',
+            'paragraphs' => ['You are responsible for the decisions and actions you take when organizing your event. Nothing in these terms excludes liability that cannot lawfully be excluded or limits any mandatory consumer or data-protection right.'],
+        ],
+        'changes' => [
+            'title' => 'Changes, questions and disputes',
+            'paragraphs' => ['The current terms are published on this page. We will give notice or seek acceptance of material changes where required. For questions or disputes, contact support first if appropriate. These terms are governed by applicable Tanzanian law, subject to any mandatory protections and access to a competent court or regulator.'],
         ],
     ],
 ];

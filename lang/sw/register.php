@@ -24,7 +24,7 @@ return [
     'name_error' => 'Weka jina kamili lenye herufi 1 hadi 120.',
     'email_error' => 'Weka barua pepe halali yenye herufi zisizozidi 160.',
     'phone_error' => 'Weka namba halali ya simu ya Tanzania, kwa mfano +255 712 345 678.',
-    'password_error' => 'Nenosiri liwe na herufi 8 hadi 255 na lilingane na uthibitisho wake.',
+    'password_error' => 'Tumia angalau herufi 8 zisizozidi baiti 72.',
     'language_error' => 'Chagua Kiswahili au English.',
     'terms_required' => 'Soma na ukubali Sheria na Masharti ili kuendelea.',
     'identity_exists' => 'Barua pepe au namba hii ya simu tayari imesajiliwa. Ingia au tumia taarifa nyingine.',

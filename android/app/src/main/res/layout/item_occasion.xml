@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .occasion-bar li -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:drawablePadding="7.2dp"
+    android:drawableTint="@color/occasion_icon"
+    android:fontFamily="@font/inter_bold"
+    android:gravity="center_vertical"
+    android:paddingStart="7.7dp"
+    android:paddingTop="2.4dp"
+    android:paddingEnd="7.7dp"
+    android:paddingBottom="2.4dp"
+    android:textColor="@color/emerald"
+    android:textSize="12.5sp" />

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_panel_header" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/bg_panel"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="20.5dp">
+
+            <TextView
+                style="@style/Text.H2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="-0.02"
+                android:text="@string/register_title"
+                android:textSize="36sp" />
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:text="@string/register_description" />
+
+            <TextView
+                android:id="@+id/own_status"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:background="@drawable/bg_status"
+                android:paddingStart="12dp"
+                android:paddingTop="8.8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8.8dp"
+                android:text="@string/landing_artwork_title"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/selection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:background="@drawable/bg_selection"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8.8dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/selection_image"
+                    android:layout_width="37.6dp"
+                    android:layout_height="48dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="11dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="@string/landing_chosen" />
+
+                    <TextView
+                        android:id="@+id/selection_name"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/alert_error"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:accessibilityLiveRegion="assertive"
+                android:textColor="#942018"
+                android:textSize="14.4sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/privacy"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:background="@drawable/btn_text_ripple"
+                android:minHeight="44dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="@string/legal_registration_privacy"
+                android:textColor="@color/green_button"
+                android:textSize="14sp" />
+
+            <TextView style="@style/Panel.Label" android:labelFor="@+id/name" android:text="@string/register_name" />
+            <EditText
+                android:id="@+id/name"
+                style="@style/Panel.Input"
+                android:autofillHints="name"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="120" />
+            <TextView android:id="@+id/name_error" style="@style/Panel.Error" />
+
+            <TextView style="@style/Panel.Label" android:labelFor="@+id/email" android:text="@string/register_email" />
+            <EditText
+                android:id="@+id/email"
+                style="@style/Panel.Input"
+                android:autofillHints="emailAddress"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:maxLength="160" />
+            <TextView android:id="@+id/email_error" style="@style/Panel.Error" />
+
+            <TextView style="@style/Panel.Label" android:labelFor="@+id/password" android:text="@string/register_password" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/password"
+                    style="@style/Panel.Input"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:maxLength="72" />
+
+                <ImageButton
+                    android:id="@+id/password_toggle"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="5.6dp"
+                    android:background="@drawable/btn_icon_round"
+                    android:padding="11dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_auth_eye"
+                    android:tint="@color/emerald" />
+            </LinearLayout>
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4.5dp"
+                android:text="@string/register_password_hint" />
+            <TextView android:id="@+id/password_error" style="@style/Panel.Error" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/terms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/emerald"
+                    android:contentDescription="@string/register_agree"
+                    android:minWidth="44dp"
+                    android:minHeight="44dp" />
+
+                <TextView
+                    android:id="@+id/terms_label"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="44dp"
+                    android:gravity="center_vertical"
+                    android:textSize="13.6sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/terms_error" style="@style/Panel.Error" />
+
+            <LinearLayout
+                android:id="@+id/submit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:background="@drawable/btn_gold"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:orientation="horizontal"
+                android:stateListAnimator="@animator/press">
+
+                <ProgressBar
+                    android:id="@+id/submit_spinner"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="9dp"
+                    android:indeterminateTint="#0B2B22"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/submit_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/landing_register"
+                    android:textColor="#0B2B22"
+                    android:textSize="13.8sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_have_account" />
+
+                <TextView
+                    android:id="@+id/login"
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/btn_text_ripple"
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/register_login"
+                    android:textColor="@color/green_button" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

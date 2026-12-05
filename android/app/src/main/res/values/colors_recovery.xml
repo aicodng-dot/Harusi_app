@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 11_forgot_password.css tokens -->
+<resources>
+    <color name="fp_bg">#F9F8F5</color>
+    <color name="fp_ink">#12201C</color>
+    <color name="fp_text">#1B2420</color>
+    <color name="fp_muted">#5B6E68</color>
+    <color name="fp_evergreen">#15493E</color>
+    <color name="fp_label">#17473C</color>
+    <color name="fp_icon">#779C8B</color>
+    <color name="fp_chip_muted">#9E969F</color>
+    <color name="fp_error">#B3261E</color>
+    <color name="fp_invalid">#8A3A22</color>
+</resources>

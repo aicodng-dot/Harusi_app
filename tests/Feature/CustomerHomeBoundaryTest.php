@@ -175,7 +175,19 @@ class CustomerHomeBoundaryTest extends TestCase
         $this->assertContains('throttle:rsvp', Route::getRoutes()->getByName('invitations.public.rsvp')->gatherMiddleware());
         // + the "Guests added" confirmation screen,
         // + "upload my own design" and the on-demand card inside a sending run.
-        $this->assertCount(177, Route::getRoutes());
+        foreach (['landing', 'privacy'] as $name) {
+            $route = Route::getRoutes()->getByName($name);
+            $this->assertSame(['GET', 'HEAD'], $route->methods());
+            $this->assertNotContains('auth', $route->gatherMiddleware());
+        }
+        // Workflow 01 adds two public pages and three protected account-artwork routes,
+        // + 9 Android customer-app API routes (bearer tokens with customer-only abilities, no session).
+        foreach (['me' => 'read', 'design' => 'write', 'artwork' => 'write', 'logout' => 'logout'] as $name => $ability) {
+            $route = Route::getRoutes()->getByName('api.v1.customer.'.$name);
+            $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
+            $this->assertNotContains('web', $route->gatherMiddleware());
+        }
+        $this->assertCount(191, Route::getRoutes());
         $before = $this->snapshot(DB::connection());
 
         $this->get('/customer')->assertRedirect(route('login'));

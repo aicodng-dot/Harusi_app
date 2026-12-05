@@ -24,7 +24,7 @@ return [
     'name_error' => 'Enter your full name using 1 to 120 characters.',
     'email_error' => 'Enter a valid email address using no more than 160 characters.',
     'phone_error' => 'Enter a valid Tanzania phone number, for example +255 712 345 678.',
-    'password_error' => 'Use a password of 8 to 255 characters and enter the same password in both fields.',
+    'password_error' => 'Use at least 8 characters and no more than 72 bytes.',
     'language_error' => 'Choose Kiswahili or English.',
     'terms_required' => 'Read and accept the Terms and Conditions to continue.',
     'identity_exists' => 'That email address or phone number is already registered. Sign in or use different details.',

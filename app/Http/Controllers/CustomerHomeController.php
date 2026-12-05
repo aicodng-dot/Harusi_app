@@ -39,6 +39,8 @@ class CustomerHomeController extends Controller
         $data = [
             'language' => $language,
             'accountName' => $user->name,
+            'landingDesign' => \App\Support\LandingDesigns::CARDS[$user->preferred_invitation_design] ?? null,
+            'hasAccountArtwork' => $user->invitation_artwork_path !== null,
             'search' => $search,
             'filter' => $filter,
             'workspaces' => collect(),
@@ -163,7 +165,8 @@ class CustomerHomeController extends Controller
             ->orderBy('w.name')->orderBy('w.id');
     }
 
-    private function authorizedEvents(Connection $connection, User $user): Builder
+    /** The SQL-authorized events this customer may open (shared with the Android app API). */
+    public static function authorizedEvents(Connection $connection, User $user): Builder
     {
         return $connection->table('events as e')->useWritePdo()
             ->whereNotNull('e.workspace_id')

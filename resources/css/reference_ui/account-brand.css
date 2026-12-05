@@ -1,0 +1,31 @@
+@font-face {
+    font-family: PangaEvents Playfair;
+    src: url('../../../public/assets/invitation/fonts/PlayfairDisplay-400.ttf') format('truetype');
+    font-display: swap;
+}
+body.fp-body {
+    background: radial-gradient(ellipse at 20% 10%, #f5e9d9, transparent 50%), #faf7f0;
+}
+.fp-heading, .rs-heading, .fp-brand {
+    font-family: "PangaEvents Playfair", Georgia, serif;
+    color: #092d25;
+}
+.fp-submit, .rs-submit {
+    background: linear-gradient(#ffde8b, #ffba34);
+    color: #092d25;
+    border: 1px solid #c6a36a;
+}
+.fp-submit:hover, .rs-submit:hover {
+    background: #ffd16c;
+    color: #092d25;
+}
+@media (min-width: 48rem) {
+    .fp-page {
+        margin-block: 1.5rem;
+        border: 1px solid #e4d9c7;
+        border-radius: 1.15rem;
+        box-shadow: 0 8px 30px #42291514;
+        background: #fffbf4;
+    }
+}
+.fp-brand { text-decoration: none; display: flex; align-items: center; justify-content: center; gap: .4rem; }

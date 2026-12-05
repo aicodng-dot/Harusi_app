@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_panel_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_panel"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="20.5dp">
+
+            <TextView
+                style="@style/Text.H2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/landing_artwork_title"
+                android:textSize="36sp" />
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:text="@string/landing_artwork_help" />
+
+            <TextView
+                android:id="@+id/status"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Panel.Label"
+                android:text="@string/landing_artwork_file" />
+
+            <LinearLayout
+                android:id="@+id/file_field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field_panel"
+                android:gravity="center_vertical"
+                android:minHeight="45.6dp"
+                android:orientation="horizontal"
+                android:padding="6dp">
+
+                <TextView
+                    android:id="@+id/choose"
+                    style="@style/Btn.Light"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp"
+                    android:text="@string/app_choose_file"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/file_name"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="middle"
+                    android:singleLine="true"
+                    android:text="@string/app_no_file"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/file_error" style="@style/Panel.Error" />
+
+            <LinearLayout
+                android:id="@+id/submit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13.6dp"
+                android:background="@drawable/btn_green"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:orientation="horizontal"
+                android:stateListAnimator="@animator/press">
+
+                <ProgressBar
+                    android:id="@+id/submit_spinner"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="9dp"
+                    android:indeterminateTint="@color/white"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/submit_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/landing_artwork_save"
+                    android:textColor="@color/white"
+                    android:textSize="13.8sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/my_events"
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_text_ripple"
+                android:gravity="center_vertical"
+                android:text="@string/landing_events"
+                android:textColor="@color/green_button" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

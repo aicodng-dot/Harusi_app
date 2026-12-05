@@ -56,6 +56,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'invitation_artwork_path',
         'is_platform_admin',
     ];
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .panel-form (landing.css): register and artwork forms. -->
+<resources>
+    <style name="Panel.Label" parent="Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">13.6dp</item>
+        <item name="android:layout_marginBottom">4.5dp</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+    </style>
+    <style name="Panel.Input" parent="android:Widget.EditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">45.6dp</item>
+        <item name="android:background">@drawable/bg_field_panel</item>
+        <item name="android:paddingStart">8.8dp</item>
+        <item name="android:paddingEnd">8.8dp</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="Panel.Error" parent="Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4.5dp</item>
+        <item name="android:textColor">#942018</item>
+        <item name="android:textSize">14.4sp</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+</resources>

@@ -14,77 +14,34 @@ class Screen03RegistrationScreenTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_renders_the_reference_form_in_swahili_by_default(): void
+    public function test_registration_renders_the_essential_fields_in_swahili_by_default(): void
     {
-        $response = $this->get(route('register'))
+        $this->get(route('register'))
             ->assertOk()
-            ->assertViewIs('reference_ui.02_register_account')
+            ->assertViewIs('landing.register')
             ->assertViewHas('language', 'sw')
             ->assertSee('<html lang="sw">', false)
-            ->assertSeeInOrder([
-                'Jisajili Akaunti Mpya',
-                'Tengeneza akaunti yako kuanza.',
-                'Jina Kamili',
-                'Namba ya Simu',
-                '+255 712 345 678',
-                'Barua Pepe',
-                'Nenosiri',
-                'Angalau herufi 8.',
-                'Thibitisha Nenosiri',
-                'Lugha Inayopendelewa',
-                'Kiswahili',
-                'Nakubaliana na',
-                'Sheria na Masharti',
-                'Jisajili',
-                'Tayari una akaunti?',
-                'Ingia',
-            ])
-            ->assertSee('method="POST" action="'.route('register.store').'"', false)
+            ->assertSeeInOrder(['Jisajili Akaunti Mpya', 'Jina Kamili', 'Barua Pepe', 'Nenosiri', 'Nakubaliana na', 'Sheria na Masharti'])
             ->assertSee('name="_token"', false)
-            ->assertSee('type="tel" inputmode="tel"', false)
-            ->assertSee('autocomplete="name"', false)
-            ->assertSee('autocomplete="tel"', false)
-            ->assertSee('type="email" inputmode="email"', false)
-            ->assertSee('autocomplete="email"', false)
-            ->assertSee('Tanzania +255', false)
-            ->assertSee('<option value="sw" lang="sw" selected>', false)
-            ->assertSee('href="'.e(route('terms', ['lang' => 'sw'])).'" target="_blank" rel="noopener"', false);
-
-        $html = $response->getContent();
-        $this->assertSame(2, substr_count($html, 'autocomplete="new-password"'));
-        $this->assertSame(2, substr_count($html, 'type="password"'));
-        $this->assertSame(2, substr_count($html, 'data-register-toggle'));
-        $this->assertStringNotContainsString('name="role"', $html);
-        $this->assertStringNotContainsString('name="workspace', $html);
-        $this->assertDatabaseCount('users', 0);
+            ->assertSee('autocomplete="new-password"', false)
+            ->assertSee('data-panel-password', false)
+            ->assertDontSee('name="phone_number"', false)
+            ->assertDontSee('name="password_confirmation"', false)
+            ->assertDontSee('name="preferred_language"', false)
+            ->assertDontSee('name="role"', false);
     }
 
-    public function test_welcome_anza_back_arrow_and_login_link_navigate_with_the_selected_language(): void
+    public function test_english_selection_translates_the_form_and_preserves_the_design(): void
     {
-        $this->get(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'en']))
-            ->assertSee('href="'.e(route('register', ['lang' => 'en'])).'"', false);
-
-        $this->get(route('register', ['lang' => 'en']))
-            ->assertOk()
-            ->assertSee('class="reg-back" href="'.e(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'en'])).'"', false)
-            ->assertSee('href="'.e(route('login', ['lang' => 'en'])).'"', false);
-
-        $this->get(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'en']))->assertOk();
-        $this->get(route('login', ['lang' => 'en']))->assertOk();
-    }
-
-    public function test_english_selection_translates_the_form_and_persists(): void
-    {
-        $this->get(route('register', ['lang' => 'en']))
+        $this->get(route('register', ['lang' => 'en', 'design' => 'ivory-botanicals']))
             ->assertOk()
             ->assertSessionHas('login_language', 'en')
             ->assertSee('<html lang="en">', false)
-            ->assertSeeInOrder(['Create a New Account', 'Full Name', 'Phone Number', 'Email Address', 'Password', 'At least 8 characters.', 'Confirm Password', 'Preferred Language', 'I agree to the', 'Terms and Conditions', 'Create Account', 'Already have an account?', 'Log in'])
-            ->assertSee('<option value="en" lang="en" selected>', false);
-
-        $english = $this->get(route('register'))->assertViewHas('language', 'en')->getContent();
-        $this->assertMatchesRegularExpression('/class="reg-language is-active"\s+href="[^"]*lang=en"\s+lang="en"[^>]*aria-current="true"/', $english);
-
+            ->assertSeeInOrder(['Create a New Account', 'Amina & Juma', 'Full Name', 'Email Address', 'Password', 'At least 8 characters.'])
+            ->assertSee('name="design" value="ivory-botanicals"', false)
+            ->assertSee('lang=sw&amp;design=ivory-botanicals', false)
+            ->assertSee('href="'.e(route('login', ['design' => 'ivory-botanicals', 'lang' => 'en'])).'"', false);
+        $this->get(route('register'))->assertViewHas('language', 'en');
         $this->from(route('register'))->post(route('register.store'), [])
             ->assertSessionHasErrors(['name' => __('register.name_error', [], 'en')]);
     }
@@ -99,8 +56,7 @@ class Screen03RegistrationScreenTest extends TestCase
             'workspace_id' => 7,
             'event_id' => 9,
         ])
-            ->assertRedirect(route('login'))
-            ->assertSessionHas('status', __('register.created', [], 'sw'));
+            ->assertRedirect(route('customer.home'));
 
         $user = User::query()->sole();
         $this->assertSame('Neema Kweka', $user->name);
@@ -115,10 +71,6 @@ class Screen03RegistrationScreenTest extends TestCase
         // Approved contract: registration provisions no workspace; the customer creates one later.
         $this->assertSame($workspaces, DB::table('workspaces')->count());
         $this->assertDatabaseCount('workspace_users', 0);
-        $this->assertGuest();
-
-        $this->post(route('login.attempt'), ['identifier' => 'neema@example.invalid', 'password' => 'correct-horse-123'])
-            ->assertRedirect(route('customer.home'));
         $this->assertAuthenticatedAs($user);
         $this->get(route('customer.home'))->assertOk();
         $this->get(route('admin.dashboard'))->assertForbidden();
@@ -127,7 +79,8 @@ class Screen03RegistrationScreenTest extends TestCase
     #[DataProvider('equivalentPhones')]
     public function test_equivalent_tanzanian_phone_formats_resolve_to_one_canonical_identity(string $first, string $second): void
     {
-        $this->post(route('register.store'), $this->profile(['phone_number' => $first]))->assertRedirect(route('login'));
+        $this->post(route('register.store'), $this->profile(['phone_number' => $first]))->assertRedirect(route('customer.home'));
+        $this->post(route('logout'))->assertRedirect(route('login'));
         $this->assertSame('+255788000001', User::query()->sole()->phone_number);
 
         $this->from(route('register'))
@@ -159,7 +112,7 @@ class Screen03RegistrationScreenTest extends TestCase
         $this->assertDatabaseCount('users', 1);
     }
 
-    public function test_password_mismatch_is_refused_and_shown_beside_the_confirmation_field(): void
+    public function test_legacy_password_mismatch_is_refused_and_shown_beside_the_password(): void
     {
         $response = $this->followingRedirects()
             ->from(route('register'))
@@ -168,10 +121,7 @@ class Screen03RegistrationScreenTest extends TestCase
             ->assertDontSee('correct-horse-123')
             ->assertSee('value="Neema Kweka"', false);
 
-        $html = $response->getContent();
-        $mismatch = preg_quote(e(__('register.password_mismatch', [], 'sw')), '/');
-        $this->assertMatchesRegularExpression('/<p id="reg-error-password_confirmation" class="reg-error"\s*>'.$mismatch.'<\/p>/', $html);
-        $this->assertMatchesRegularExpression('/<p id="reg-error-password" class="reg-error"\s+hidden\s*><\/p>/', $html);
+        $response->assertSee(__('register.password_mismatch', [], 'sw'))->assertSee('id="register-password-error"', false);
 
         $this->assertDatabaseCount('users', 0);
     }
@@ -180,32 +130,31 @@ class Screen03RegistrationScreenTest extends TestCase
     {
         $this->from(route('register'))->post(route('register.store'), [])
             ->assertRedirect(route('register'))
-            ->assertSessionHasErrors(['name', 'email', 'phone_number', 'password', 'preferred_language', 'terms']);
+            ->assertSessionHasErrors(['name', 'email', 'password', 'terms']);
 
         $this->from(route('register'))->post(route('register.store'), $this->profile(['terms' => null]))
             ->assertSessionHasErrors(['terms' => __('register.terms_required', [], 'sw')]);
 
         $this->followingRedirects()->from(route('register'))->post(route('register.store'), $this->profile(['terms' => null]))
-            ->assertSee('id="reg-alert" class="reg-alert" role="alert"', false)
+            ->assertSee('id="register-terms-error" role="alert"', false)
             ->assertSee(e(__('register.terms_required', [], 'sw')), false)
-            ->assertSee('aria-invalid="true" aria-describedby="reg-error-terms"', false);
+            ->assertSee('aria-invalid="true" aria-describedby="register-terms-error"', false);
 
         $this->assertDatabaseCount('users', 0);
     }
 
     public function test_preferred_language_is_saved_from_the_form(): void
     {
-        $this->post(route('register.store'), $this->profile(['preferred_language' => 'en']))->assertRedirect(route('login'));
+        $this->post(route('register.store'), $this->profile(['preferred_language' => 'en']))->assertRedirect(route('customer.home'));
 
         $this->assertSame('en', User::query()->sole()->preferred_language);
     }
 
     public function test_repeated_submission_creates_only_one_account(): void
     {
-        $this->post(route('register.store'), $this->profile())->assertRedirect(route('login'));
+        $this->post(route('register.store'), $this->profile())->assertRedirect(route('customer.home'));
         $this->from(route('register'))->post(route('register.store'), $this->profile())
-            ->assertRedirect(route('register'))
-            ->assertSessionHasErrors();
+            ->assertRedirect(route('login'));
 
         $this->assertDatabaseCount('users', 1);
     }
@@ -228,7 +177,7 @@ class Screen03RegistrationScreenTest extends TestCase
         $this->assertDatabaseCount('users', 0);
         User::flushEventListeners();
 
-        $this->post(route('register.store'), $this->profile())->assertRedirect(route('login'));
+        $this->post(route('register.store'), $this->profile())->assertRedirect(route('customer.home'));
         $this->assertDatabaseCount('users', 1);
     }
 

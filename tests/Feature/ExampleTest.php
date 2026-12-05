@@ -15,6 +15,6 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertViewIs('reference_ui.01_splash_screen');
+        $response->assertViewIs('landing.index');
     }
 }

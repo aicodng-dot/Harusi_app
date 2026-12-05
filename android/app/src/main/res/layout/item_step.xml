@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .how-band li: numbered gold circle, icon, title + text -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/step_number"
+        android:layout_width="27.2dp"
+        android:layout_height="27.2dp"
+        android:background="@drawable/bg_step_number"
+        android:fontFamily="@font/inter_extrabold"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/emerald"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/step_icon"
+        android:layout_width="25.6dp"
+        android:layout_height="25.6dp"
+        android:layout_marginStart="9.6dp"
+        android:importantForAccessibility="no"
+        android:tint="@color/green_icon" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="9.6dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/step_title"
+            style="@style/Text.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/step_body"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2.9dp"
+            android:lineSpacingMultiplier="1.08"
+            android:textSize="14.2sp" />
+    </LinearLayout>
+</LinearLayout>

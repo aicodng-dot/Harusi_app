@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- @keyframes enter { from { opacity: 0; transform: translateY(.7rem) } } over .25s -->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:interpolator="@android:interpolator/decelerate_quad" android:duration="250">
+    <alpha android:fromAlpha="0" android:toAlpha="1"/>
+    <translate android:fromYDelta="2%" android:toYDelta="0"/>
+</set>

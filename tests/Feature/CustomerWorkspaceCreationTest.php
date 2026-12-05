@@ -115,6 +115,9 @@ class CustomerWorkspaceCreationTest extends TestCase
             'customer.events.guests.added' => null];
         // Self-service: own profile, edit/delete own event, edit/delete own guest (method, throttle, numeric ids).
         $selfService = [
+            'customer.artwork' => [['GET', 'HEAD'], null, []],
+            'customer.artwork.store' => [['POST'], 'throttle:10,1', []],
+            'customer.artwork.select' => [['POST'], 'throttle:20,1', []],
             'customer.profile' => [['GET', 'HEAD'], null, []], 'customer.profile.update' => [['PUT'], 'throttle:20,1', []],
             'customer.profile.password' => [['PUT'], 'throttle:10,1', []], 'customer.help' => [['GET', 'HEAD'], null, []],
             'customer.events.edit' => [['GET', 'HEAD'], null, ['event']], 'customer.events.update' => [['PUT'], 'throttle:30,1', ['event']],
@@ -185,7 +188,7 @@ class CustomerWorkspaceCreationTest extends TestCase
         // The 100-route inventory gained only the public onboarding pages (Working Flows 02-03);
         // they carry no role or authority middleware.
         $onboarding = ['reference_ui.10_welcome_how_it_works.show' => ['GET', 'HEAD'], 'register' => ['GET', 'HEAD'],
-            'register.store' => ['POST'], 'terms' => ['GET', 'HEAD']];
+            'register.store' => ['POST'], 'terms' => ['GET', 'HEAD'], 'landing' => ['GET', 'HEAD'], 'privacy' => ['GET', 'HEAD']];
         foreach ($onboarding as $name => $methods) {
             $route = Route::getRoutes()->getByName($name);
             $this->assertNotNull($route);
@@ -195,8 +198,9 @@ class CustomerWorkspaceCreationTest extends TestCase
         $this->assertContains('throttle:5,1', Route::getRoutes()->getByName('register.store')->gatherMiddleware());
         // + 15 invitation-workflow customer routes (incl. upload own design), the signed invitation media route, the 6 Add/Import Guest routes,
         // the 9 customer self-service routes, the customer Help page, the 7 admin customer-management routes,
-        // the 14 Sharing Center routes (incl. on-demand card), the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply.
-        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1, Route::getRoutes());
+        // the 14 Sharing Center routes (incl. on-demand card), the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply,
+        // and the 9 Workflow 01 Android customer-app API routes.
+        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1 + 3 + 9, Route::getRoutes());
     }
 
     #[DataProvider('languages')]

@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+def devUrl = (project.findProperty('pangaeventsDevUrl') ?: 'http://10.0.2.2:8772/').toString()
+def prodUrl = (project.findProperty('pangaeventsUrl') ?: 'https://pangaevents.example/').toString()
+// Same value as the website's PANGAEVENTS_SUPPORT_EMAIL; empty shows the website's placeholder text.
+def supportEmail = (project.findProperty('pangaeventsSupportEmail') ?: '').toString()
+
+android {
+    namespace 'com.pangaevents.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.pangaevents.app'
+        // Android 8.0+: native font resources (res/font) without AndroidX.
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'SUPPORT_EMAIL', "\"${supportEmail}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField 'String', 'API_BASE_URL', "\"${devUrl}\""
+            manifestPlaceholders = [resetHost: new URI(devUrl).host, resetScheme: new URI(devUrl).scheme]
+        }
+        release {
+            if (!prodUrl.startsWith('https://')) {
+                throw new GradleException('pangaeventsUrl must be an https:// URL for release builds.')
+            }
+            buildConfigField 'String', 'API_BASE_URL', "\"${prodUrl}\""
+            manifestPlaceholders = [resetHost: new URI(prodUrl).host, resetScheme: 'https']
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

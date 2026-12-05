@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .hero-benefits li -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/pill_benefit"
+    android:drawablePadding="7dp"
+    android:drawableTint="@color/bright"
+    android:fontFamily="@font/inter_semibold"
+    android:gravity="center_vertical"
+    android:lineSpacingMultiplier="1.05"
+    android:minHeight="42.4dp"
+    android:paddingStart="8.8dp"
+    android:paddingTop="6.7dp"
+    android:paddingEnd="8.8dp"
+    android:paddingBottom="6.7dp"
+    android:textColor="@color/white"
+    android:textSize="12.2sp" />

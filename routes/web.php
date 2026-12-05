@@ -21,7 +21,9 @@ use App\Http\Controllers\CustomerInvitationTemplateController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\CustomerRsvpController;
 use App\Http\Controllers\CustomerShareController;
+use App\Http\Controllers\InvitationArtworkController;
 use App\Http\Controllers\InvitationMediaController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\CustomerWorkspaceController;
 use App\Http\Controllers\PasswordRecoveryController;
 use App\Http\Controllers\PublicInvitationController;
@@ -33,12 +35,14 @@ use App\Http\Controllers\WelcomeScreenController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [SplashScreenController::class, 'show'])->name('reference_ui.01_splash_screen.show');
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/privacy', [LandingController::class, 'privacy'])->name('privacy');
+Route::get('/intro', [SplashScreenController::class, 'show'])->name('reference_ui.01_splash_screen.show');
 Route::get('/welcome', [WelcomeScreenController::class, 'show'])->name('reference_ui.10_welcome_how_it_works.show');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/register', [RegistrationController::class, 'create'])->name('register');
 Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:5,1')->name('register.store');
-Route::view('/terms', 'auth.terms')->name('terms');
+Route::get('/terms', [LandingController::class, 'terms'])->name('terms');
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
 Route::get('/scanner/login', [AuthController::class, 'showLogin'])->middleware('scanner.https')->name('scanner.login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.attempt');
@@ -50,6 +54,11 @@ Route::post('/reset-password', [PasswordRecoveryController::class, 'update'])->m
 
 Route::get('/customer', [CustomerHomeController::class, 'index'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.home');
+Route::middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->group(function () {
+    Route::get('/customer/invitation-artwork', [InvitationArtworkController::class, 'create'])->name('customer.artwork');
+    Route::post('/customer/invitation-artwork', [InvitationArtworkController::class, 'store'])->middleware('throttle:10,1')->name('customer.artwork.store');
+    Route::post('/customer/invitation-design', [InvitationArtworkController::class, 'select'])->middleware('throttle:20,1')->name('customer.artwork.select');
+});
 Route::get('/customer/workspaces/create', [CustomerWorkspaceController::class, 'create'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.workspaces.create');
 Route::post('/customer/workspaces', [CustomerWorkspaceController::class, 'store'])

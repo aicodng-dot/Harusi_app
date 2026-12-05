@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only states (network, sessions, file picking). Website text lives in strings_web.xml. -->
+<resources>
+    <string name="app_name" translatable="false">PangaEvents</string>
+    <string name="app_network_error">We could not reach PangaEvents. Check your internet connection and try again.</string>
+    <string name="app_server_error">Something went wrong on our side. Nothing was changed. Please try again.</string>
+    <string name="app_session_expired">Your session has ended. Log in again to continue.</string>
+    <string name="app_choose_file">Choose file</string>
+    <string name="app_no_file">No file chosen</string>
+    <string name="app_loading">Loading…</string>
+    <string name="app_open_browser_failed">No app is available to open this link.</string>
+</resources>

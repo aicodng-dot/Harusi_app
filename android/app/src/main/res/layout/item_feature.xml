@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .feature-strip article -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="2.4dp"
+    android:paddingTop="9.6dp"
+    android:paddingEnd="2.4dp"
+    android:paddingBottom="9.6dp">
+
+    <FrameLayout
+        android:layout_width="55.2dp"
+        android:layout_height="50.4dp"
+        android:background="@drawable/bg_feature_icon">
+
+        <ImageView
+            android:id="@+id/feature_icon"
+            android:layout_width="29.6dp"
+            android:layout_height="29.6dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:tint="@color/green_icon" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/feature_title"
+            style="@style/Text.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true" />
+
+        <TextView
+            android:id="@+id/feature_body"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2.9dp"
+            android:lineSpacingMultiplier="1.08"
+            android:textSize="14.2sp" />
+    </LinearLayout>
+</LinearLayout>

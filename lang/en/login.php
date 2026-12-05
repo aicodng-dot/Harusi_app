@@ -15,7 +15,7 @@ return [
     'show_password' => 'Show password',
     'hide_password' => 'Hide password',
     'language' => 'Language',
-    'back' => 'Back to Welcome',
+    'back' => 'Back to PangaEvents',
     'invalid_credentials' => 'The provided credentials do not match our records.',
     'identifier_required' => 'Enter your email or phone number.',
     'password_required' => 'Enter your password.',

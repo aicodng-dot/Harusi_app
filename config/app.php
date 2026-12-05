@@ -13,6 +13,11 @@ return [
     |
     */
 
+    'support_email' => env('PANGAEVENTS_SUPPORT_EMAIL'),
+
+    // Local Android emulator testing only: honoured solely when APP_ENV=local.
+    'device_api_allow_local_http' => (bool) env('DEVICE_API_ALLOW_LOCAL_HTTP', false),
+
     'name' => env('APP_NAME', 'Laravel'),
 
     /*

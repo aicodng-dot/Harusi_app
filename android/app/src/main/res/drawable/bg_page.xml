@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- body: radial-gradient(ellipse at 18% 18%, #f5e9d9 0%, transparent 43%), ivory -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="@color/ivory"/></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.18" android:centerY="0.1" android:gradientRadius="320dp" android:startColor="#FFF5E9D9" android:endColor="#00FAF7F0"/></shape></item>
+</layer-list>

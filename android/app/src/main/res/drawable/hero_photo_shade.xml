@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .hero-image::after: linear-gradient(270deg, #092d256d, transparent 42%) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:angle="180" android:startColor="#6D092D25" android:centerX="0.42" android:centerColor="#00092D25" android:endColor="#00092D25"/></shape>

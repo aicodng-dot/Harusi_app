@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- .gallery-card: artwork (contain, rounded, soft drop shadow) + "Use This Design" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="149dp"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/card_frame"
+        android:layout_width="match_parent"
+        android:layout_height="197dp"
+        android:background="@drawable/btn_text_ripple"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingTop="5.6dp"
+        android:stateListAnimator="@animator/press">
+
+        <ImageView
+            android:id="@+id/card_image"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:elevation="2dp"
+            android:outlineProvider="background"
+            android:background="@drawable/bg_card_image"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/card_use"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/btn_text_ripple"
+        android:fontFamily="@font/inter_bold"
+        android:gravity="center"
+        android:minHeight="44dp"
+        android:paddingStart="6.4dp"
+        android:paddingEnd="6.4dp"
+        android:text="@string/landing_use"
+        android:textColor="@color/green_link"
+        android:textSize="11.8sp" />
+</LinearLayout>

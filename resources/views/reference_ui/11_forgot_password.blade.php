@@ -20,7 +20,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#f9f8f5">
     <title>{{ $t('page_title') }} · PangaEvents</title>
-    @vite(['resources/css/reference_ui/11_forgot_password.css', 'resources/js/reference_ui/11_forgot_password.js'])
+    @vite(['resources/css/reference_ui/11_forgot_password.css', 'resources/js/reference_ui/11_forgot_password.js', 'resources/css/reference_ui/account-brand.css'])
 </head>
 <body class="fp-body">
     <div class="fp-page">
@@ -28,7 +28,7 @@
             <a class="fp-back" href="{{ route('login', ['lang' => $language]) }}" aria-label="{{ $t('back') }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
             </a>
-            <p class="fp-brand">PangaEvents</p>
+            <a class="fp-brand" href="{{ route('landing', ['lang' => $language]) }}"><img src="{{ asset('assets/workflow-01/mark.png') }}" width="28" height="22" alt="">PangaEvents</a>
             <nav class="fp-languages" aria-label="{{ $t('language') }}">
                 @foreach (['sw' => 'SW', 'en' => 'EN'] as $locale => $label)
                     <a

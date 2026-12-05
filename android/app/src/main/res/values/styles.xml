@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Type and button styles mirroring resources/css/landing.css (1 CSS px = 1 dp at the mobile viewport). -->
+<resources>
+    <!-- Namespaces for the dotted style names below. -->
+    <style name="Auth" />
+    <style name="Fp" />
+    <style name="Panel" />
+    <style name="Text" parent="android:Widget.TextView">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="Text.Eyebrow">
+        <item name="android:fontFamily">@font/inter_extrabold</item>
+        <item name="android:textColor">@color/eyebrow</item>
+        <item name="android:textSize">12.6sp</item>
+        <item name="android:letterSpacing">0.045</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:layout_marginBottom">5.6dp</item>
+    </style>
+    <!-- h2: Playfair 600 (synthesized from 400 as on the website), -0.035em -->
+    <style name="Text.H2">
+        <item name="android:fontFamily">@font/playfair_regular</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/emerald</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:letterSpacing">-0.035</item>
+        <item name="android:lineSpacingMultiplier">0.94</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="Text.H3">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.0</item>
+    </style>
+    <style name="Text.Small">
+        <item name="android:textSize">14.2sp</item>
+        <item name="android:lineSpacingMultiplier">1.08</item>
+    </style>
+    <style name="Text.Muted">
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="Btn" parent="android:Widget.Button">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">13.8sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">7dp</item>
+        <item name="android:stateListAnimator">@animator/press</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Btn.Gold">
+        <item name="android:background">@drawable/btn_gold</item>
+        <item name="android:textColor">#0B2B22</item>
+        <item name="android:drawableTint">#0B2B22</item>
+    </style>
+    <style name="Btn.OutlineHero">
+        <item name="android:background">@drawable/btn_outline_hero</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:drawableTint">@color/white</item>
+    </style>
+    <style name="Btn.Green">
+        <item name="android:background">@drawable/btn_green</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:drawableTint">@color/white</item>
+    </style>
+    <style name="Btn.Light">
+        <item name="android:background">@drawable/btn_light</item>
+        <item name="android:textColor">@color/emerald</item>
+        <item name="android:drawableTint">@color/emerald</item>
+    </style>
+    <style name="Btn.Text">
+        <item name="android:background">@drawable/btn_text_ripple</item>
+        <item name="android:textColor">@color/green_link</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Sign-in / account screens (reference_ui/03_login.css) -->
+    <style name="Auth.Label" parent="Text">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/auth_label</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="Auth.Field">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">12.8dp</item>
+        <item name="android:paddingEnd">4.8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="Auth.Input" parent="android:Widget.EditText">
+        <item name="android:background">@null</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">#7A8A84</item>
+        <item name="android:paddingStart">11dp</item>
+        <item name="android:paddingEnd">11dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="Auth.FieldIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:tint">@color/field_icon</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Auth.Toggle">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/btn_text_ripple</item>
+        <item name="android:tint">@color/field_icon</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+    <style name="Auth.Error" parent="Text">
+        <item name="android:textColor">@color/error_text</item>
+        <item name="android:textSize">13.8sp</item>
+        <item name="android:layout_marginTop">5dp</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+    <style name="Auth.Alert" parent="Text">
+        <item name="android:textSize">13.8sp</item>
+        <item name="android:paddingStart">12.8dp</item>
+        <item name="android:paddingEnd">12.8dp</item>
+        <item name="android:paddingTop">10.4dp</item>
+        <item name="android:paddingBottom">10.4dp</item>
+        <item name="android:layout_marginBottom">13.6dp</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:accessibilityLiveRegion">assertive</item>
+    </style>
+    <style name="Auth.Submit" parent="Btn">
+        <item name="android:background">@drawable/bg_submit</item>
+        <item name="android:textColor">@color/submit_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Auth.Link" parent="Text">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/auth_link</item>
+        <item name="android:textSize">13.8sp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/btn_text_ripple</item>
+    </style>
+</resources>

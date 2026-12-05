@@ -3,24 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\SendPasswordResetLink;
-use App\Models\User;
 use App\Services\LoginIdentifier;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Contracts\Auth\PasswordBroker;
-use Illuminate\Database\ConnectionInterface;
-use Illuminate\Database\QueryException;
+use App\Services\PasswordResetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password as PasswordRule;
-use Illuminate\Validation\ValidationException;
 
 use function Illuminate\Support\defer;
 
@@ -28,7 +18,7 @@ class PasswordRecoveryController extends Controller
 {
     public const REQUEST_STATUS = 'If a matching account can be recovered, a password reset link will be sent to its registered email.';
 
-    public const INVALID_RESET = 'This password reset link is invalid or expired. Request a new link and try again.';
+    public const INVALID_RESET = PasswordResetService::INVALID_RESET;
 
     public function request(Request $request): Response
     {
@@ -97,19 +87,14 @@ class PasswordRecoveryController extends Controller
      */
     public function resetForm(Request $request, string $token, string $email, array $data = []): Response
     {
-        $user = $email === '' || strlen($token) > 255 ? null : User::query()
-            ->where('email', $email)
-            ->where('is_active', true)
-            ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_SCANNER, User::ROLE_CUSTOMER])
-            ->first();
-        $broker = Password::broker('users');
+        $resets = app(PasswordResetService::class);
 
         return $this->form('reference_ui.reset_password', $data + [
             'token' => $token,
             'email' => $email,
             'language' => SplashScreenController::language($request),
-            'linkValid' => $user !== null && $broker->tokenExists($user, $token),
-            'expireMinutes' => (int) config('auth.passwords.users.expire', 60),
+            'linkValid' => $resets->linkValid($token, $email),
+            'expireMinutes' => $resets->expireMinutes(),
         ]);
     }
 
@@ -134,36 +119,11 @@ class PasswordRecoveryController extends Controller
         )->setStatusCode(429);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, PasswordResetService $resets): RedirectResponse
     {
         $language = SplashScreenController::language($request);
-        $validated = $request->validate([
-            'token' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)],
-        ], [
-            'password.required' => __('password_reset.password_required', [], $language),
-            'password.confirmed' => __('password_reset.password_mismatch', [], $language),
-            'password.*' => __('password_reset.password_min', [], $language),
-        ]);
-
-        $broker = Password::broker('users');
-        $connection = $broker->getRepository()->getConnection();
-
-        try {
-            $status = $this->performReset($broker, $connection, $validated);
-        } catch (QueryException $exception) {
-            // Never report the exception itself: its bindings include the new hash.
-            Log::error('Password reset unavailable.', ['exception_type' => $exception::class]);
-
-            throw ValidationException::withMessages([
-                'form' => __('password_reset.unexpected_error', [], $language),
-            ]);
-        }
-
-        if ($status !== Password::PASSWORD_RESET) {
-            throw ValidationException::withMessages(['email' => self::INVALID_RESET]);
-        }
+        // Validation and the locked reset transaction are shared with the Android app API.
+        $resets->reset($request->all(), $language);
 
         // Password reset never authenticates the browser. Existing sessions on
         // other devices are rejected by their password marker on next access.
@@ -175,26 +135,6 @@ class PasswordRecoveryController extends Controller
         $request->session()->put('login_language', $language);
 
         return redirect()->route('login')->with('status', __('password_reset.success', [], $language));
-    }
-
-    private function performReset(PasswordBroker $broker, ConnectionInterface $connection, array $validated): string
-    {
-        // Both contenders serialize on the user and token rows. Token validation,
-        // password replacement and token deletion share the same transaction.
-        return $connection->transaction(function () use ($broker, $connection, $validated): string {
-            User::on($connection->getName())->where('email', $validated['email'])->lockForUpdate()->first();
-            $connection->table(config('auth.passwords.users.table'))
-                ->where('email', $validated['email'])->lockForUpdate()->first();
-
-            return $broker->reset($validated + [
-                'is_active' => true,
-                'role' => [User::ROLE_ADMIN, User::ROLE_SCANNER, User::ROLE_CUSTOMER],
-            ], function (User $user, string $password): void {
-                $user->forceFill(['password' => Hash::make($password), 'remember_token' => Str::random(60)])->save();
-                $user->tokens()->delete();
-                event(new PasswordReset($user));
-            });
-        });
     }
 
     private function form(string $view, array $data = []): Response

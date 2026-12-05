@@ -42,14 +42,14 @@ class Screen04LoginScreenTest extends TestCase
             ->assertSee('aria-controls="password" aria-pressed="false" data-password-toggle', false)
             ->assertSee('href="'.e(route('password.request', ['lang' => 'sw'])).'"', false)
             ->assertSee('href="'.route('register').'"', false)
-            ->assertSee('class="lg-back" href="'.e(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'sw'])).'"', false)
+            ->assertSee('class="lg-back" href="'.e(route('landing', ['lang' => 'sw'])).'"', false)
             // No Google OAuth route is configured, so neither the button nor its separator renders.
             ->assertDontSee('lg-google')
             ->assertDontSee('lg-divider');
 
         $this->assertStringNotContainsString('name="role"', $response->getContent());
-        // Existing behaviour: remember-me starts selected, as in the reference.
-        $this->assertMatchesRegularExpression('/type="checkbox" name="remember" value="1"\s+checked/', $response->getContent());
+        // Persistent sign-in is opt-in.
+        $this->assertDoesNotMatchRegularExpression('/type="checkbox" name="remember" value="1"\s+checked/', $response->getContent());
     }
 
     public function test_entry_points_link_to_login_and_login_links_out_with_the_selected_language(): void
@@ -61,7 +61,7 @@ class Screen04LoginScreenTest extends TestCase
 
         $this->get(route('login', ['lang' => 'en']))
             ->assertOk()
-            ->assertSee('href="'.e(route('reference_ui.10_welcome_how_it_works.show', ['lang' => 'en'])).'"', false)
+            ->assertSee('href="'.e(route('landing', ['lang' => 'en'])).'"', false)
             ->assertSee('href="'.e(route('password.request', ['lang' => 'en'])).'"', false);
 
         // The registration link carries the language through the shared session key.

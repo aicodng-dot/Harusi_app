@@ -48,6 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'device.token' => \App\Http\Middleware\AuthenticateDeviceToken::class,
+            'customer.token' => \App\Http\Middleware\AuthenticateCustomerAppToken::class,
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
             'admin.event' => \App\Http\Middleware\EnsureAdminEventSelected::class,
             'admin.private' => \App\Http\Middleware\PrivateNoStoreResponse::class,
@@ -125,7 +126,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 return redirect()
                     ->route('register')
-                    ->withInput($request->only(['name', 'phone_number', 'email', 'preferred_language']))
+                    ->withInput($request->only(['name', 'email', 'design']))
                     ->withErrors(['form' => __('register.session_expired', [], $language)]);
             }
 
