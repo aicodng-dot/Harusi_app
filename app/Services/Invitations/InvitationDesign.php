@@ -74,7 +74,7 @@ class InvitationDesign
 
     public static function defaultTemplate(?string $eventType): string
     {
-        return match ($eventType) {
+        return match (InvitationWording::eventType($eventType)) {
             'send_off' => 'sendoff_blush',
             'kitchen_party' => 'kitchen_confetti',
             'other' => 'celebration_confetti',

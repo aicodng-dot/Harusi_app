@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guests header: event, count, Add / Import, next action, search and pass filters. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp">
+
+    <TextView
+        android:id="@+id/gh_event"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/muted"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/gh_count"
+        android:fontFeatureSettings="lnum"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:accessibilityHeading="true"
+        android:fontFamily="@font/playfair_regular"
+        android:textColor="@color/emerald"
+        android:textSize="32sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/gh_expected"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/muted"
+        android:textSize="14.5sp" />
+
+    <TextView
+        android:id="@+id/gh_notice"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/bg_w2_next"
+        android:padding="12dp"
+        android:textColor="#1D4A35"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/gh_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/gh_add"
+            style="@style/W2.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:drawableStart="@drawable/ic_ui_plus"
+            android:drawablePadding="8dp"
+            android:text="@string/gb_add" />
+
+        <TextView
+            android:id="@+id/gh_import"
+            style="@style/Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_w2_outline"
+            android:drawableStart="@drawable/ic_ui_upload"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/emerald"
+            android:minHeight="50dp"
+            android:text="@string/gb_import_guests"
+            android:textColor="@color/emerald"
+            android:textSize="15.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/gh_next"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_w2_next"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView android:id="@+id/gh_next_title" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/emerald" android:textSize="16sp" />
+        <TextView android:id="@+id/gh_next_body" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="#3B5446" android:textSize="14sp" />
+        <TextView
+            android:id="@+id/gh_next_button"
+            style="@style/Btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_w2_primary"
+            android:minHeight="44dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:textColor="@color/white"
+            android:textSize="14.5sp" />
+        <TextView android:id="@+id/gh_next_hint" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/gb_opens_website" android:textColor="@color/muted" android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/gh_search_box"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_w2_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="4dp">
+
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_ui_search" android:tint="#6C736D" />
+
+        <EditText
+            android:id="@+id/gh_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/inter_regular"
+            android:hint="@string/gb_search_placeholder"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLength="60"
+            android:singleLine="true"
+            android:textColor="@color/ink"
+            android:textColorHint="#8A8F8A"
+            android:textSize="16sp" />
+
+        <ImageButton
+            android:id="@+id/gh_search_clear"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/btn_text_ripple"
+            android:contentDescription="@string/gb_clear_search"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ui_close"
+            android:tint="#5A645D"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/gh_chips_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="6dp"
+        android:scrollbars="none">
+
+        <LinearLayout android:id="@+id/gh_chips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/gh_chip_all" style="@style/W2.Chip" android:text="@string/gb_filters_all" />
+            <TextView android:id="@+id/gh_chip_single" style="@style/W2.Chip" android:text="@string/gb_filters_single" />
+            <TextView android:id="@+id/gh_chip_double" style="@style/W2.Chip" android:text="@string/gb_filters_double" />
+            <TextView android:id="@+id/gh_chip_special" style="@style/W2.Chip" android:text="@string/gb_filters_special" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

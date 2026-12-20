@@ -51,5 +51,8 @@ android {
 }
 
 dependencies {
+    // Workflow 02 lists: RecyclerView and pull-to-refresh (Android Jetpack).
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     testImplementation 'junit:junit:4.13.2'
 }

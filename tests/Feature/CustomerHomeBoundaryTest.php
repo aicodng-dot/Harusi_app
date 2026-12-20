@@ -47,11 +47,11 @@ class CustomerHomeBoundaryTest extends TestCase
 
         $response = $this->readHome($customer);
 
-        $response->assertOk()->assertViewIs('reference_ui.20_my_events_list')
+        $response->assertOk()->assertViewIs('customer.events')
             ->assertViewHas('language', $language)->assertViewHas('accountName', $customer->name)
             ->assertSee('lang="'.$language.'"', false)->assertSee($title)
-            ->assertSee(e($customer->name), false)->assertDontSee($customer->name, false)
-            ->assertSee(e('<img src=x onerror=alert(1)>'), false)
+            // Workflow 02 cards show event details only; account and workspace names are never output raw.
+            ->assertDontSee($customer->name, false)
             ->assertDontSee('<img src=x onerror=alert(1)>', false)
             ->assertDontSee('Foreign customer workspace')->assertDontSee('Revoked own workspace')
             ->assertDontSee('Noncanonical active membership')->assertDontSee('Unassigned workspace')
@@ -87,8 +87,8 @@ class CustomerHomeBoundaryTest extends TestCase
 
     public static function languages(): array
     {
-        return ['English' => ['en', 'My Events', 'No events yet'],
-            'Swahili' => ['sw', 'Matukio Yangu', 'Bado huna tukio']];
+        return ['English' => ['en', 'My Events', 'Create Your First Event'],
+            'Swahili' => ['sw', 'Matukio Yangu', 'Fungua Tukio Lako la Kwanza']];
     }
 
     public function test_pagination_is_bounded_and_ignores_submitted_account_workspace_event_and_size(): void
@@ -147,9 +147,10 @@ class CustomerHomeBoundaryTest extends TestCase
             $this->assertSame('[0-9]+', $route->wheres['event']);
         }
         $this->assertContains('signed', Route::getRoutes()->getByName('invitations.media')->gatherMiddleware());
-        // Add/Import/Edit/Delete Guest + paste/review/bulk/CSV template/bulk delete: 13 customer routes behind auth + role:customer, numeric event id.
+        // Workflow 03 guests: list, add, details, edit, remove, import (file or pasted list), templates and bulk delete:
+        // 13 customer routes behind auth + role:customer, numeric event id.
         $guests = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_starts_with((string) $route->getName(), 'customer.events.guests'));
-        $this->assertCount(14, $guests);
+        $this->assertCount(13, $guests);
         foreach ($guests as $route) {
             $this->assertContains('auth', $route->gatherMiddleware());
             $this->assertContains('role:customer', $route->gatherMiddleware());
@@ -187,7 +188,22 @@ class CustomerHomeBoundaryTest extends TestCase
             $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
             $this->assertNotContains('web', $route->gatherMiddleware());
         }
-        $this->assertCount(191, Route::getRoutes());
+        // Workflow 02 adds 5 Android event API routes (list, create, dashboard, edit, delete).
+        foreach (['index' => 'read', 'store' => 'write', 'show' => 'read', 'update' => 'write', 'destroy' => 'write'] as $name => $ability) {
+            $route = Route::getRoutes()->getByName('api.v1.customer.events.'.$name);
+            $this->assertNotNull($route, $name);
+            $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
+            $this->assertNotContains('web', $route->gatherMiddleware());
+        }
+        // Workflow 03 adds 8 Android guest API routes (list, add, details, edit, remove, import preview/confirm, sample)
+        // and, on the website, the guest list and details pages in place of the retired review, bulk and "added" screens.
+        foreach (['index' => 'read', 'store' => 'write', 'show' => 'read', 'update' => 'write', 'destroy' => 'write', 'import.preview' => 'write', 'import.confirm' => 'write', 'import.sample' => 'read'] as $name => $ability) {
+            $route = Route::getRoutes()->getByName('api.v1.customer.events.guests.'.$name);
+            $this->assertNotNull($route, $name);
+            $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
+            $this->assertNotContains('web', $route->gatherMiddleware());
+        }
+        $this->assertCount(203, Route::getRoutes());
         $before = $this->snapshot(DB::connection());
 
         $this->get('/customer')->assertRedirect(route('login'));

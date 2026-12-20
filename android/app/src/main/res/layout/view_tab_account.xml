@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Account: who is signed in, language and sign-out. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_home_appbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:fontFamily="@font/playfair_regular"
+                android:text="@string/ce_account_title"
+                android:textColor="@color/emerald"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_w2_stat"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/account_initial"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_w2_avatar"
+                    android:fontFamily="@font/playfair_regular"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/emerald"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/account_name" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/ink" android:textSize="17sp" />
+                    <TextView android:id="@+id/account_email" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/muted" android:textSize="14.5sp" />
+                    <TextView android:id="@+id/account_phone" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/muted" android:textSize="14.5sp" android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView style="@style/W2.Label" android:layout_marginTop="22dp" android:text="@string/app_language" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/account_lang_sw" style="@style/W2.Chip" android:text="Kiswahili" />
+                <TextView android:id="@+id/account_lang_en" style="@style/W2.Chip" android:text="English" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/account_profile_web"
+                style="@style/Auth.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/app_profile_web"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/account_sign_out"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_w2_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_ui_logout" android:tint="@color/emerald" />
+                <TextView android:id="@+id/account_sign_out_label" style="@style/Text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:fontFamily="@font/inter_semibold" android:text="@string/events_logout" android:textColor="@color/ink" />
+                <ProgressBar android:id="@+id/account_sign_out_spinner" android:layout_width="18dp" android:layout_height="18dp" android:indeterminateTint="@color/emerald" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -12,6 +12,8 @@ return [
         'send_off' => 'Send-Off',
         'kitchen_party' => 'Kitchen Party',
         'other' => 'Other Celebration',
+        'corporate' => 'Corporate Event',
+        'anniversary' => 'Anniversary',
     ],
     'selected' => 'Selected',
     'workspace_label' => 'Workspace for this event',

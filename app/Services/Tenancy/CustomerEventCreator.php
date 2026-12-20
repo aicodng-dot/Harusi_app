@@ -3,6 +3,7 @@
 namespace App\Services\Tenancy;
 
 use App\Models\Event;
+use App\Support\EventTypes;
 use Illuminate\Database\Connection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Throwable;
@@ -18,7 +19,7 @@ use Throwable;
  */
 class CustomerEventCreator
 {
-    public const TYPES = ['wedding', 'send_off', 'kitchen_party', 'other'];
+    public const TYPES = EventTypes::KNOWN;
 
     private const KEY_PATTERN = '/\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/';
 

@@ -3,6 +3,7 @@
 namespace Tests\Feature\ReferenceUi;
 
 use App\Models\User;
+use App\Support\EventPresenter;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -12,7 +13,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-/** Working Flow 08 — My Events List (reference UI/20_My_Events_List.png). */
+/** Working Flow 08 — My Events List, as redesigned in Workflow 02 (workflow/02-My Events, Event Dashboard & Smart Guidance.png). */
 class Screen08MyEventsListTest extends TestCase
 {
     use RefreshDatabase;
@@ -39,10 +40,10 @@ class Screen08MyEventsListTest extends TestCase
             ->assertRedirect(route('customer.home'));
         $response = $this->get(route('customer.home'));
 
-        $response->assertOk()->assertViewIs('reference_ui.20_my_events_list')
+        $response->assertOk()->assertViewIs('customer.events')
             ->assertSee('<html lang="sw">', false)->assertSee('Matukio Yangu')->assertSee('PangaEvents')
             ->assertDontSee('Wedding QR Admission System')
-            ->assertSee('Dhibiti na angalia matukio yote uliyounda.')
+            ->assertSee('Tukio Jipya')->assertSee('Tafuta matukio...')
             ->assertHeader('Referrer-Policy', 'no-referrer');
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
         $this->assertStringContainsString('private', (string) $response->headers->get('Cache-Control'));
@@ -76,21 +77,21 @@ class Screen08MyEventsListTest extends TestCase
 
         $response->assertOk();
         $events = $response->viewData('events');
-        // Ongoing, then upcoming by date (undated last), completed, archived, cancelled.
-        $this->assertSame([102, 101, 103, 107, 106, 104, 105, 108], $events->pluck('id')->map(fn ($id) => (int) $id)->all());
-        $response->assertSee('Neema &amp; Baraka', false)->assertSee('14 Desemba 2026')
-            ->assertSee('Grand Hall, Dar es Salaam')->assertSee('Wageni 3')
-            ->assertSee('Harusi ya Rehema &amp; John', false)->assertSee('Inaendelea')
-            ->assertSee('Inakuja')->assertSee('Imekamilika')->assertSee('Imehifadhiwa')->assertSee('Imeghairiwa')
-            ->assertSee('Manager Desk Party');
+        // Upcoming soonest first (undated last), then past and closed events, most recent first.
+        $this->assertSame([102, 101, 103, 107, 106, 108, 104, 105], $events->pluck('id')->map(fn ($id) => (int) $id)->all());
+        $response->assertSee('Neema &amp; Baraka', false)->assertSee(EventPresenter::date('2026-12-14', 'sw'))
+            ->assertSee('Grand Hall, Dar es Salaam')
+            ->assertSee('Harusi ya Rehema &amp; John', false)->assertSee('Manager Desk Party')
+            // Progress comes from saved data (EventNextAction), closed events say so.
+            ->assertSee('data-cx-progress="create_invitation"', false)->assertSee('data-cx-progress="closed"', false);
         foreach (['Foreign private event', 'Revoked membership event', 'Noncanonical membership event', 'Unassigned legacy event', 'Inactive workspace event'] as $hidden) {
             $response->assertDontSee($hidden);
         }
         $response->assertDontSee('foreign@example.invalid');
         $this->assertSame(3, (int) $events->firstWhere('id', 101)->guests_count);
         $this->assertSame(0, (int) $events->firstWhere('id', 104)->guests_count);
-        // Two workspaces: each card names its workspace.
-        $response->assertSee('Sehemu ya kazi: Owner Studio')->assertSee('Sehemu ya kazi: Manager Desk');
+        $this->assertSame('create_invitation', $response->viewData('nextActions')[101]['action']);
+        $this->assertSame('choose_design', $response->viewData('nextActions')[103]['action']);
     }
 
     public function test_status_counts_and_filters_use_stored_status_and_event_date(): void
@@ -98,18 +99,20 @@ class Screen08MyEventsListTest extends TestCase
         $users = $this->fixture();
 
         $response = $this->actingAs($users['owner'])->get(route('customer.home'));
-        $this->assertSame(['all' => 8, 'upcoming' => 4, 'ongoing' => 1, 'completed' => 1, 'archived' => 1, 'cancelled' => 1],
-            $response->viewData('counts'));
+        $this->assertSame(['all' => 8, 'upcoming' => 5, 'past' => 3], $response->viewData('counts'));
 
-        foreach (['upcoming' => [101, 103, 106, 107], 'ongoing' => [102], 'completed' => [104], 'archived' => [105], 'cancelled' => [108]] as $filter => $ids) {
+        // Past = date before today or a closed (archived/cancelled) event, whatever its date.
+        foreach (['upcoming' => [101, 102, 103, 106, 107], 'past' => [104, 105, 108]] as $filter => $ids) {
             $filtered = $this->actingAs($users['owner'])->get(route('customer.home', ['status' => $filter]));
             $filtered->assertOk();
-            $this->assertMatchesRegularExpression('/class="ev-chip is-active"[^>]*aria-current="true"\s+data-ev-filter="'.$filter.'"/', $filtered->getContent());
+            $this->assertMatchesRegularExpression('/class="cx-chip is-active"[^>]*aria-current="true"\s+data-cx-filter="'.$filter.'"/', $filtered->getContent());
             $this->assertEqualsCanonicalizing($ids, $this->idsOf($filtered), $filter);
         }
-        $bogus = $this->actingAs($users['owner'])->get(route('customer.home', ['status' => 'deleted']));
-        $this->assertSame('all', $bogus->viewData('filter'));
-        $this->assertCount(8, $this->idsOf($bogus));
+        foreach (['deleted', 'ongoing', 'archived'] as $bogusFilter) {
+            $bogus = $this->actingAs($users['owner'])->get(route('customer.home', ['status' => $bogusFilter]));
+            $this->assertSame('all', $bogus->viewData('filter'));
+            $this->assertCount(8, $this->idsOf($bogus));
+        }
     }
 
     public function test_search_matches_name_venue_couple_and_date_only_within_authorized_events(): void
@@ -124,10 +127,19 @@ class Screen08MyEventsListTest extends TestCase
         $this->assertSame([], $search('Foreign'));
         $this->assertSame([], $search('%'));
         $this->assertSame([], $search('_'));
+        $this->assertSame([], $search('!'));
+        // LIKE wildcards and the escape character itself are matched literally ("!" escape, portable to MySQL).
+        DB::table('events')->insert(['id' => 109, 'event_name' => '50% Off_Gala!', 'venue_name' => 'Hall', 'event_date' => '2027-03-01', 'status' => 'active', 'workspace_id' => 10]);
+        $this->assertSame([109], $search('%'));
+        $this->assertSame([109], $search('_'));
+        $this->assertSame([109], $search('!'));
+        $this->assertSame([109], $search('% off_'));
+        $this->assertSame([], $search('50%%'));
+        $this->assertSame([], $search('off%gala'));
 
         $none = $this->actingAs($users['owner'])->get(route('customer.home', ['q' => 'zzzz hakuna', 'lang' => 'en']));
         $none->assertOk()->assertSee('No events found')->assertSee('No events match &quot;zzzz hakuna&quot;', false)
-            ->assertSee('data-ev-state="no-results"', false)->assertSee('Show all events');
+            ->assertSee('data-cx-state="no-results"', false)->assertSee('Show all events');
         $this->assertSame(0, $none->viewData('counts')['all']);
     }
 
@@ -140,12 +152,12 @@ class Screen08MyEventsListTest extends TestCase
             $response = $this->actingAs($users['new'])->get(route('customer.home'));
         });
 
-        $response->assertOk()->assertSee('data-ev-state="no-workspace"', false)
-            ->assertSee('Bado huna tukio')
-            ->assertSee('Unda tukio lako la kwanza ili kuanza kutuma mialiko na kusimamia wageni.')
-            ->assertSee('Unda Tukio')
-            ->assertSee('href="'.route('customer.workspaces.create').'"', false)
-            ->assertDontSee('data-ev-search', false);
+        // Workflow 02: one "Create Your First Event" start; the workspace is provisioned only when the event is created.
+        $response->assertOk()->assertSee('data-cx-state="empty"', false)
+            ->assertSee('Panga tukio lako la kwanza')
+            ->assertSee('Fungua Tukio Lako la Kwanza')
+            ->assertSee('href="'.route('customer.events.create').'"', false)
+            ->assertDontSee('id="cx-search"', false);
         $this->assertSame($before, [DB::table('workspaces')->count(), DB::table('workspace_users')->count(), DB::table('workspace_provisionings')->count()]);
         $this->assertNull($response->viewData('events'));
         foreach ($queries as $sql) {
@@ -154,8 +166,7 @@ class Screen08MyEventsListTest extends TestCase
         }
 
         $en = $this->actingAs($users['new'])->get(route('customer.home', ['lang' => 'en']));
-        $en->assertSee('No events yet')->assertSee('Create your first event to start sending invitations and managing guests.')
-            ->assertSee('Create Event');
+        $en->assertSee('Plan your first event')->assertSee('Create Your First Event');
     }
 
     public function test_workspace_without_events_shows_the_empty_list_and_create_action(): void
@@ -164,10 +175,9 @@ class Screen08MyEventsListTest extends TestCase
 
         $response = $this->actingAs($users['empty'])->get(route('customer.home'));
 
-        $response->assertOk()->assertSee('data-ev-state="empty"', false)->assertSee('Bado huna tukio')
-            ->assertSee('Sehemu yako ya kazi Empty Studio iko tayari.')
-            ->assertSee('Unda Tukio Jipya')->assertSee('href="'.route('customer.events.create').'"', false)
-            ->assertDontSee('data-ev-search', false);
+        $response->assertOk()->assertSee('data-cx-state="empty"', false)->assertSee('Panga tukio lako la kwanza')
+            ->assertSee('Fungua Tukio Lako la Kwanza')->assertSee('href="'.route('customer.events.create').'"', false)
+            ->assertDontSee('id="cx-search"', false);
         $this->assertSame(0, $response->viewData('events')->total());
     }
 
@@ -177,14 +187,14 @@ class Screen08MyEventsListTest extends TestCase
 
         $html = $this->actingAs($users['owner'])->get(route('customer.home'))->assertOk()->getContent();
 
-        // With a workspace, Create Event opens Choose Event Type (Working Flow 09).
-        $this->assertMatchesRegularExpression('/<a class="ev-primary ev-create" href="'.preg_quote(route('customer.events.create'), '/').'"/', $html);
+        // New Event opens the Workflow 02 Create Event form.
+        $this->assertMatchesRegularExpression('/<a class="cx-button cx-button-primary" href="'.preg_quote(route('customer.events.create'), '/').'" data-cx-create>/', $html);
         preg_match_all('/href="([^"]+)"/', $html, $links);
         foreach ($links[1] as $href) {
             $path = parse_url(html_entity_decode($href), PHP_URL_PATH);
-            // Shell navigation (help, skip link) and the overview's quick actions for the owner's own events are allowed.
-            $this->assertTrue(in_array($path, ['/customer', '/customer/workspaces/create', '/customer/events/create', '/customer/profile', '/customer/help', null, ''], true)
-                || preg_match('#\A/customer/events/(101|102|103|104|105|106|107|108)/(dashboard|guests/add|template|invitation/guests|share)\z#', (string) $path) === 1
+            // Shell navigation, and each card's own dashboard and edit/delete page.
+            $this->assertTrue(in_array($path, ['/customer', '/customer/events/create', '/customer/profile', '/customer/help', '/customer/artwork', '/', null, ''], true)
+                || preg_match('#\A/customer/events/(101|102|103|104|105|106|107|108)/(dashboard|edit)\z#', (string) $path) === 1
                 || str_starts_with((string) $path, '/build/') || str_starts_with((string) $path, '/assets/'), $href);
         }
         $this->assertStringNotContainsString('/admin/', $html);
@@ -211,9 +221,10 @@ class Screen08MyEventsListTest extends TestCase
 
         $response = $this->actingAs($users['owner'])->get(route('customer.home', ['q' => 'Planning', 'lang' => 'en']));
 
-        $response->assertOk()->assertSee('Planning Without Details')->assertSee('Date not set yet')
-            ->assertSee('Venue not set yet')->assertSee('No guests yet')->assertSee('class="ev-cover"', false);
-        $this->assertSame(substr_count($response->getContent(), 'class="ev-card"'), substr_count($response->getContent(), 'class="ev-cover"'));
+        $response->assertOk()->assertSee('Planning Without Details')->assertSee('Date not set')
+            ->assertSee('Location not set')->assertSee('cx-event-cover', false);
+        $html = $response->getContent();
+        $this->assertSame(substr_count($html, 'class="cx-event-card"'), substr_count($html, 'cx-cover cx-event-cover'));
     }
 
     public function test_list_queries_do_not_grow_with_the_number_of_events(): void
@@ -238,11 +249,11 @@ class Screen08MyEventsListTest extends TestCase
         $this->actingAs($users['owner'])->get(route('customer.home'))->assertSee('<html lang="sw">', false);
         $users['owner']->forceFill(['preferred_language' => 'en'])->save();
         $this->actingAs($users['owner'])->get(route('customer.home'))->assertSee('<html lang="en">', false)
-            ->assertSee('My Events')->assertSee('Upcoming')->assertSee('Ongoing')->assertSee('Completed')->assertSee('Archived')->assertSee('Cancelled');
+            ->assertSee('My Events')->assertSee('New Event')->assertSee('All')->assertSee('Upcoming')->assertSee('Past');
         $this->actingAs($users['owner'])->get(route('customer.home', ['lang' => 'sw']))->assertSee('<html lang="sw">', false);
         $this->assertSame('sw', session('login_language'));
         $this->actingAs($users['owner'])->get(route('customer.home'))->assertSee('<html lang="sw">', false)
-            ->assertSee('Unda Tukio Jipya')->assertSee('Nyumbani')->assertSee('Wageni')->assertSee('Ripoti');
+            ->assertSee('Tukio Jipya')->assertSee('Matukio')->assertSee('Msaada')->assertSee('Akaunti')->assertSee('Yajayo')->assertSee('Yaliyopita');
         $this->actingAs($users['owner'])->get(route('customer.home', ['lang' => 'fr']))->assertSee('<html lang="sw">', false);
     }
 
@@ -252,7 +263,7 @@ class Screen08MyEventsListTest extends TestCase
 
         $html = $this->actingAs($users['owner'])->get(route('customer.home', ['q' => 'neema', 'status' => 'upcoming']))->getContent();
 
-        $this->assertStringContainsString('href="'.e(route('customer.home', ['lang' => 'en', 'q' => 'neema', 'status' => 'upcoming'])).'"', $html);
+        $this->assertStringContainsString('href="'.e(route('customer.home', ['q' => 'neema', 'status' => 'upcoming', 'lang' => 'en'])).'"', $html);
     }
 
     public function test_storage_failure_shows_a_safe_retry_state(): void
@@ -262,7 +273,7 @@ class Screen08MyEventsListTest extends TestCase
 
         $response = $this->actingAs($users['owner'])->get(route('customer.home'));
 
-        $response->assertStatus(500)->assertSee('Tumeshindwa kupakia matukio yako')->assertSee('Jaribu tena')
+        $response->assertStatus(500)->assertSee('Hatukuweza kupakia matukio yako')->assertSee('Jaribu tena')
             ->assertDontSee('SQLSTATE')->assertDontSee('guests_unavailable')->assertDontSee('owner@example.invalid');
     }
 

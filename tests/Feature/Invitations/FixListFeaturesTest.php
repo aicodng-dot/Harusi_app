@@ -3,6 +3,7 @@
 namespace Tests\Feature\Invitations;
 
 use App\Http\Controllers\PublicInvitationController;
+use App\Models\Guest;
 use App\Services\Events\EventPassSummary;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -28,7 +29,7 @@ class FixListFeaturesTest extends TestCase
         // single 1/1 used (full), double 1/2 used (partial), special 0/5 (unused), plus one cancelled guest.
         DB::table('guests')->where('id', $f['guests']['single']->id)->update(['used_entries' => 1]);
         DB::table('guests')->where('id', $f['guests']['double']->id)->update(['used_entries' => 1]);
-        $cancelled = \App\Models\Guest::query()->create(['event_id' => 101, 'name' => 'Cancelled', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => 1]);
+        $cancelled = Guest::query()->create(['event_id' => 101, 'name' => 'Cancelled', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => 1]);
         DB::table('guests')->where('id', $cancelled->id)->update(['status' => 'cancelled']);
 
         $s = app(EventPassSummary::class)->forEvent(DB::connection(), 101);
@@ -39,7 +40,8 @@ class FixListFeaturesTest extends TestCase
         $this->assertSame(EventPassSummary::EMPTY, app(EventPassSummary::class)->forEvents(DB::connection(), [999])[999]);
 
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101, 'lang' => 'en']))->assertOk()
-            ->assertViewHas('stats', fn ($stats) => $stats['passes'] === $s);
+            // Workflow 02 dashboard: Guests and Expected entries agree with the pass summary (cancelled excluded).
+            ->assertViewHas('summary', fn ($summary) => $summary['stats']['guests'] === $s['invites'] && $summary['stats']['expected_entries'] === $s['expected']);
     }
 
     public function test_support_contact_falls_back_to_the_owner_and_is_shown_to_guests(): void

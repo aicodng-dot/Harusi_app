@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted from the website SVG icon. Tint at use site. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4.0,7.0 h16.0 a2.0,2.0 0 0,1 2.0,2.0 v10.0 a2.0,2.0 0 0,1 -2.0,2.0 h-16.0 a2.0,2.0 0 0,1 -2.0,-2.0 v-10.0 a2.0,2.0 0 0,1 2.0,-2.0 Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M8 7V3h8v4M2 12l10 3 10-3m-10 1v3" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Add Guest / Edit Guest: name, optional phone, pass type and (Special only) entries. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_w2_appbar" />
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E6E0D4" />
+
+    <ScrollView
+        android:id="@+id/gf_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/gform_heading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:fontFamily="@font/playfair_regular"
+                android:text="@string/gb_form_heading"
+                android:textColor="@color/emerald"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/gform_intro"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/gb_form_intro"
+                android:textColor="@color/muted"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/gform_notice"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_w2_next"
+                android:padding="12dp"
+                android:textColor="#1D4A35"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/gform_alert"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="assertive"
+                android:background="@drawable/bg_notice_error"
+                android:padding="14dp"
+                android:textColor="#7F1D17"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <TextView style="@style/W2.Label" android:labelFor="@+id/gform_name" android:text="@string/gb_form_name" />
+            <EditText
+                android:id="@+id/gform_name"
+                style="@style/W2.Input"
+                android:hint="@string/gb_form_name_placeholder"
+                android:imeOptions="actionNext"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="120" />
+            <TextView android:id="@+id/gform_name_error" style="@style/W2.Error" />
+
+            <TextView style="@style/W2.Label" android:labelFor="@+id/gform_phone" android:text="@string/gb_form_phone" />
+            <EditText
+                android:id="@+id/gform_phone"
+                style="@style/W2.Input"
+                android:hint="@string/gb_form_phone_placeholder"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="phone"
+                android:maxLength="40" />
+            <TextView android:id="@+id/gform_phone_error" style="@style/W2.Error" />
+
+            <TextView style="@style/W2.Label" android:text="@string/gb_form_pass" />
+            <TextView
+                android:id="@+id/gform_pass"
+                style="@style/W2.Picker"
+                android:drawableEnd="@drawable/ic_auth_chevron" />
+            <TextView android:id="@+id/gform_pass_error" style="@style/W2.Error" />
+
+            <LinearLayout
+                android:id="@+id/gform_pass_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_w2_next"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView android:id="@+id/gform_pass_title" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/emerald" android:textSize="16sp" />
+                <TextView android:id="@+id/gform_pass_body" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="#3B5446" android:textSize="14.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/gform_entries_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/W2.Label" android:labelFor="@+id/gform_entries" android:text="@string/gb_form_entries" />
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <ImageButton
+                        android:id="@+id/gform_minus"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/bg_w2_input_click"
+                        android:contentDescription="@string/gb_form_minus"
+                        android:padding="15dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_ui_minus"
+                        android:tint="@color/emerald" />
+                    <EditText
+                        android:id="@+id/gform_entries"
+                        style="@style/W2.Input"
+                        android:layout_width="96dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:fontFamily="@font/inter_bold"
+                        android:gravity="center"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
+                    <ImageButton
+                        android:id="@+id/gform_plus"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/bg_w2_input_click"
+                        android:contentDescription="@string/gb_form_plus"
+                        android:padding="15dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_ui_plus"
+                        android:tint="@color/emerald" />
+                </LinearLayout>
+                <TextView style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/gb_form_entries_hint" android:textColor="@color/muted" android:textSize="13.5sp" />
+                <TextView android:id="@+id/gform_entries_error" style="@style/W2.Error" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/gform_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/gform_submit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/btn_w2_primary"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="54dp"
+            android:orientation="horizontal"
+            android:stateListAnimator="@animator/press">
+
+            <ProgressBar
+                android:id="@+id/gform_submit_spinner"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="10dp"
+                android:indeterminateTint="@color/white"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/gform_submit_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="@color/white"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/gform_again"
+            style="@style/Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/btn_text_ripple"
+            android:minHeight="48dp"
+            android:text="@string/gb_form_save_another"
+            android:textColor="@color/green_button"
+            android:textSize="15.5sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -38,9 +38,14 @@ class CustomerSelfServiceTest extends TestCase
         ])->assertOk();
     }
 
+    /** Workflow 02 edit form fields; an `event_datetime` extra is split into its date and time. */
     private function eventPayload(array $extra = []): array
     {
-        return $extra + ['event_name' => 'Neema & Baraka Renewed', 'event_datetime' => now()->addMonths(2)->format('Y-m-d').'T17:30', 'venue_name' => 'Serena Hotel'];
+        $payload = $extra + ['event_type' => 'wedding', 'event_name' => 'Neema & Baraka Renewed', 'event_datetime' => now()->addMonths(2)->format('Y-m-d').'T17:30', 'venue_name' => 'Serena Hotel'];
+        [$payload['event_date'], $payload['event_time']] = explode('T', $payload['event_datetime']);
+        unset($payload['event_datetime']);
+
+        return $payload;
     }
 
     // ----- Profile -------------------------------------------------------------------
@@ -195,7 +200,7 @@ class CustomerSelfServiceTest extends TestCase
         $this->actingAs($f['owner'])->put(route('customer.events.guests.update', [101, $single->id]), [
             'name' => 'Asha Mrema', 'phone_number' => '0719 000 111', 'pass_type' => 'single', 'allowed_entries' => '1',
             'used_entries' => '1', 'status' => 'cancelled', 'event_id' => 201,
-        ])->assertRedirect(route('customer.events.invitation.guests', 101));
+        ])->assertRedirect(route('customer.events.guests', 101));
         $single->refresh();
         $this->assertSame(['+255719000111', 0, Guest::STATUS_ACTIVE, 101], [$single->phone_number, (int) $single->used_entries, $single->status, (int) $single->event_id]);
         $this->assertSame(1, DB::table('invitation_cards')->where('guest_id', $single->id)->count());
@@ -250,7 +255,7 @@ class CustomerSelfServiceTest extends TestCase
         $this->actingAs($f['owner'])->delete(route('customer.events.guests.destroy', [101, $double->id]), ['confirm' => '1'])->assertStatus(409);
         $this->assertDatabaseHas('guests', ['id' => $double->id]);
 
-        $this->actingAs($manager)->delete(route('customer.events.guests.destroy', [101, $single->id]), ['confirm' => '1'])->assertRedirect(route('customer.events.invitation.guests', 101));
+        $this->actingAs($manager)->delete(route('customer.events.guests.destroy', [101, $single->id]), ['confirm' => '1'])->assertRedirect(route('customer.events.guests', 101));
         $this->assertDatabaseMissing('guests', ['id' => $single->id]);
         $this->assertSame(0, QrCode::query()->where('guest_id', $single->id)->count());
         $this->assertSame(0, DB::table('invitation_cards')->where('guest_id', $single->id)->count());
@@ -276,7 +281,7 @@ class CustomerSelfServiceTest extends TestCase
     public function test_self_service_pages_render_in_both_languages(): void
     {
         $f = $this->invitationFixture();
-        foreach (['en' => ['My profile', 'Edit event details', 'Edit guest'], 'sw' => ['Wasifu wangu', 'Hariri taarifa za tukio', 'Hariri mgeni']] as $lang => [$profile, $event, $guest]) {
+        foreach (['en' => ['My profile', 'Edit Event', 'Edit Guest'], 'sw' => ['Wasifu wangu', 'Hariri Tukio', 'Hariri Mgeni']] as $lang => [$profile, $event, $guest]) {
             $this->actingAs($f['owner'])->get(route('customer.profile', ['lang' => $lang]))->assertOk()->assertSee($profile);
             $this->actingAs($f['owner'])->get(route('customer.events.edit', [101, 'lang' => $lang]))->assertOk()->assertSee($event);
             $this->actingAs($f['owner'])->get(route('customer.events.guests.edit', [101, $f['guests']['single']->id, 'lang' => $lang]))->assertOk()->assertSee($guest);

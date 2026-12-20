@@ -14,9 +14,9 @@ use Tests\Feature\Invitations\InvitationFixtures;
 use Tests\TestCase;
 
 /**
- * Add Guests without a spreadsheet: typed rows, pasted names, pasted details, phone
- * contacts (client side, same bulk endpoint) and the improved Excel/CSV import. Every path
- * ends in CustomerGuests::create(), so the guests and credentials are identical.
+ * Workflow 03 guest entry: one simple Add Guest form, and Import Guests from an Excel/CSV
+ * file or a pasted list through the same preview. Every path ends in CustomerGuests::create(),
+ * so the guests and credentials are identical.
  */
 class CustomerGuestEntryTest extends TestCase
 {
@@ -35,51 +35,49 @@ class CustomerGuestEntryTest extends TestCase
         return Guest::query()->where('event_id', $event)->orderBy('id')->get(['name', 'phone_number', 'pass_type', 'allowed_entries'])->map(fn ($g) => $g->only(['name', 'phone_number', 'pass_type', 'allowed_entries']))->all();
     }
 
-    public function test_add_page_offers_every_method_and_only_to_the_event_owner(): void
+    public function test_add_page_is_one_simple_form_only_for_the_event_owner(): void
     {
         $f = $this->invitationFixture();
         $this->get(route('customer.events.guests.create', ['event' => 101]))->assertRedirect(route('login'));
         $this->actingAs($f['admin'])->get(route('customer.events.guests.create', ['event' => 101]))->assertForbidden();
         $this->actingAs($f['foreign'])->get(route('customer.events.guests.create', ['event' => 101]))->assertNotFound();
-        $page = $this->actingAs($f['owner'])->get(route('customer.events.guests.create', ['event' => 101, 'lang' => 'en']))->assertOk();
-        foreach (['single', 'names', 'details', 'file', 'contacts'] as $method) {
-            $page->assertSee('id="ga-panel-'.$method.'"', false);
-        }
-        $page->assertSee(route('customer.events.guests.import.sample_csv', ['event' => 101]), false)
-            ->assertSee('class="cs-tabs"', false)->assertSee('data-cs-sheet', false)->assertSee(route('customer.events.invitation.guests', ['event' => 101]), false);
+        $this->actingAs($f['owner'])->get(route('customer.events.guests.create', ['event' => 101, 'lang' => 'en']))->assertOk()
+            ->assertSee('name="name"', false)->assertSee('name="phone_number"', false)->assertSee('name="pass_type"', false)
+            ->assertSee('Save Guest')->assertSee('Save and add another')
+            // No mandatory invitation steps around adding a guest.
+            ->assertDontSee('class="cs-tabs"', false)->assertDontSee('invitation_steps', false);
+        $this->actingAs($f['owner'])->get(route('customer.events.guests.import', ['event' => 101, 'lang' => 'en']))->assertOk()
+            ->assertSee('Select File')->assertSee('Paste a list')->assertSee(route('customer.events.guests.import.sample', ['event' => 101]), false);
     }
 
-    public function test_a_hundred_pasted_names_are_reviewed_then_saved_with_credentials(): void
+    public function test_a_hundred_pasted_names_are_previewed_then_saved_with_credentials(): void
     {
         $f = $this->invitationFixture();
         $names = array_map(fn (int $i) => 'Mgeni Namba '.$this->word($i), range(1, 100));
-        $review = $this->actingAs($f['owner'])->post(route('customer.events.guests.review', ['event' => 101]), ['mode' => 'names', 'text' => implode("\n", $names)]);
-        $review->assertOk()->assertSee('Mgeni Namba '.$this->word(100));
-        $this->assertSame(3, Guest::query()->where('event_id', 101)->count(), 'nothing is saved by the review');
+        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101]), ['mode' => 'paste', 'text' => implode("\n", $names)]);
+        $preview->assertOk();
+        $this->assertSame(100, $preview->viewData('preview')['counts']['ready']);
+        $this->assertSame(3, Guest::query()->where('event_id', 101)->count(), 'nothing is saved by the preview');
 
-        $rows = array_map(fn ($n) => ['name' => $n, 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1'], $names);
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows_json' => json_encode($rows), 'action' => 'save', 'source' => 'list'])
-            ->assertRedirect(route('customer.events.guests.added', ['event' => 101]))->assertSessionHas('guest_notice');
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => $preview->viewData('preview')['token']])
+            ->assertRedirect(route('customer.events.guests', ['event' => 101]))->assertSessionHas('guest_notice');
 
         $created = Guest::query()->where('event_id', 101)->whereIn('name', $names)->get();
         $this->assertCount(100, $created);
         $this->assertTrue($created->every(fn (Guest $g) => $g->phone_number === '' && $g->pass_type === Guest::PASS_SINGLE && (int) $g->allowed_entries === 1 && $g->manual_code !== null));
         $this->assertSame(100, QrCode::query()->whereIn('guest_id', $created->pluck('id'))->where('is_active', true)->count(), 'every guest gets an admission credential');
-        $this->assertSame(100, (int) json_decode((string) DB::table('invitation_activity')->where('action', 'guests_added')->value('details'), true)['guests']);
+        $details = json_decode((string) DB::table('invitation_activity')->where('action', 'guests_imported')->value('details'), true);
+        $this->assertSame([100, 'paste'], [$details['guests'], $details['source']]);
     }
 
     public function test_structured_paste_and_excel_produce_the_same_guests(): void
     {
         $f = $this->invitationFixture();
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.review', ['event' => 101]), [
-            'mode' => 'structured', 'text' => "John Michael, 0712345678, VIP, 2\nMary Joseph | 0755555555 | Regular | 1\nPeter James\t0788888888\tFamily\t4",
-        ])->assertOk()->assertSee('John Michael')->assertSee('value="double"', false);
-        $rows = [
-            ['name' => 'John Michael', 'phone_number' => '0712345678', 'pass_type' => 'VIP', 'allowed_entries' => '2'],
-            ['name' => 'Mary Joseph', 'phone_number' => '0755555555', 'pass_type' => 'Regular', 'allowed_entries' => '1'],
-            ['name' => 'Peter James', 'phone_number' => '0788888888', 'pass_type' => 'Family', 'allowed_entries' => '4'],
-        ];
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows' => $rows, 'action' => 'save'])->assertRedirect();
+        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101]), [
+            'mode' => 'paste', 'text' => "John Michael, 0712345678, VIP, 2\nMary Joseph | 0755555555 | Regular | 1\nPeter James\t0788888888\tFamily\t4",
+        ])->assertOk()->viewData('preview');
+        $this->assertSame(['double', 'single', 'special'], array_column($preview['rows'], 'pass_type'));
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => $preview['token']])->assertRedirect();
         $pasted = array_slice($this->eventGuests(), 3);
 
         // The same guests in a spreadsheet with everyday column names go to a fresh event.
@@ -88,10 +86,9 @@ class CustomerGuestEntryTest extends TestCase
         $sheet->getActiveSheet()->fromArray([['Full Name', 'Mobile', 'Type', 'People'], ['John Michael', 255712345678, 'double', 2], ['Mary Joseph', '0755555555', 'single', 1], ['Peter James', '0788888888', 'special', 4]]);
         $path = tempnam(sys_get_temp_dir(), 'gx').'.xlsx';
         (new Xlsx($sheet))->save($path);
-        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 102]), ['file' => new UploadedFile($path, 'guests.xlsx', null, null, true)]);
-        $preview->assertOk();
-        $token = session('customer_guest_import')['token'];
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 102]), ['token' => $token])->assertRedirect();
+        $file = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 102]), ['mode' => 'file', 'file' => new UploadedFile($path, 'guests.xlsx', null, null, true)]);
+        $file->assertOk();
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 102]), ['token' => $file->viewData('preview')['token']])->assertRedirect();
         @unlink($path);
 
         $this->assertSame($pasted, $this->eventGuests(102));
@@ -103,81 +100,56 @@ class CustomerGuestEntryTest extends TestCase
     {
         $f = $this->invitationFixture();
         $csv = UploadedFile::fake()->createWithContent('list.csv', "Jina\nAmina Salum\nBaraka Mushi\n");
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101]), ['file' => $csv])->assertOk()
-            ->assertSee(trans_choice('customer_guests.import.confirm', 2, ['count' => 2], 'sw'))->assertSee(route('customer.events.guests.review', ['event' => 101]), false);
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => session('customer_guest_import')['token']])->assertRedirect();
+        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101]), ['mode' => 'file', 'file' => $csv])->assertOk()
+            ->assertSee(trans_choice('guest_book.import_page.confirm', 2, ['count' => 2], 'sw'));
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => $preview->viewData('preview')['token']])->assertRedirect();
         $this->assertSame([['Amina Salum', '', 'single', 1], ['Baraka Mushi', '', 'single', 1]], array_map('array_values', array_slice($this->eventGuests(), 3)));
     }
 
-    public function test_invalid_rows_block_saving_and_are_shown_for_correction(): void
+    public function test_invalid_rows_never_block_the_valid_ones_and_are_explained(): void
     {
         $f = $this->invitationFixture();
-        $rows = [['name' => 'Good Guest', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1'], ['name' => 'Bad Phone', 'phone_number' => '12345', 'pass_type' => 'single', 'allowed_entries' => '1'], ['name' => 'Big Family', 'phone_number' => '', 'pass_type' => 'special', 'allowed_entries' => '500']];
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows' => $rows, 'action' => 'save'])
-            ->assertStatus(422)->assertSee('value="Bad Phone"', false)->assertSee('aria-invalid="true"', false);
-        $this->assertSame(3, Guest::query()->where('event_id', 101)->count());
-
-        $rows[1]['phone_number'] = '0712 999 888';
-        $rows[2]['remove'] = '1';
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows' => $rows, 'action' => 'save'])->assertRedirect();
-        $this->assertSame([['Good Guest', '', 'single', 1], ['Bad Phone', '+255712999888', 'single', 1]], array_map('array_values', array_slice($this->eventGuests(), 3)));
+        $csv = UploadedFile::fake()->createWithContent('list.csv', "name,phone_number,pass_type,allowed_entries
+Good Guest,,single,1
+Bad Phone,12345,single,1
+Big Family,,special,500
+");
+        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101, 'lang' => 'en']), ['mode' => 'file', 'file' => $csv])
+            ->assertOk()->assertSee('Rows to correct')->assertSee('Invalid phone number')->assertSee('Entries do not match the pass')->assertSee('Row 3');
+        $this->assertSame(['ready', 'invalid', 'invalid'], array_column($preview->viewData('preview')['rows'], 'status'));
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => $preview->viewData('preview')['token']])
+            ->assertRedirect()->assertSessionHas('guest_notice', fn ($n) => str_contains($n, '1') && str_contains($n, '2'));
+        $this->assertSame([['Good Guest', '', 'single', 1]], array_map('array_values', array_slice($this->eventGuests(), 3)));
     }
 
-    public function test_duplicates_in_the_event_and_in_the_list_are_skipped(): void
+    public function test_duplicates_in_the_event_and_in_the_list_are_not_imported_by_default(): void
     {
         $f = $this->invitationFixture();
-        $rows = [
-            ['name' => 'asha  MREMA', 'phone_number' => '', 'pass_type' => '', 'allowed_entries' => ''],          // name already in the event
-            ['name' => 'New Person', 'phone_number' => '0755000251', 'pass_type' => '', 'allowed_entries' => ''],   // phone already in the event
-            ['name' => 'Neema', 'phone_number' => '', 'pass_type' => '', 'allowed_entries' => ''],
-            ['name' => 'neema', 'phone_number' => '', 'pass_type' => '', 'allowed_entries' => ''],                 // repeated in the list
-            ['name' => 'Zawadi', 'phone_number' => '', 'pass_type' => '', 'allowed_entries' => ''],                // two guests without phone are not duplicates
-        ];
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows' => $rows, 'action' => 'check'])
-            ->assertOk()->assertSee(__('customer_guests.review.duplicate_reason.name', [], 'sw'))->assertSee(__('customer_guests.review.duplicate_reason.list_name', [], 'sw'));
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows' => $rows, 'action' => 'save'])
+        $text = implode("\n", [
+            'asha  MREMA',              // name already in the event: possible duplicate
+            'New Person, 0755000251',   // phone already in the event: possible duplicate (families share phones)
+            'Neema',
+            'neema',                    // the same guest repeated in the list
+            'Zawadi',                   // two guests without phone are not duplicates
+        ]);
+        $preview = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101, 'lang' => 'sw']), ['mode' => 'paste', 'text' => $text])
+            ->assertOk()->assertSee(__('guest_book.import_page.reasons.name', [], 'sw'))->assertSee(__('guest_book.import_page.reasons.phone', [], 'sw'))
+            ->assertSee(__('guest_book.import_page.reasons.repeat', [], 'sw'))->viewData('preview');
+        $this->assertSame(['possible', 'possible', 'ready', 'repeat', 'ready'], array_column($preview['rows'], 'status'));
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.import.confirm', ['event' => 101]), ['token' => $preview['token']])
             ->assertRedirect()->assertSessionHas('guest_notice', fn ($n) => str_contains($n, '3'));
         $this->assertSame(['Neema', 'Zawadi'], array_column(array_slice($this->eventGuests(), 3), 'name'));
     }
 
-    public function test_typed_guests_lead_to_the_guests_added_screen_with_clear_next_steps(): void
-    {
-        \Illuminate\Support\Facades\Storage::fake('invitations');
-        $f = $this->invitationFixture();
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), [
-            'source' => 'single', 'action' => 'save',
-            'rows' => [['name' => 'Typed One', 'phone_number' => '0713 000 111', 'pass_type' => 'double', 'allowed_entries' => '2'], ['name' => '', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1']],
-        ])->assertRedirect(route('customer.events.guests.added', ['event' => 101]));
-        $typed = Guest::query()->where('event_id', 101)->where('name', 'Typed One')->firstOrFail();
-
-        $done = $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101, 'lang' => 'en']))->assertOk();
-        $done->assertSee('1 guest added')->assertSee('Typed One')->assertSee('Create their invitation cards')->assertSee('Create 1 card')
-            ->assertSee(route('customer.events.guests.create', ['event' => 101]), false)
-            ->assertSee(route('customer.events.invitation.guests', ['event' => 101]), false)
-            ->assertSee(route('customer.events.share', ['event' => 101]), false)
-            ->assertSee(route('customer.events.dashboard', ['event' => 101]), false)
-            ->assertSee('class="cs-tabs"', false);
-        $this->assertSame([$typed->id], $done->viewData('needCards'));
-        // After the cards exist, the next step is sharing.
-        $this->actingAs($f['owner'])->postJson(route('customer.events.invitation.generate', ['event' => 101]), ['guests' => [$typed->id]])->assertOk();
-        $this->assertSame([], $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101]))->viewData('needCards'));
-        // The screen only lists this browser's own additions and only within the authorized event.
-        $this->actingAs($f['foreign'])->get(route('customer.events.guests.added', ['event' => 101]))->assertNotFound();
-        $this->actingAs($f['owner'])->withSession(['guests_added.101' => ['ids' => [$f['foreignGuest']->id], 'skipped' => 0]])
-            ->get(route('customer.events.guests.added', ['event' => 101]))->assertOk()->assertDontSee('Foreign Guest');
-        $this->flushSession();
-        $this->actingAs($f['owner'])->get(route('customer.events.guests.added', ['event' => 101]))->assertRedirect(route('customer.events.invitation.guests', ['event' => 101]));
-        $this->assertSame(['Typed One', '+255713000111', 'double', 2], array_values($this->eventGuests()[3]));
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['source' => 'single', 'rows' => [['name' => '', 'phone_number' => '']]])->assertStatus(422);
-    }
-
-    public function test_another_customer_cannot_review_or_add_guests_to_the_event(): void
+    public function test_another_customer_cannot_preview_import_or_add_guests_to_the_event(): void
     {
         $f = $this->invitationFixture();
-        $rows = json_encode([['name' => 'Intruder', 'phone_number' => '', 'pass_type' => 'single', 'allowed_entries' => '1']]);
-        $this->actingAs($f['foreign'])->post(route('customer.events.guests.bulk', ['event' => 101]), ['rows_json' => $rows, 'action' => 'save'])->assertNotFound();
-        $this->actingAs($f['foreign'])->post(route('customer.events.guests.review', ['event' => 101]), ['mode' => 'names', 'text' => 'Intruder'])->assertNotFound();
-        $this->actingAs($f['owner'])->post(route('customer.events.guests.bulk', ['event' => 201]), ['rows_json' => $rows, 'action' => 'save'])->assertNotFound();
+        $this->actingAs($f['foreign'])->post(route('customer.events.guests.import.preview', ['event' => 101]), ['mode' => 'paste', 'text' => 'Intruder'])->assertNotFound();
+        $this->actingAs($f['foreign'])->post(route('customer.events.guests.store', ['event' => 101]), ['name' => 'Intruder', 'pass_type' => 'single'])->assertNotFound();
+        $this->actingAs($f['owner'])->post(route('customer.events.guests.store', ['event' => 201]), ['name' => 'Intruder', 'pass_type' => 'single'])->assertNotFound();
+        // A preview token belongs to the customer and event that made it.
+        $token = $this->actingAs($f['owner'])->post(route('customer.events.guests.import.preview', ['event' => 101]), ['mode' => 'paste', 'text' => 'Intruder'])->viewData('preview')['token'];
+        $this->actingAs($f['foreign'])->post(route('customer.events.guests.import.confirm', ['event' => 201]), ['token' => $token])->assertStatus(409);
         $this->assertSame(0, Guest::query()->where('name', 'Intruder')->count());
     }
 
@@ -191,10 +163,12 @@ class CustomerGuestEntryTest extends TestCase
         $this->actingAs($f['owner'])->get(route('customer.help', ['lang' => 'en']))->assertOk()->assertSee('Help &amp; Support', false);
         $this->actingAs($f['admin'])->get(route('customer.help'))->assertForbidden();
 
-        $home = $this->actingAs($f['owner'])->get(route('customer.home', ['lang' => 'en']))->assertOk();
-        $home->assertSee('class="ov"', false)->assertSee('Guests invited')->assertSee(route('customer.events.guests.create', ['event' => 101]), false);
-        // 3 guests (1 + 2 + 5 people) only from the owner's event; the foreign event is not counted.
-        $home->assertSeeInOrder(['Guests invited', '>3<', '8 people'], false);
+        // Workflow 02: My Events cards open the dashboard, whose stats count only this event's guests:
+        // 3 guests (1 + 2 + 5 people); the foreign event is not counted.
+        $this->actingAs($f['owner'])->get(route('customer.home', ['lang' => 'en']))->assertOk()
+            ->assertSee(route('customer.events.dashboard', ['event' => 101]), false);
+        $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101, 'lang' => 'en']))->assertOk()
+            ->assertViewHas('summary', fn ($summary) => $summary['stats']['guests'] === 3 && $summary['stats']['expected_entries'] === 8);
     }
 
     private function word(int $i): string

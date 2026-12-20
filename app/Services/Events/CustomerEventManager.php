@@ -13,12 +13,16 @@ use Illuminate\Support\Facades\Storage;
  */
 class CustomerEventManager
 {
-    /** @param array{event_name: string, event_date: string, event_time: string, venue_name: string} $details */
+    /** @param array{event_type?: string, event_name: string, event_date: string, event_time: string, venue_name: string, support_phone?: ?string} $details */
     public function update(int $eventId, array $details): void
     {
         DB::transaction(function () use ($eventId, $details): void {
             $event = $this->lockEvent($eventId);
             abort_unless($event->status === Event::STATUS_ACTIVE, 409);
+            // Store times as H:i:s, like event creation.
+            if (isset($details['event_time']) && preg_match('/\A\d{2}:\d{2}\z/', $details['event_time']) === 1) {
+                $details['event_time'] .= ':00';
+            }
             DB::table('events')->where('id', $event->id)->update($details + ['updated_at' => now()]);
         });
     }

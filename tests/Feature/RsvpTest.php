@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Guest;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +28,8 @@ class RsvpTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // The sample event is on 2026-12-14: replies are only open before it.
+        Carbon::setTestNow('2026-11-20 09:00:00');
         $this->fakeGuestQrDisk();
         Storage::fake('invitations');
         Http::fake();
@@ -218,8 +220,9 @@ class RsvpTest extends TestCase
         $key = $this->issue($this->f['guests']['double']);
         $this->issue($this->f['guests']['single']);
         $this->reply($key, ['response' => 'attending', 'count' => 2, 'revision' => 0]);
-        $stats = $this->actingAs($this->f['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()->viewData('stats');
-        $this->assertSame([1, 1, 2], [$stats['rsvp_confirmed'], $stats['rsvp_pending'], $stats['rsvp_invited']]);
+        // Workflow 02: the dashboard keeps RSVP replies as a secondary action in its menu.
+        $this->actingAs($this->f['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()
+            ->assertSee('href="'.route('customer.events.rsvp', ['event' => 101]).'"', false);
         $steps = collect($this->actingAs($this->f['owner'])->get(route('customer.events.setup', ['event' => 101]))->viewData('progress')['steps'])->keyBy('key');
         $this->assertSame('in_progress', $steps['rsvp']['status']);
     }

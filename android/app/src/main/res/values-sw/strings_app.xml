@@ -7,4 +7,18 @@
     <string name="app_no_file">Hakuna faili lililochaguliwa</string>
     <string name="app_loading">Inapakia…</string>
     <string name="app_open_browser_failed">Hakuna programu ya kufungua kiungo hiki.</string>
+    <string name="app_opens_website">Hufunguka kwenye tovuti ya PangaEvents</string>
+    <string name="app_pull_to_refresh">Vuta chini ili kusasisha</string>
+    <string name="app_retry">Jaribu tena</string>
+    <string name="app_delete_confirm_title">Futa tukio hili?</string>
+    <string name="app_delete_type_name">Andika jina la tukio ili kuthibitisha</string>
+    <string name="app_cancel">Ghairi</string>
+    <string name="app_delete">Futa</string>
+    <string name="app_language">Lugha</string>
+    <string name="app_profile_web">Hariri wasifu kwenye tovuti</string>
+    <!-- Workflow 03 guests (app only). -->
+    <string name="app_gb_sample_saved">Faili la mfano limehifadhiwa.</string>
+    <string name="app_gb_file_unreadable">Faili hili halikuweza kufunguliwa. Chagua faili la Excel (.xlsx) au CSV.</string>
+    <string name="app_gb_count_many">Wageni %1$s</string>
+    <string name="app_gb_count_one">Mgeni 1</string>
 </resources>

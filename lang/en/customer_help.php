@@ -6,7 +6,7 @@ return [
     'intro' => 'Everything you need to send personal QR invitations, step by step.',
     'steps_title' => 'From event to invitations in six steps',
     'steps' => [
-        ['Create your event', 'Open My Events and tap Create Event. Add the names, date, time and venue.'],
+        ['Create your event', 'Open My Events and tap New Event. Choose the event type, then add the name, date, time and location.'],
         ['Add guests', 'Type names, paste a list from WhatsApp or Notes, paste names with phone numbers, upload Excel/CSV, or pick phone contacts. You always review before saving.'],
         ['Choose a design', 'Open Card Designs, filter by style and preview any design before you choose it.'],
         ['Customize the card', 'Change the words, colours, fonts and photo. The preview is drawn by the same engine that makes the final cards.'],

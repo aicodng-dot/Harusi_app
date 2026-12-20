@@ -6,7 +6,7 @@ return [
     'intro' => 'Kila unachohitaji kutuma mialiko ya QR binafsi, hatua kwa hatua.',
     'steps_title' => 'Kutoka tukio hadi mialiko kwa hatua sita',
     'steps' => [
-        ['Unda tukio lako', 'Fungua Matukio Yangu na ubonyeze Unda Tukio. Weka majina, tarehe, saa na ukumbi.'],
+        ['Unda tukio lako', 'Fungua Matukio Yangu na ubonyeze Tukio Jipya. Chagua aina ya tukio, kisha weka jina, tarehe, saa na mahali.'],
         ['Ongeza wageni', 'Andika majina, bandika orodha kutoka WhatsApp au Notes, bandika majina na namba za simu, pakia Excel/CSV, au chagua anwani za simu. Utakagua kila mara kabla ya kuhifadhi.'],
         ['Chagua muundo', 'Fungua Miundo ya Kadi, chuja kwa mtindo na hakiki muundo wowote kabla ya kuuchagua.'],
         ['Hariri kadi', 'Badilisha maneno, rangi, herufi na picha. Hakikisho huchorwa na injini ileile inayotengeneza kadi za mwisho.'],

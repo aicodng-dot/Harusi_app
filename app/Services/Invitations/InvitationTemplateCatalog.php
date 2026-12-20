@@ -347,7 +347,7 @@ class InvitationTemplateCatalog
     /** The chip matching the customer's event type. */
     public static function defaultCategory(?string $eventType): ?string
     {
-        return match ($eventType) {
+        return match ($eventType === null ? null : InvitationWording::eventType($eventType)) {
             'wedding' => 'wedding',
             'send_off' => 'send_off',
             'kitchen_party' => 'kitchen_party',

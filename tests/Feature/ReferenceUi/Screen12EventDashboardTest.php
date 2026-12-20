@@ -3,15 +3,18 @@
 namespace Tests\Feature\ReferenceUi;
 
 use App\Models\User;
+use App\Support\EventPresenter;
+use App\Support\EventTypes;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-/** Working Flow 12 — Event Dashboard (reference UI/12_Event_Dashboard.png). */
+/** Working Flow 12 — Event Dashboard, as redesigned in Workflow 02 (workflow/02-My Events, Event Dashboard & Smart Guidance.png). */
 class Screen12EventDashboardTest extends TestCase
 {
     use RefreshDatabase;
@@ -34,14 +37,16 @@ class Screen12EventDashboardTest extends TestCase
 
         $page = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]));
 
-        $page->assertOk()->assertViewIs('reference_ui.12_event_dashboard')
-            ->assertSee('<html lang="sw">', false)->assertSee('Dashibodi ya Tukio')->assertSee('Muhtasari wa tukio lako.')
-            ->assertSee('Mwaliko wa Harusi')->assertSee('Neema')->assertSee('Baraka')->assertSee('class="db-amp"', false)
-            ->assertSee('Desemba')->assertSee('2026')->assertSee('Grand Hall, Dar es Salaam')
-            ->assertSee('Saa 12:00 Jioni')->assertSee('Inakuja')
-            ->assertSee('04_Choose_Event_Type_Wedding.webp', false)
+        $page->assertOk()->assertViewIs('customer.event_dashboard')
+            ->assertSee('<html lang="sw">', false)->assertSee('<p class="cx-appbar-title">Tukio</p>', false)
+            ->assertSee('Neema &amp; Baraka', false)->assertSee('<span class="cx-type">Harusi</span>', false)
+            ->assertSee(EventPresenter::date('2026-12-14', 'sw').' · 18:00')->assertSee('Grand Hall, Dar es Salaam')
+            ->assertSee(EventTypes::cover('wedding'), false)
+            ->assertSee('Wageni')->assertSee('Wanaotarajiwa kuingia')->assertSee('Wametumiwa')
+            ->assertSee('Kadi ya Mwaliko')->assertSee('Tuma Mialiko')->assertSee('Mipangilio ya Tukio')
             ->assertSee('href="'.route('customer.home').'"', false)
             ->assertSee('href="'.route('customer.events.setup', ['event' => 101]).'"', false)
+            ->assertSee('href="'.route('customer.events.edit', ['event' => 101]).'#delete"', false)
             ->assertHeader('Referrer-Policy', 'no-referrer');
         $this->assertStringContainsString('no-store', (string) $page->headers->get('Cache-Control'));
         $this->assertNull(session('selected_event_id'));
@@ -54,19 +59,17 @@ class Screen12EventDashboardTest extends TestCase
         DB::table('users')->where('id', $users['scanner']->id)->update(['event_id' => 101]);
 
         $page = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]));
-        $stats = $page->viewData('stats');
+        $summary = $page->viewData('summary');
 
-        $this->assertSame([4, 2, 2, 0, 1, 7, 3, 4, 2, 43], [
-            $stats['guests'], $stats['invitations_sent'], $stats['invitations_remaining'], $stats['rsvp_confirmed'], $stats['scanners'],
-            $stats['permitted_entries'], $stats['used_entries'], $stats['remaining_entries'], $stats['admitted_guests'], $stats['entries_percent'],
-        ]);
-        $page->assertSee('Nafasi 3 kati ya 7 zimetumika')->assertSee('Wageni 2 wameingia · Nafasi 4 zimebaki')
-            ->assertSee('Majibu yataonekana hapa ukishatuma mialiko.')
-            ->assertSee('Mialiko Yako')->assertSee('Endelea na Mialiko')->assertSee('Bado kuna wageni 2 ambao hawajapewa mialiko.');
+        // 4 active guests, 7 expected entries (cancelled excluded), 2 guests reached by a delivered card.
+        $this->assertSame(['guests' => 4, 'expected_entries' => 7, 'shared' => 2], $summary['stats']);
+        $this->assertSame('create_invitation', $summary['next']['action']);
+        $page->assertSee('Tengeneza Mwaliko')->assertSee('Una wageni 4 wanaosubiri kadi ya mwaliko.')
+            ->assertSee('data-cx-next="create_invitation"', false);
 
         // The second event's records never leak into the first (and vice versa).
-        $other = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 102]))->viewData('stats');
-        $this->assertSame([1, 0, 9, 0, 0], [$other['guests'], $other['invitations_sent'], $other['permitted_entries'], $other['used_entries'], $other['admitted_guests']]);
+        $other = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 102]))->viewData('summary');
+        $this->assertSame(['guests' => 1, 'expected_entries' => 9, 'shared' => 0], $other['stats']);
     }
 
     public function test_unsupported_metrics_are_never_fabricated(): void
@@ -80,13 +83,14 @@ class Screen12EventDashboardTest extends TestCase
 
         $page = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]));
 
-        $this->assertSame(2, $page->viewData('stats')['invitations_sent']);
-        // QR codes and messages are not RSVP replies: confirmed stays 0 until a guest answers.
-        $this->assertSame(0, $page->viewData('stats')['rsvp_confirmed']);
-        $this->assertMatchesRegularExpression('/data-stat="confirmed".*?db-stat-value">0</s', $page->getContent());
-        $guest = DB::table('guests')->where('event_id', 101)->value('id');
+        $this->assertSame(2, $page->viewData('summary')['stats']['shared']);
+        // RSVP replies are not shown as dashboard figures, and a reply never counts as a share.
+        $guest = DB::table('guests')->where('event_id', 101)->orderByDesc('id')->value('id');
         DB::table('guest_rsvps')->insert(['event_id' => 101, 'guest_id' => $guest, 'response' => 'attending', 'attending_count' => 1, 'invited_at' => now()]);
-        $this->assertSame(1, $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->viewData('stats')['rsvp_confirmed']);
+        $again = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]));
+        $this->assertSame($page->viewData('summary')['stats'], $again->viewData('summary')['stats']);
+        $this->assertSame(1, substr_count($again->getContent(), 'class="cx-stats"'));
+        $this->assertSame(3, substr_count($again->getContent(), 'class="cx-stat"'));
     }
 
     public function test_new_event_without_guests_renders_zero_states(): void
@@ -95,11 +99,10 @@ class Screen12EventDashboardTest extends TestCase
 
         $page = $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 103, 'lang' => 'en']));
 
-        $page->assertOk()->assertSee('<html lang="en">', false)->assertSee('Event Dashboard')->assertSee('Kitchen Party Invitation')
-            ->assertSee('2:30 PM')->assertSee('No admission entries yet. Add guests first.')->assertSee('Add Your Event Guests')
-            ->assertSee('Not assigned')->assertSee('Event setup: 1 of 6 (17%)');
-        $stats = $page->viewData('stats');
-        $this->assertSame([0, 0, 0, 0], [$stats['guests'], $stats['invitations_sent'], $stats['permitted_entries'], $stats['used_entries']]);
+        $page->assertOk()->assertSee('<html lang="en">', false)->assertSee('Kitchen Party ya Neema')->assertSee('<span class="cx-type">Kitchen Party</span>', false)
+            ->assertSee('14:30')->assertSee('Choose Invitation Design')->assertSee('Start with a beautiful card for your event.')
+            ->assertSee('href="'.route('customer.events.template', ['event' => 103]).'" data-cx-next-action', false);
+        $this->assertSame(['guests' => 0, 'expected_entries' => 0, 'shared' => 0], $page->viewData('summary')['stats']);
     }
 
     public function test_missing_optional_details_use_fallbacks(): void
@@ -107,8 +110,8 @@ class Screen12EventDashboardTest extends TestCase
         $users = $this->fixture();
 
         $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 104]))->assertOk()
-            ->assertSee('Tarehe bado haijawekwa')->assertSee('Ukumbi bado haujawekwa')->assertSee('Kamilisha Maelezo ya Tukio')
-            ->assertSee('class="db-hero-art is-placeholder"', false);
+            ->assertSee('Tarehe haijawekwa')->assertSee('Mahali hapajawekwa')
+            ->assertSee('class="cx-cover-icon', false)->assertDontSee('<span class="cx-type">', false);
     }
 
     #[DataProvider('historical')]
@@ -117,13 +120,16 @@ class Screen12EventDashboardTest extends TestCase
         $users = $this->fixture();
         DB::table('events')->where('id', 101)->update(['status' => $status]);
 
-        $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()->assertSee($notice);
+        // Closed events stay viewable; editing is no longer offered.
+        $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()->assertSee($notice)
+            ->assertSee('data-cx-next="closed"', false)->assertDontSee('cx-settings-link', false)
+            ->assertDontSee('href="'.route('customer.events.edit', ['event' => 101]).'"', false);
         $this->assertSame($status, DB::table('events')->where('id', 101)->value('status'));
     }
 
     public static function historical(): array
     {
-        return ['archived' => ['archived', 'Tukio hili limehifadhiwa.'], 'cancelled' => ['cancelled', 'Tukio hili limeghairiwa.']];
+        return ['archived' => ['archived', 'Tukio hili limehifadhiwa.'], 'cancelled' => ['cancelled', 'Tukio hili limesitishwa.']];
     }
 
     #[DataProvider('deniedEvents')]
@@ -194,7 +200,7 @@ class Screen12EventDashboardTest extends TestCase
         $html = $this->actingAs($users['owner'])->get(route('customer.home'))->assertOk()->getContent();
 
         foreach ([101 => 'Neema &amp; Baraka', 103 => 'Kitchen Party ya Neema'] as $id => $name) {
-            $this->assertMatchesRegularExpression('#<a class="ev-card-link" href="'.preg_quote(route('customer.events.dashboard', ['event' => $id]), '#').'">'.preg_quote($name, '#').'</a>#', $html);
+            $this->assertMatchesRegularExpression('#<a class="cx-card-link" href="'.preg_quote(route('customer.events.dashboard', ['event' => $id]), '#').'">'.preg_quote($name, '#').'</a>#', $html);
         }
         $this->assertStringNotContainsString('/customer/events/201/dashboard', $html);
         $this->actingAs($users['owner'])->get(route('customer.home', ['q' => 'kitchen']))->assertSee('/customer/events/103/dashboard', false)
@@ -207,16 +213,16 @@ class Screen12EventDashboardTest extends TestCase
 
         $this->actingAs($users['owner'])->get(route('customer.events.setup', ['event' => 101]))
             ->assertSee('href="'.route('customer.events.dashboard', ['event' => 101]).'" data-sp-dashboard', false);
+        // The checklist is a secondary action in the dashboard menu.
         $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))
-            ->assertSee('class="db-hero-open" href="'.route('customer.events.setup', ['event' => 101]).'"', false);
+            ->assertSee('<a role="menuitem" href="'.route('customer.events.setup', ['event' => 101]).'">', false);
     }
 
     public function test_creation_still_produces_one_event_and_reaches_its_dashboard(): void
     {
         $users = $this->fixture();
-        $this->actingAs($users['owner'])->post(route('customer.events.type'), ['event_type' => 'send_off']);
-        $this->actingAs($users['owner'])->get(route('customer.events.details'));
-        $payload = ['event_name' => 'Send-Off ya Neema', 'event_datetime' => '2027-03-01T15:00', 'venue_name' => 'Slipway', 'request_key' => session('customer_event_setup')['request_key']];
+        $payload = ['event_type' => 'send_off', 'event_name' => 'Send-Off ya Neema', 'event_date' => '2027-03-01', 'event_time' => '15:00',
+            'venue_name' => 'Slipway', 'request_key' => (string) Str::uuid()];
 
         $this->actingAs($users['owner'])->post(route('customer.events.store'), $payload);
         $this->actingAs($users['owner'])->post(route('customer.events.store'), $payload);
@@ -224,7 +230,7 @@ class Screen12EventDashboardTest extends TestCase
         $id = DB::table('events')->where('event_name', 'Send-Off ya Neema')->value('id');
         $this->assertSame(1, DB::table('events')->where('event_name', 'Send-Off ya Neema')->count());
         $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => $id]))->assertOk()
-            ->assertSee('Mwaliko wa Send-Off')->assertSee('Saa 9:00 Mchana');
+            ->assertSee('<span class="cx-type">Send-off</span>', false)->assertSee(' · 15:00');
     }
 
     public function test_pending_actions_never_link_to_admin_or_fake_pages(): void
@@ -236,20 +242,24 @@ class Screen12EventDashboardTest extends TestCase
         preg_match_all('/href="([^"]+)"/', $html, $links);
         foreach ($links[1] as $href) {
             $path = (string) parse_url(html_entity_decode($href), PHP_URL_PATH);
-            $this->assertTrue(in_array($path, ['/customer', '/customer/events/101/setup', '/customer/events/101/dashboard', '/customer/events/101/invitation/continue', '/customer/events/101/edit', '/customer/events/101/template', /* navigation shell: */ '/customer/help', '/customer/profile', '/customer/events/create', '/customer/events/101/edit', '/customer/events/101/invitation', '/customer/events/101/invitation/guests', '/customer/events/101/guests/add', '/customer/events/101/invitation/status', '/customer/events/101/share', '/customer/events/101/share/history', '/customer/events/101/share/templates', '/customer/events/101/rsvp', ''], true) || str_starts_with($path, '/build/') || str_starts_with($path, '/assets/'), $href);
+            $this->assertTrue(in_array($path, ['/customer', '/customer/help', '/customer/profile', '/customer/events/101/dashboard', '/customer/events/101/setup', '/customer/events/101/edit',
+                '/customer/events/101/template', '/customer/events/101/invitation', '/customer/events/101/guests', '/customer/events/101/share',
+                '/customer/events/101/share/history', '/customer/events/101/rsvp', ''], true) || str_starts_with($path, '/build/') || str_starts_with($path, '/assets/'), $href);
         }
         $this->assertStringNotContainsString('/admin/', $html);
-        $this->assertStringContainsString('aria-current="page" aria-label="Nyumbani — Dashibodi ya Neema &amp; Baraka"', $html);
-        $this->assertStringContainsString('data-db-pending="Ongeza Wageni wa Tukio itapatikana hivi karibuni."', $html);
+        // No "coming soon" placeholders: every action opens a real screen.
+        $this->assertStringNotContainsString('data-db-pending', $html);
+        $this->assertStringNotContainsString('hivi karibuni', $html);
     }
 
     public function test_storage_failure_shows_a_safe_retry_state(): void
     {
         $users = $this->fixture();
-        Schema::rename('checkins', 'checkins_unavailable');
+        Schema::rename('guests', 'guests_unavailable');
 
         $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertStatus(500)
-            ->assertSee('Tumeshindwa kupakia takwimu za tukio')->assertSee('Jaribu tena')->assertDontSee('SQLSTATE')->assertDontSee('checkins_unavailable');
+            ->assertSee('Baadhi ya taarifa za tukio hazikupakiwa.')->assertSee('Jaribu tena')
+            ->assertDontSee('SQLSTATE')->assertDontSee('guests_unavailable');
     }
 
     /** Event $event: 4 active guests (allowed 1+2+2+2=7) + 1 cancelled; 2 sent cards; 3 admitted entries by 2 guests. */

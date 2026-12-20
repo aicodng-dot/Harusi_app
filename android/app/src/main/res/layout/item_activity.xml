@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_w2_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:stateListAnimator="@animator/press">
+
+    <FrameLayout android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_w2_activity_icon">
+        <ImageView android:id="@+id/act_icon" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:importantForAccessibility="no" android:tint="@color/emerald" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/act_title" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/ink" android:textSize="16.5sp" />
+        <TextView android:id="@+id/act_body" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/muted" android:textSize="14sp" />
+        <TextView android:id="@+id/act_where" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/app_opens_website" android:textColor="#7E8580" android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_ui_chevron" android:tint="#4F5852" />
+</LinearLayout>

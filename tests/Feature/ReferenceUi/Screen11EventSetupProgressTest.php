@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -33,21 +34,24 @@ class Screen11EventSetupProgressTest extends TestCase
     public function test_successful_creation_opens_setup_progress_for_the_new_event(): void
     {
         $users = $this->fixture();
-        $this->actingAs($users['owner'])->post(route('customer.events.type'), ['event_type' => 'wedding']);
-        $this->actingAs($users['owner'])->get(route('customer.events.details'));
-        $payload = ['event_name' => 'Amani & Zawadi', 'event_datetime' => '2027-02-14T16:30', 'venue_name' => 'Serena Hotel', 'request_key' => session('customer_event_setup')['request_key']];
+        $payload = ['event_type' => 'wedding', 'event_name' => 'Amani & Zawadi', 'event_date' => '2027-02-14', 'event_time' => '16:30',
+            'venue_name' => 'Serena Hotel', 'request_key' => (string) Str::uuid()];
 
+        // Workflow 02: Create Event opens the new event's dashboard.
         $response = $this->actingAs($users['owner'])->post(route('customer.events.store'), $payload);
         $id = (int) DB::table('events')->where('event_name', 'Amani & Zawadi')->value('id');
-        $response->assertRedirect(route('customer.events.setup', ['event' => $id]));
+        $response->assertRedirect(route('customer.events.dashboard', ['event' => $id]));
         // A repeated submission resolves to the same event and the same page.
         $this->actingAs($users['owner'])->post(route('customer.events.store'), $payload)
-            ->assertRedirect(route('customer.events.setup', ['event' => $id]));
+            ->assertRedirect(route('customer.events.dashboard', ['event' => $id]));
         $this->assertSame(1, DB::table('events')->where('event_name', 'Amani & Zawadi')->count());
+
+        $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => $id]))->assertOk()
+            ->assertViewIs('customer.event_dashboard')->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'choose_design');
 
         $page = $this->actingAs($users['owner'])->get(route('customer.events.setup', ['event' => $id]));
         $page->assertOk()->assertViewIs('reference_ui.30_event_setup_progress')
-            ->assertSee('Mpangilio wa Tukio')->assertSee('Tukio lako &quot;Amani &amp; Zawadi&quot; limeundwa.', false)
+            ->assertSee('Mpangilio wa Tukio')
             ->assertSee('14 Februari 2027')->assertSee('16:30')->assertSee('Serena Hotel')
             ->assertSee('30_Event_Setup_Progress_Wedding_Ring.webp', false)
             ->assertSee('Hatua 1 kati ya 6')->assertSee('17%')->assertSee('aria-valuenow="17"', false);

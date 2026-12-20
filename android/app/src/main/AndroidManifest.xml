@@ -48,7 +48,13 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MyEventsActivity" android:theme="@style/Theme.PangaEvents.Recovery" />
+        <activity android:name=".MyEventsActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".EventFormActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".EventDashboardActivity" android:theme="@style/Theme.PangaEvents.Recovery" />
+        <activity android:name=".GuestsActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GuestFormActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GuestDetailsActivity" android:theme="@style/Theme.PangaEvents.Recovery" />
+        <activity android:name=".ImportGuestsActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ArtworkActivity" />
         <activity
             android:name=".DesignPreviewActivity"

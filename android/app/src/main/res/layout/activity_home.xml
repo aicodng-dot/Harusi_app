@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Workflow 02 home: Events / Help / Account tabs with bottom navigation. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/tab_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include android:id="@+id/tab_events" layout="@layout/view_tab_events" />
+        <include android:id="@+id/tab_help" layout="@layout/view_tab_help" android:visibility="gone" />
+        <include android:id="@+id/tab_account" layout="@layout/view_tab_account" android:visibility="gone" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E6E0D4" />
+
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_w2_nav"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <include android:id="@+id/nav_events" layout="@layout/item_nav_tab" />
+        <include android:id="@+id/nav_help" layout="@layout/item_nav_tab" />
+        <include android:id="@+id/nav_account" layout="@layout/item_nav_tab" />
+    </LinearLayout>
+</LinearLayout>

@@ -60,4 +60,6 @@
     <color name="recovery_lang_active_bg">#164A3D</color>
     <color name="recovery_lang_idle">#9A8F98</color>
     <color name="white">#FFFFFF</color>
+    <color name="w2_rose_icon">#FFD6C9</color>
+    <color name="w2_nav_idle">#5D625E</color>
 </resources>

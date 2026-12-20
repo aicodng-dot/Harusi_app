@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native app bar: back, centred title, optional menu. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="60dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp">
+
+    <ImageButton
+        android:id="@+id/bar_back"
+        android:defaultFocusHighlightEnabled="false"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/btn_text_ripple"
+        android:contentDescription="@string/ce_form_back"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_ui_back"
+        android:tint="@color/emerald" />
+
+    <TextView
+        android:id="@+id/bar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:accessibilityHeading="true"
+        android:fontFamily="@font/inter_bold"
+        android:gravity="center"
+        android:textColor="@color/emerald"
+        android:textSize="19sp" />
+
+    <ImageButton
+        android:id="@+id/bar_menu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/btn_text_ripple"
+        android:contentDescription="@string/ce_dashboard_menu"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_ui_more"
+        android:tint="@color/emerald"
+        android:visibility="invisible" />
+</LinearLayout>

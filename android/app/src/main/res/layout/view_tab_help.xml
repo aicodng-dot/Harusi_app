@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Help: the website Help & Support content (lang/customer_help). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_home_appbar" />
+
+    <ScrollView
+        android:id="@+id/help_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:fontFamily="@font/playfair_regular"
+                android:text="@string/help_title"
+                android:textColor="@color/emerald"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/help_intro" android:textColor="@color/muted" />
+
+            <TextView style="@style/W2.Label" android:layout_marginTop="22dp" android:accessibilityHeading="true" android:fontFamily="@font/inter_bold" android:text="@string/help_steps_title" android:textColor="@color/emerald" android:textSize="17sp" />
+            <LinearLayout android:id="@+id/help_steps" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
+            <TextView style="@style/W2.Label" android:layout_marginTop="22dp" android:accessibilityHeading="true" android:fontFamily="@font/inter_bold" android:text="@string/help_faq_title" android:textColor="@color/emerald" android:textSize="17sp" />
+            <LinearLayout android:id="@+id/help_faq" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_w2_next"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView style="@style/Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:text="@string/help_contact_title" android:textColor="@color/emerald" />
+                <TextView style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/help_contact_text" android:textColor="#3B5446" android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

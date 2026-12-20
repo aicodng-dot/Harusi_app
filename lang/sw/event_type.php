@@ -12,6 +12,8 @@ return [
         'send_off' => 'Send-Off',
         'kitchen_party' => 'Kitchen Party',
         'other' => 'Sherehe Nyingine',
+        'corporate' => 'Tukio la Kampuni',
+        'anniversary' => 'Maadhimisho',
     ],
     'selected' => 'Imechaguliwa',
     'workspace_label' => 'Sehemu ya kazi ya tukio hili',

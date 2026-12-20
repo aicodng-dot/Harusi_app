@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One event: the whole card opens the dashboard; the menu holds secondary actions. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_w2_card"
+    android:clickable="true"
+    android:elevation="1.5dp"
+    android:focusable="true"
+    android:stateListAnimator="@animator/press">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <FrameLayout
+            android:id="@+id/card_cover"
+            android:layout_width="108dp"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_w2_cover"
+            android:outlineProvider="background">
+
+            <ImageView
+                android:id="@+id/card_cover_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/card_cover_icon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:tint="@color/bright"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="30dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
+
+            <TextView
+                android:id="@+id/card_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/playfair_regular"
+                android:letterSpacing="-0.02"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textColor="@color/emerald"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/card_type" style="@style/W2.TypeChip" />
+
+            <TextView android:id="@+id/card_date" style="@style/W2.Meta" android:drawableStart="@drawable/ic_ui_calendar" />
+
+            <TextView android:id="@+id/card_venue" style="@style/W2.Meta" android:drawableStart="@drawable/ic_ui_pin" />
+
+            <TextView android:id="@+id/card_progress" style="@style/W2.Progress" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/card_menu"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/btn_text_ripple"
+        android:padding="11dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_ui_more"
+        android:tint="@color/emerald" />
+</FrameLayout>

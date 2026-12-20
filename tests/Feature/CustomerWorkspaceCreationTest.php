@@ -103,16 +103,13 @@ class CustomerWorkspaceCreationTest extends TestCase
             'customer.events.invitation.photo', 'customer.events.invitation.thumb', 'customer.events.invitation.guests', 'customer.events.invitation.generate',
             'customer.events.invitation.send', 'customer.events.invitation.download', 'customer.events.invitation.guest', 'customer.events.invitation.card',
             'customer.events.invitation.status', 'customer.events.invitation.upload'];
-        // Add Guest (reference 15) and Import Guests (reference 16): GET pages plus throttled POSTs.
-        $guests = ['customer.events.guests.create' => null, 'customer.events.guests.store' => 'throttle:60,1',
+        // Workflow 03 guests: list, Add Guest and Import Guests (file or pasted list): GET pages plus throttled POSTs.
+        $guests = ['customer.events.guests' => null, 'customer.events.guests.create' => null, 'customer.events.guests.store' => 'throttle:60,1',
             'customer.events.guests.import' => null, 'customer.events.guests.import.preview' => 'throttle:20,1',
             'customer.events.guests.import.confirm' => 'throttle:20,1', 'customer.events.guests.import.sample' => null,
-            // Add Guests without a spreadsheet: parse-and-review, bulk save and the CSV template.
-            'customer.events.guests.review' => 'throttle:60,1', 'customer.events.guests.bulk' => 'throttle:30,1', 'customer.events.guests.import.sample_csv' => null,
-            // Guests page bulk delete (JSON, confirmed).
-            'customer.events.guests.bulk_destroy' => 'throttle:10,1',
-            // "Guests added" confirmation with next steps.
-            'customer.events.guests.added' => null];
+            'customer.events.guests.import.sample_csv' => null,
+            // Invitation recipients page bulk delete (JSON, confirmed).
+            'customer.events.guests.bulk_destroy' => 'throttle:10,1'];
         // Self-service: own profile, edit/delete own event, edit/delete own guest (method, throttle, numeric ids).
         $selfService = [
             'customer.artwork' => [['GET', 'HEAD'], null, []],
@@ -122,7 +119,7 @@ class CustomerWorkspaceCreationTest extends TestCase
             'customer.profile.password' => [['PUT'], 'throttle:10,1', []], 'customer.help' => [['GET', 'HEAD'], null, []],
             'customer.events.edit' => [['GET', 'HEAD'], null, ['event']], 'customer.events.update' => [['PUT'], 'throttle:30,1', ['event']],
             'customer.events.destroy' => [['DELETE'], 'throttle:10,1', ['event']],
-            'customer.events.guests.edit' => [['GET', 'HEAD'], null, ['event', 'guest']], 'customer.events.guests.update' => [['PUT'], 'throttle:60,1', ['event', 'guest']],
+            'customer.events.guests.show' => [['GET', 'HEAD'], null, ['event', 'guest']], 'customer.events.guests.edit' => [['GET', 'HEAD'], null, ['event', 'guest']], 'customer.events.guests.update' => [['PUT'], 'throttle:60,1', ['event', 'guest']],
             'customer.events.guests.destroy' => [['DELETE'], 'throttle:30,1', ['event', 'guest']],
             // Invitation Sharing Center (manual WhatsApp / SMS / share sheet; no messaging API).
             'customer.events.share' => [['GET', 'HEAD'], null, ['event']], 'customer.events.share.create' => [['GET', 'HEAD'], null, ['event']],
@@ -199,8 +196,9 @@ class CustomerWorkspaceCreationTest extends TestCase
         // + 15 invitation-workflow customer routes (incl. upload own design), the signed invitation media route, the 6 Add/Import Guest routes,
         // the 9 customer self-service routes, the customer Help page, the 7 admin customer-management routes,
         // the 14 Sharing Center routes (incl. on-demand card), the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply,
-        // and the 9 Workflow 01 Android customer-app API routes.
-        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1 + 3 + 9, Route::getRoutes());
+        // the 9 Workflow 01 Android customer-app API routes and the 5 Workflow 02 Android event API routes.
+        // Workflow 03: guest details page (+1) and 8 Android guest API routes.
+        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1 + 3 + 9 + 5 + 1 + 8, Route::getRoutes());
     }
 
     #[DataProvider('languages')]
@@ -236,8 +234,9 @@ class CustomerWorkspaceCreationTest extends TestCase
             $this->assertCount(count($before[$table]) + 1, $after[$table]);
         }
         $this->assertSame($before, $conserved);
-        $this->get(route('customer.home'))->assertOk()->assertSee(self::NAME)
-            ->assertSee(__('customer.created', [], $language));
+        // Workflow 02 My Events shows the confirmation; the new workspace is in the authorized list.
+        $this->get(route('customer.home'))->assertOk()->assertSee(__('customer.created', [], $language))
+            ->assertViewHas('workspaces', fn ($workspaces) => $workspaces->pluck('name')->all() === [self::NAME]);
         $writes = [];
         $retry = $this->record($db, $writes, fn () => $this->postJson(route('customer.workspaces.store'), ['name' => self::NAME, 'request_key' => self::KEY]));
         $retry->assertRedirect(route('customer.home'))->assertSessionHas('customer_workspace_status', 'existing');

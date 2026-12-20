@@ -9,11 +9,10 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminEventController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerEventCreateController;
 use App\Http\Controllers\CustomerEventDashboardController;
-use App\Http\Controllers\CustomerEventDetailsController;
 use App\Http\Controllers\CustomerEventManageController;
 use App\Http\Controllers\CustomerEventSetupController;
-use App\Http\Controllers\CustomerEventTypeController;
 use App\Http\Controllers\CustomerGuestController;
 use App\Http\Controllers\CustomerHomeController;
 use App\Http\Controllers\CustomerInvitationController;
@@ -21,10 +20,10 @@ use App\Http\Controllers\CustomerInvitationTemplateController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\CustomerRsvpController;
 use App\Http\Controllers\CustomerShareController;
+use App\Http\Controllers\CustomerWorkspaceController;
 use App\Http\Controllers\InvitationArtworkController;
 use App\Http\Controllers\InvitationMediaController;
 use App\Http\Controllers\LandingController;
-use App\Http\Controllers\CustomerWorkspaceController;
 use App\Http\Controllers\PasswordRecoveryController;
 use App\Http\Controllers\PublicInvitationController;
 use App\Http\Controllers\RegistrationController;
@@ -63,13 +62,13 @@ Route::get('/customer/workspaces/create', [CustomerWorkspaceController::class, '
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.workspaces.create');
 Route::post('/customer/workspaces', [CustomerWorkspaceController::class, 'store'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER, 'throttle:customer-workspace-create'])->name('customer.workspaces.store');
-Route::get('/customer/events/create', [CustomerEventTypeController::class, 'create'])
+Route::get('/customer/events/create', [CustomerEventCreateController::class, 'create'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.events.create');
-Route::post('/customer/events/create', [CustomerEventTypeController::class, 'store'])
+Route::post('/customer/events/create', [CustomerEventCreateController::class, 'legacyType'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER, 'throttle:30,1'])->name('customer.events.type');
-Route::get('/customer/events/details', [CustomerEventDetailsController::class, 'create'])
+Route::get('/customer/events/details', [CustomerEventCreateController::class, 'legacyDetails'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.events.details');
-Route::post('/customer/events', [CustomerEventDetailsController::class, 'store'])
+Route::post('/customer/events', [CustomerEventCreateController::class, 'store'])
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER, 'throttle:20,1'])->name('customer.events.store');
 Route::get('/customer/events/{event}/setup', [CustomerEventSetupController::class, 'show'])
     ->whereNumber('event')->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.events.setup');
@@ -99,20 +98,19 @@ Route::prefix('/customer/events/{event}/invitation')->whereNumber('event')->name
         Route::get('/guests/{guest}/card.{format}', [CustomerInvitationController::class, 'card'])->whereNumber('guest')->where('format', 'png|jpg|pdf')->name('.card');
         Route::get('/status', [CustomerInvitationController::class, 'status'])->name('.status');
     });
-// Guests added by the event owner/manager: Add Guest (reference 15) and Import Guests (reference 16).
+// Workflow 03 Independent Guest Management: guest list, Add Guest, details, edit, remove and Import Guests.
 Route::prefix('/customer/events/{event}/guests')->whereNumber('event')->name('customer.events.guests')
     ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->group(function () {
+        Route::get('/', [CustomerGuestController::class, 'index'])->name('');
         Route::get('/add', [CustomerGuestController::class, 'create'])->name('.create');
         Route::post('/add', [CustomerGuestController::class, 'store'])->middleware('throttle:60,1')->name('.store');
-        Route::post('/add/review', [CustomerGuestController::class, 'review'])->middleware('throttle:60,1')->name('.review');
-        Route::post('/add/bulk', [CustomerGuestController::class, 'bulk'])->middleware('throttle:30,1')->name('.bulk');
-        Route::get('/added', [CustomerGuestController::class, 'added'])->name('.added');
         Route::post('/bulk-delete', [CustomerGuestController::class, 'bulkDestroy'])->middleware('throttle:10,1')->name('.bulk_destroy');
         Route::get('/import', [CustomerGuestController::class, 'import'])->name('.import');
         Route::post('/import', [CustomerGuestController::class, 'preview'])->middleware('throttle:20,1')->name('.import.preview');
         Route::post('/import/confirm', [CustomerGuestController::class, 'confirm'])->middleware('throttle:20,1')->name('.import.confirm');
         Route::get('/import/template', [CustomerGuestController::class, 'sample'])->name('.import.sample');
         Route::get('/import/template.csv', [CustomerGuestController::class, 'sampleCsv'])->name('.import.sample_csv');
+        Route::get('/{guest}', [CustomerGuestController::class, 'show'])->whereNumber('guest')->name('.show');
         Route::get('/{guest}/edit', [CustomerGuestController::class, 'edit'])->whereNumber('guest')->name('.edit');
         Route::put('/{guest}', [CustomerGuestController::class, 'update'])->whereNumber('guest')->middleware('throttle:60,1')->name('.update');
         Route::delete('/{guest}', [CustomerGuestController::class, 'destroy'])->whereNumber('guest')->middleware('throttle:30,1')->name('.destroy');

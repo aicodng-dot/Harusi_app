@@ -2,6 +2,7 @@
 
 namespace App\Services\Invitations;
 
+use App\Support\EventTypes;
 use Carbon\CarbonInterface;
 
 /**
@@ -113,7 +114,7 @@ class InvitationWording
 
     public static function eventType(?string $type): string
     {
-        return in_array($type, ['wedding', 'send_off', 'kitchen_party', 'other'], true) ? $type : 'wedding';
+        return EventTypes::invitationFamily($type);
     }
 
     /** Invitation sentence for the tone and host arrangement. */

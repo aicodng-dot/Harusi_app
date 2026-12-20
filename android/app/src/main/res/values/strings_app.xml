@@ -9,4 +9,18 @@
     <string name="app_no_file">No file chosen</string>
     <string name="app_loading">Loading…</string>
     <string name="app_open_browser_failed">No app is available to open this link.</string>
+    <string name="app_opens_website">Opens on the PangaEvents website</string>
+    <string name="app_pull_to_refresh">Pull down to refresh</string>
+    <string name="app_retry">Try again</string>
+    <string name="app_delete_confirm_title">Delete this event?</string>
+    <string name="app_delete_type_name">Type the event name to confirm</string>
+    <string name="app_cancel">Cancel</string>
+    <string name="app_delete">Delete</string>
+    <string name="app_language">Language</string>
+    <string name="app_profile_web">Edit profile on the website</string>
+    <!-- Workflow 03 guests (app only). -->
+    <string name="app_gb_sample_saved">Sample file saved.</string>
+    <string name="app_gb_file_unreadable">This file could not be opened. Choose an Excel (.xlsx) or CSV file.</string>
+    <string name="app_gb_count_many">%1$s guests</string>
+    <string name="app_gb_count_one">1 guest</string>
 </resources>

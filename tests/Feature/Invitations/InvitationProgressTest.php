@@ -111,12 +111,17 @@ class InvitationProgressTest extends TestCase
         $f = $this->invitationFixture();
         $url = route('customer.events.invitation.continue', ['event' => 101]);
 
+        // Workflow 02 dashboard: one smart action, decided from saved data (EventNextAction).
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()
-            ->assertSee('Mialiko Yako')->assertSee('Endelea na Mialiko')->assertSee('Hatua 1 kati ya 4 — Chagua Muundo')
-            ->assertSee('href="'.$url.'" data-db-invitation', false);
+            ->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'create_invitation')
+            ->assertSee('Tengeneza Mwaliko')
+            ->assertSee('href="'.route('customer.events.template', ['event' => 101]).'" data-cx-next-action', false);
+        $this->actingAs($f['owner'])->get($url)->assertRedirect();
         $this->save($f);
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101, 'lang' => 'en']))
-            ->assertSee('Your Invitation')->assertSee('Continue Invitation')->assertSee('Step 4 of 4 — Send')->assertSee('Next: send your invitations by WhatsApp or SMS.');
+            ->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'send_invitations')
+            ->assertSee('Send Invitations')
+            ->assertSee('href="'.route('customer.events.share', ['event' => 101]).'" data-cx-next-action', false);
     }
 
     public function test_gallery_shows_the_step_the_large_preview_and_one_clear_action(): void

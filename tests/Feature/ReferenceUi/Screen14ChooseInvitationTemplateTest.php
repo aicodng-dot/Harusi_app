@@ -230,9 +230,11 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
             'pass_type' => 'single', 'allowed_entries' => 1, 'used_entries' => 0, 'status' => 'active']);
         $url = route('customer.events.template', ['event' => 101]);
 
-        // The dashboard now has one smart entry: Continue Invitation resolves to the template screen first.
+        // Workflow 02: guests but no design yet, so the one smart action (Create Invitation) opens the template screen.
+        $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))
+            ->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'create_invitation')
+            ->assertSee('href="'.$url.'" data-cx-next-action', false);
         $continue = route('customer.events.invitation.continue', ['event' => 101]);
-        $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertSee('href="'.$continue.'" data-db-invitation', false);
         $this->actingAs($users['owner'])->get($continue)->assertRedirect($url);
         $this->actingAs($users['owner'])->get(route('customer.events.setup', ['event' => 101]))->assertSee('href="'.$url.'" data-sp-template', false);
     }

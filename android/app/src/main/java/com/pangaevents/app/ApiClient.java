@@ -86,6 +86,14 @@ public final class ApiClient {
         run(context, "POST", path, body == null ? new JSONObject() : body, token, callback);
     }
 
+    public static void put(Context context, String path, JSONObject body, String token, Callback callback) {
+        run(context, "PUT", path, body == null ? new JSONObject() : body, token, callback);
+    }
+
+    public static void delete(Context context, String path, JSONObject body, String token, Callback callback) {
+        run(context, "DELETE", path, body == null ? new JSONObject() : body, token, callback);
+    }
+
     private static void run(Context context, String method, String path, JSONObject body, String token, Callback callback) {
         final String language = Lang.current(context);
         EXECUTOR.execute(() -> {

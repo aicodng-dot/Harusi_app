@@ -229,7 +229,7 @@ class AuthSessionFoundationTest extends TestCase
         config(['app.url' => 'https://192.168.100.109:8443']);
 
         $this->withServerVariables(['HTTP_HOST' => '192.168.100.109:8000', 'HTTPS' => 'off'])
-            ->get('/scanner/scan?gate=main')
+            ->get('http://192.168.100.109:8000/scanner/scan?gate=main')
             ->assertRedirect('https://192.168.100.109:8443/scanner/scan?gate=main');
     }
 

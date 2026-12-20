@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\AuthorizesCustomerEvent;
 use App\Models\Event;
 use App\Models\User;
+use App\Services\Events\CustomerEventForm;
 use App\Services\Events\CustomerEventManager;
 use App\Services\Invitations\InvitationStudio;
 use App\Services\Tenancy\WorkspaceAccess;
@@ -32,25 +33,23 @@ class CustomerEventManageController extends Controller
         return $this->form($row, $language, $this->values($row), [], $this->canDelete($user, $row, $access));
     }
 
-    public function update(Request $request, string $event, WorkspaceAccess $access, InvitationStudio $studio): Response|RedirectResponse
+    public function update(Request $request, string $event, WorkspaceAccess $access, InvitationStudio $studio, CustomerEventForm $form): Response|RedirectResponse
     {
         [$user, $row, $language] = $this->context($request, $event, $access, 'event.update');
         abort_unless($row->status === Event::STATUS_ACTIVE, 409);
-        $input = [
-            'event_name' => $this->text($request->input('event_name')),
-            'event_datetime' => is_string($request->input('event_datetime')) ? trim($request->input('event_datetime')) : '',
-            'venue_name' => $this->text($request->input('venue_name')),
-            'support_phone' => $this->text($request->input('support_phone')),
-        ];
-        [$details, $errors] = $this->validate($input, $row, $language);
+        [$details, $errors, $values] = $form->validate(
+            $request->only(['event_type', 'event_name', 'event_date', 'event_time', 'venue_name']) + ['support_phone' => $request->input('support_phone', '')],
+            $language,
+            $row,
+        );
         if ($errors !== []) {
-            return $this->form($row, $language, array_map(fn ($v) => is_string($v) ? $v : '', $input), $errors, $this->canDelete($user, $row, $access), 422);
+            return $this->form($row, $language, $values, $errors, $this->canDelete($user, $row, $access), 422);
         }
         $this->events->update((int) $row->id, $details);
         $studio->activity((int) $row->id, (int) $user->getKey(), 'event_updated');
 
         return redirect()->route('customer.events.dashboard', ['event' => $row->id])
-            ->with('customer_event_notice', __('customer_manage.event.updated', [], $language));
+            ->with('customer_event_notice', __('customer_events.form.saved', [], $language));
     }
 
     public function destroy(Request $request, string $event, WorkspaceAccess $access): Response|RedirectResponse
@@ -66,7 +65,7 @@ class CustomerEventManageController extends Controller
         }
 
         return redirect()->route('customer.home')
-            ->with('customer_event_deleted', __('customer_manage.event.deleted', ['name' => $row->event_name], $language));
+            ->with('customer_event_deleted', __('customer_events.list.deleted', ['name' => $row->event_name], $language));
     }
 
     /** @return array{0: User, 1: object, 2: string} */
@@ -87,79 +86,30 @@ class CustomerEventManageController extends Controller
 
     private function values(object $row): array
     {
-        $time = $row->event_time ? substr((string) $row->event_time, 0, 5) : '00:00';
-
         return [
+            'event_type' => (string) ($row->event_type ?? ''),
             'event_name' => (string) $row->event_name,
-            'event_datetime' => $row->event_date ? Carbon::parse($row->event_date)->format('Y-m-d').'T'.$time : '',
+            'event_date' => $row->event_date ? Carbon::parse($row->event_date)->format('Y-m-d') : '',
+            'event_time' => $row->event_time ? substr((string) $row->event_time, 0, 5) : '',
             'venue_name' => (string) ($row->venue_name ?? ''),
-            'support_phone' => (string) ($row->support_phone ?? ''),
+            // Not part of the shared authorized-event select, so read it here; otherwise the
+            // form would show it empty and saving would clear the organizer's number.
+            'support_phone' => (string) (DB::table('events')->where('id', $row->id)->value('support_phone') ?? ''),
         ];
-    }
-
-    /** @return array{0: array, 1: array<string, string>} */
-    private function validate(array $input, object $row, string $language): array
-    {
-        $t = fn (string $key) => __('event_details.'.$key, [], $language);
-        $errors = [];
-        if ($input['event_name'] === null || $input['event_name'] === '' || mb_strlen($input['event_name']) > 160) {
-            $errors['event_name'] = $t('name_invalid');
-        }
-        $date = null;
-        $time = null;
-        if (preg_match('/\A(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?\z/', $input['event_datetime'], $m) !== 1
-            || ! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-            $errors['event_datetime'] = $t($input['event_datetime'] === '' ? 'datetime_required' : 'datetime_invalid');
-        } else {
-            $date = "{$m[1]}-{$m[2]}-{$m[3]}";
-            $time = "{$m[4]}:{$m[5]}";
-            $today = Carbon::today(config('app.timezone'));
-            $unchanged = $row->event_date !== null && Carbon::parse($row->event_date)->toDateString() === $date;
-            if ($date < $today->toDateString() && ! $unchanged) {
-                $errors['event_datetime'] = $t('datetime_past');
-            } elseif ($date > $today->copy()->addYears(10)->toDateString()) {
-                $errors['event_datetime'] = $t('datetime_far');
-            }
-        }
-        if ($input['venue_name'] === null || $input['venue_name'] === '' || mb_strlen($input['venue_name']) > 160) {
-            $errors['venue_name'] = $t($input['venue_name'] === '' ? 'venue_required' : 'venue_invalid');
-        }
-
-        // Optional organizer support number, stored in international form (+255...).
-        $support = null;
-        if ($input['support_phone'] === null || mb_strlen((string) $input['support_phone']) > 40) {
-            $errors['support_phone'] = __('customer_manage.event.support_invalid', [], $language);
-        } elseif ($input['support_phone'] !== '') {
-            $digits = \App\Services\Sharing\ShareMessage::phoneDigits($input['support_phone']);
-            if ($digits === '') {
-                $errors['support_phone'] = __('customer_manage.event.support_invalid', [], $language);
-            } else {
-                $support = '+'.$digits;
-            }
-        }
-
-        return [$errors === [] ? ['event_name' => $input['event_name'], 'event_date' => $date, 'event_time' => $time, 'venue_name' => $input['venue_name'], 'support_phone' => $support] : [], $errors];
-    }
-
-    private function text(mixed $value): ?string
-    {
-        if ($value === null) {
-            return '';
-        }
-        if (! is_string($value) || ! mb_check_encoding($value, 'UTF-8') || preg_match('/[\p{Cc}\p{Cf}]/u', $value) !== 0) {
-            return null;
-        }
-
-        return preg_replace('/\A[\p{Z}\s]+|[\p{Z}\s]+\z/u', '', $value) ?? '';
     }
 
     private function form(object $row, string $language, array $values, array $errors, bool $canDelete, int $status = 200): Response
     {
-        return response()->view('reference_ui.customer_event_edit', [
+        return response()->view('customer.event_form', [
             'language' => $language,
+            'mode' => 'edit',
             'event' => $row,
             'values' => $values,
             'formErrors' => $errors,
+            'requestKey' => null,
+            'workspaces' => collect(),
+            'selectedWorkspace' => null,
+            'minDate' => Carbon::today(config('app.timezone'))->toDateString(),
             'readOnly' => $row->status !== Event::STATUS_ACTIVE,
             'canDelete' => $canDelete,
             'deleteBlocker' => $canDelete ? $this->events->deletionBlocker((int) $row->id) : null,

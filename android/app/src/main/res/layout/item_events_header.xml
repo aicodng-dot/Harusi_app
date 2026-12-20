@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My Events header: title + New Event, design notice, search, All / Upcoming / Past. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/playfair_regular"
+            android:letterSpacing="-0.03"
+            android:text="@string/ce_list_title"
+            android:textColor="@color/emerald"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/header_new_event"
+            style="@style/Btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/btn_w2_primary"
+            android:drawableStart="@drawable/ic_ui_plus"
+            android:drawableTint="@color/white"
+            android:minHeight="44dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="18dp"
+            android:text="@string/ce_list_new_event"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/header_notice"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_w2_next"
+        android:padding="12dp"
+        android:textColor="#1D4A35"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/header_search_box"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_w2_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="4dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_ui_search"
+            android:tint="#6C736D" />
+
+        <EditText
+            android:id="@+id/header_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/inter_regular"
+            android:hint="@string/ce_list_search_placeholder"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:textColor="@color/ink"
+            android:textColorHint="#8A8F8A"
+            android:textSize="16sp" />
+
+        <ImageButton
+            android:id="@+id/header_search_clear"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/btn_text_ripple"
+            android:contentDescription="@string/ce_list_clear_search"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ui_close"
+            android:tint="#5A645D"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/header_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/chip_all" style="@style/W2.Chip" android:text="@string/ce_list_filters_all" />
+        <TextView android:id="@+id/chip_upcoming" style="@style/W2.Chip" android:text="@string/ce_list_filters_upcoming" />
+        <TextView android:id="@+id/chip_past" style="@style/W2.Chip" android:text="@string/ce_list_filters_past" />
+    </LinearLayout>
+</LinearLayout>
