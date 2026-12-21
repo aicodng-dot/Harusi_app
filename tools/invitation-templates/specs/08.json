@@ -1,0 +1,521 @@
+{
+ "id": "garden-portrait",
+ "name": "Garden Portrait",
+ "name_sw": "Picha ya Bustani",
+ "category": "wedding",
+ "lang": "en",
+ "order": 8,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    638,
+    213,
+    520,
+    980
+   ],
+   "shape": "arch",
+   "erase": "fill:#e8dfd4",
+   "erase_opts": {
+    "shape": "arch"
+   }
+  },
+  {
+   "id": "subheading",
+   "type": "text",
+   "role": "subheading",
+   "text": "the",
+   "box": [
+    120.5,
+    212.4,
+    196.6,
+    133.3
+   ],
+   "font": "delafield",
+   "weight": "regular",
+   "size": 111.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#6e6953",
+   "rot": 0,
+   "erase_box": [
+    173,
+    221,
+    106,
+    85
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Eternal\nDelight",
+   "box": [
+    73.5,
+    308.9,
+    471.9,
+    242.0
+   ],
+   "font": "bodoni",
+   "weight": "regular",
+   "size": 107.0,
+   "align": "center",
+   "lh": 1.131,
+   "ls": 0,
+   "color": "#646646",
+   "rot": 0,
+   "erase_box": [
+    124,
+    315,
+    371,
+    255
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{day} | {mon} | {year}",
+   "fallback": "16 | May | 2026",
+   "upper": true,
+   "box": [
+    104.6,
+    625.4,
+    427.0,
+    38.4
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 32.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.373,
+   "color": "#6f6b55",
+   "rot": 0,
+   "erase_box": [
+    121,
+    627,
+    394,
+    43
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{bride_first} & {groom_first}",
+   "fallback": "Dalia & Evan",
+   "box": [
+    53.7,
+    731.3,
+    509.2,
+    99.1
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 82.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a18148",
+   "rot": 0,
+   "erase_box": [
+    92,
+    738,
+    436,
+    75
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    92.0,
+    880.4,
+    393.0,
+    45.4
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 37.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#686847",
+   "rot": 0,
+   "erase_box": [
+    181,
+    887,
+    215,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_church",
+   "type": "text",
+   "role": "label",
+   "text": "MATRIMONIAL",
+   "box": [
+    224.0,
+    969.0,
+    259.5,
+    34.3
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 28.6,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0.065,
+   "color": "#6e6c54",
+   "rot": 0,
+   "erase_box": [
+    221,
+    973,
+    237,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "Dove Nest Gardens\n15:00HRS Prompt",
+   "sample": true,
+   "box": [
+    224.0,
+    1013.6,
+    336.0,
+    73.6
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 27.8,
+   "align": "left",
+   "lh": 1.323,
+   "ls": 0,
+   "color": "#3f3930",
+   "rot": 0,
+   "erase_box": [
+    221,
+    1018,
+    255,
+    71
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "RECEPTION",
+   "box": [
+    224.0,
+    1145.0,
+    209.5,
+    34.3
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 28.6,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0.066,
+   "color": "#706d56",
+   "rot": 0,
+   "erase_box": [
+    221,
+    1149,
+    187,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "Dove Nest Gardens",
+   "box": [
+    224.0,
+    1191.6,
+    376.0,
+    33.2
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 27.7,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#403b32",
+   "rot": 0,
+   "erase_box": [
+    221,
+    1194,
+    254,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock} Prompt",
+   "fallback": "18:00HRS Prompt",
+   "box": [
+    224.0,
+    1227.8,
+    376.0,
+    33.8
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 28.2,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#363128",
+   "rot": 0,
+   "erase_box": [
+    221,
+    1232,
+    236,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "WEDDING COLORS",
+   "box": [
+    222.0,
+    1328.7,
+    334.5,
+    35.9
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 29.9,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0.06,
+   "color": "#6c6a51",
+   "rot": 0,
+   "erase_box": [
+    219,
+    1333,
+    310,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    222,
+    1375,
+    54,
+    54
+   ],
+   "fill": "auto",
+   "stroke": "#ffffff",
+   "strokeW": 2
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    284,
+    1375,
+    54,
+    54
+   ],
+   "fill": "auto",
+   "stroke": "#ffffff",
+   "strokeW": 2
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    352,
+    1375,
+    54,
+    54
+   ],
+   "fill": "auto",
+   "stroke": "#ffffff",
+   "strokeW": 2
+  },
+  {
+   "id": "swatch1_4",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    420,
+    1375,
+    54,
+    54
+   ],
+   "fill": "auto",
+   "stroke": "#ffffff",
+   "strokeW": 2
+  },
+  {
+   "id": "swatch1_5",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    536,
+    1375,
+    54,
+    54
+   ],
+   "fill": "auto",
+   "stroke": "#ffffff",
+   "strokeW": 2
+  },
+  {
+   "id": "label_ladies",
+   "type": "text",
+   "role": "label",
+   "text": "LADIES",
+   "box": [
+    292.1,
+    1446.8,
+    104.7,
+    28.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#68624e",
+   "rot": 0,
+   "erase_box": [
+    301,
+    1449,
+    87,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_gents",
+   "type": "text",
+   "role": "label",
+   "text": "GENTS",
+   "box": [
+    525.2,
+    1447.0,
+    99.6,
+    28.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#696350",
+   "rot": 0,
+   "erase_box": [
+    534,
+    1449,
+    82,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    785.8,
+    1233.6,
+    169.3,
+    46.0
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 38.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#666549",
+   "rot": 0,
+   "erase_box": [
+    802,
+    1240,
+    137,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    760,
+    1287,
+    234,
+    234
+   ],
+   "erase": "fill:#ffffff"
+  }
+ ],
+ "erase": []
+}

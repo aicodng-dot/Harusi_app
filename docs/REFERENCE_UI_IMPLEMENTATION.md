@@ -2,6 +2,15 @@
 
 Updated 2026-10-30 (Africa/Dar_es_Salaam). **Current scope: reference inspection, measurement, mapping and roadmap integration. No approved UI screen has been implemented by this update.** Phase 4 authorization preparation remains active; P4-038 is complete at 2,028 tests / 41,407 assertions. The reference adoption task does not restart migration, open customer routes or change that backend gate.
 
+**Replaced in part by Workflows 01–04 (2026-12-05 to 2026-12-21).** The customer screens below were built from the workflow briefs, on the website and in the native Android app, rather than screen by screen from this plan:
+
+- Splash, Welcome/How it works, Register, Login and Forgot Password (01, 10, 02, 03, 11) became the Workflow 01 landing and account screens.
+- Choose Event Type and Event Details (04, 05) became one event form. Event Dashboard, My Events and Setup Progress (12, 20, 30) became the Workflow 02 dashboard with one recommended next step.
+- Guest List, Add Guest, Import Guests and Guest Details (07, 15, 16, 22) became the Workflow 03 guest screens.
+- Invitation Preview, Choose Template, Edit Card and Upload Custom Card (06, 13, 14, 21) became the Workflow 04 Invitation Card workspace with the 27 supplied designs.
+
+For those 18 screens this plan is history, not a to-do list. The other 21 references (sending and delivery 17, 18, 27, 31, 32; guest pages 08, 09, 33, 34; scanner 19, 23–25, 35–37; reports, account, team, event settings and plans 26, 28, 29, 38, 39) remain the design reference.
+
 ## Authority and coverage
 
 The 39 original PNGs in [`reference UI/`](../reference%20UI) are the visual source of truth for their mapped PangaEvents screens. All 39 were individually visually examined; none is missing. Their artwork, layout hierarchy, brand, typography proportions, decorations and screen flow govern future implementation. The earlier eight TikTok references remain historical journey evidence. Their competitor artwork is not an asset source for these approved PangaEvents designs.

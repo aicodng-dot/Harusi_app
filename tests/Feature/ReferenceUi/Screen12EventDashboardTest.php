@@ -101,7 +101,7 @@ class Screen12EventDashboardTest extends TestCase
 
         $page->assertOk()->assertSee('<html lang="en">', false)->assertSee('Kitchen Party ya Neema')->assertSee('<span class="cx-type">Kitchen Party</span>', false)
             ->assertSee('14:30')->assertSee('Choose Invitation Design')->assertSee('Start with a beautiful card for your event.')
-            ->assertSee('href="'.route('customer.events.template', ['event' => 103]).'" data-cx-next-action', false);
+            ->assertSee('href="'.route('customer.events.card', ['event' => 103]).'" data-cx-next-action', false);
         $this->assertSame(['guests' => 0, 'expected_entries' => 0, 'shared' => 0], $page->viewData('summary')['stats']);
     }
 
@@ -243,7 +243,7 @@ class Screen12EventDashboardTest extends TestCase
         foreach ($links[1] as $href) {
             $path = (string) parse_url(html_entity_decode($href), PHP_URL_PATH);
             $this->assertTrue(in_array($path, ['/customer', '/customer/help', '/customer/profile', '/customer/events/101/dashboard', '/customer/events/101/setup', '/customer/events/101/edit',
-                '/customer/events/101/template', '/customer/events/101/invitation', '/customer/events/101/guests', '/customer/events/101/share',
+                '/customer/events/101/template', '/customer/events/101/invitation', '/customer/events/101/card', '/customer/events/101/guests', '/customer/events/101/share',
                 '/customer/events/101/share/history', '/customer/events/101/rsvp', ''], true) || str_starts_with($path, '/build/') || str_starts_with($path, '/assets/'), $href);
         }
         $this->assertStringNotContainsString('/admin/', $html);

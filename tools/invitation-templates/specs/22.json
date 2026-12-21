@@ -1,0 +1,607 @@
+{
+ "id": "sage-arch",
+ "name": "Sage Arch",
+ "name_sw": "Tao la Kijani",
+ "category": "wedding",
+ "lang": "en",
+ "order": 22,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    0,
+    676,
+    496,
+    918
+   ],
+   "fade": [
+    0,
+    0.03,
+    0.05,
+    0
+   ]
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "TOGETHER",
+   "box": [
+    473.9,
+    221.3,
+    158.1,
+    26.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 22.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.091,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    482,
+    224,
+    142,
+    22
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_2",
+   "type": "text",
+   "role": "heading",
+   "text": "WITH THEIR FAMILIES",
+   "box": [
+    406.7,
+    253.9,
+    291.5,
+    28.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.033,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    417,
+    257,
+    271,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Kesia Amani Mando",
+   "upper": true,
+   "box": [
+    208.2,
+    346.8,
+    681.8,
+    73.6
+   ],
+   "font": "cinzel",
+   "weight": "regular",
+   "size": 61.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2f2a22",
+   "rot": 0,
+   "erase_box": [
+    211,
+    355,
+    676,
+    51
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "and",
+   "box": [
+    441.7,
+    399.2,
+    175.3,
+    94.3
+   ],
+   "font": "allura",
+   "weight": "regular",
+   "size": 78.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#bf9d62",
+   "rot": 0,
+   "erase_box": [
+    478,
+    409,
+    127,
+    64
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Ezra David Sefu",
+   "upper": true,
+   "box": [
+    213.1,
+    478.6,
+    676.9,
+    69.7
+   ],
+   "font": "cinzel",
+   "weight": "regular",
+   "size": 58.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2f2922",
+   "rot": 0,
+   "erase_box": [
+    290,
+    486,
+    523,
+    49
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "INVITE YOU",
+   "box": [
+    446.6,
+    577.6,
+    171.9,
+    25.1
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 20.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.174,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    456,
+    582,
+    153,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    336.0,
+    598.6,
+    400.0,
+    39.7
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 33.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#211d15",
+   "rot": 0,
+   "erase_box": [
+    439,
+    604,
+    194,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "TO CELEBRATE THEIR WEDDING",
+   "box": [
+    307.2,
+    653.9,
+    458.5,
+    28.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.081,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    325,
+    657,
+    423,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Saturday",
+   "upper": true,
+   "box": [
+    298.2,
+    734.9,
+    149.5,
+    28.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.004,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    307,
+    738,
+    133,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "08",
+   "box": [
+    452.8,
+    690.5,
+    169.5,
+    103.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 86.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#141411",
+   "rot": 0,
+   "erase_box": [
+    493,
+    715,
+    89,
+    63
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month} {year}",
+   "fallback": "August 2026",
+   "upper": true,
+   "box": [
+    628.0,
+    734.8,
+    179.1,
+    28.7
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.033,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    637,
+    738,
+    161,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "AT {time}",
+   "fallback": "At six o'clock in the evening",
+   "upper": true,
+   "box": [
+    300.0,
+    808.8,
+    506.0,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.028,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    337,
+    812,
+    432,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "Reception: {venue}",
+   "fallback": "Reception: Philly Garden\n(Madale-Mivumoni)",
+   "box": [
+    500.0,
+    912.6,
+    356.0,
+    63.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.2,
+   "align": "center",
+   "lh": 1.173,
+   "ls": 0,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    542,
+    916,
+    272,
+    63
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "Church: Mt. Maximilian\nMaria Kolbe ( Mwenge)\nat 12:00 PM",
+   "sample": true,
+   "box": [
+    500.0,
+    1030.5,
+    360.1,
+    102.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.1,
+   "align": "center",
+   "lh": 1.262,
+   "ls": 0,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    548,
+    1035,
+    264,
+    94
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "RSVP",
+   "box": [
+    587.4,
+    1163.3,
+    160.3,
+    68.8
+   ],
+   "font": "hurricane",
+   "weight": "regular",
+   "size": 57.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#bf9d62",
+   "rot": 0,
+   "erase_box": [
+    613,
+    1173,
+    119,
+    46
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "Event host\n(+255 XXX XXX XXX)",
+   "box": [
+    520.0,
+    1267.9,
+    287.6,
+    60.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 22.6,
+   "align": "center",
+   "lh": 1.334,
+   "ls": 0,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    552,
+    1272,
+    224,
+    57
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_dress",
+   "type": "text",
+   "role": "label",
+   "text": "Dress code:",
+   "box": [
+    582.3,
+    1354.2,
+    147.3,
+    32.9
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#45413a",
+   "rot": 0,
+   "erase_box": [
+    593,
+    1358,
+    126,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress",
+   "type": "text",
+   "role": "dress",
+   "text": "Chic and Elegant",
+   "sample": true,
+   "box": [
+    526.8,
+    1389.4,
+    253.8,
+    43.7
+   ],
+   "font": "sacramento",
+   "weight": "regular",
+   "size": 36.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#bf9d62",
+   "rot": 0,
+   "erase_box": [
+    542,
+    1390,
+    230,
+    50
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    135.5,
+    1230.5,
+    223.3,
+    51.7
+   ],
+   "font": "playfair",
+   "weight": "bold",
+   "size": 43.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#ffffff",
+   "rot": 0,
+   "erase_box": [
+    154,
+    1238,
+    186,
+    42
+   ],
+   "erase_opts": {
+    "threshold": 26.0,
+    "ink": "light"
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    109,
+    1287,
+    200,
+    200
+   ]
+  }
+ ],
+ "erase": []
+}

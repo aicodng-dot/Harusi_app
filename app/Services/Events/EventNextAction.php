@@ -5,6 +5,7 @@ namespace App\Services\Events;
 use App\Models\Event;
 use App\Models\Guest;
 use App\Models\NotificationLog;
+use App\Services\Invitations\Cards\CardTemplates;
 use App\Services\Invitations\InvitationTemplateCatalog;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  *
  *   choose_design      new event: no design and no guests yet
  *   create_invitation  guests added, no design chosen yet
- *   continue_editing   a design was chosen but the card was never saved
+ *   continue_editing   a design was chosen (an unfinished Workflow 04 draft) but never saved
  *   add_guests         saved card, no guests yet
  *   send_invitations   saved card and guests, nothing shared yet
  *   continue_sending   sharing started and some earlier guests are still waiting
@@ -81,6 +82,7 @@ class EventNextAction
         };
 
         $designs = array_flip($scoped('invitation_designs')->distinct()->pluck('event_id')->map(fn ($id) => (int) $id)->all());
+        $drafts = array_flip($scoped('invitation_design_drafts')->pluck('event_id')->map(fn ($id) => (int) $id)->all());
         $guestsByEvent = $scoped('guests')->where('status', '!=', Guest::STATUS_CANCELLED)
             ->get(['id', 'event_id', 'created_at'])->groupBy(fn (object $guest) => (int) $guest->event_id);
         $guestIds = $guestsByEvent->flatten(1)->pluck('id')->map(fn ($id) => (int) $id)->all();
@@ -106,7 +108,7 @@ class EventNextAction
         $result = [];
         foreach ($events as $event) {
             $id = (int) $event->id;
-            $result[$id] = $this->decide($event, isset($designs[$id]), $guestsByEvent->get($id, collect()), $shared, $lastShared[$id] ?? null);
+            $result[$id] = $this->decide($event, isset($designs[$id]), isset($drafts[$id]), $guestsByEvent->get($id, collect()), $shared, $lastShared[$id] ?? null);
         }
 
         return $result;
@@ -118,9 +120,10 @@ class EventNextAction
         $lastShared[(int) $eventId] = max($lastShared[(int) $eventId] ?? null, (string) $at);
     }
 
-    private function decide(object $event, bool $designSaved, Collection $guests, array $shared, ?string $lastShared): array
+    private function decide(object $event, bool $designSaved, bool $hasDraft, Collection $guests, array $shared, ?string $lastShared): array
     {
-        $templateChosen = InvitationTemplateCatalog::isValid($event->invitation_template ?? null);
+        $templateChosen = $hasDraft || InvitationTemplateCatalog::isValid($event->invitation_template ?? null)
+            || CardTemplates::isValid($event->invitation_template ?? null);
         $total = $guests->count();
         $waiting = $guests->reject(fn (object $guest) => isset($shared[(int) $guest->id]));
         $sharedCount = $total - $waiting->count();
@@ -152,11 +155,14 @@ class EventNextAction
         ];
     }
 
-    /** The existing website screen for an activity. */
+    /**
+     * The website screen for an activity. Invitation Card is one workspace (Workflow 04):
+     * it opens the saved design, restores an unfinished draft, or shows the 27 designs.
+     */
     public static function activityRoute(string $activity, bool $designSaved): string
     {
         return match ($activity) {
-            'invitation' => $designSaved ? 'customer.events.invitation' : 'customer.events.template',
+            'invitation' => 'customer.events.card',
             'guests' => 'customer.events.guests',
             default => 'customer.events.share',
         };
@@ -165,8 +171,7 @@ class EventNextAction
     /** Website URL the recommended action opens. */
     public static function url(int $eventId, array $next): string
     {
-        $route = $next['action'] === 'continue_editing' ? 'customer.events.invitation'
-            : self::activityRoute($next['activity'], $next['design_saved']);
+        $route = self::activityRoute($next['activity'], $next['design_saved']);
 
         return route($route, ['event' => $eventId]);
     }

@@ -1,0 +1,655 @@
+{
+ "id": "pearl-promise",
+ "name": "Pearl Promise",
+ "name_sw": "Ahadi ya Lulu",
+ "category": "other",
+ "lang": "sw",
+ "order": 20,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    41,
+    31,
+    760,
+    887
+   ],
+   "fade": [
+    0,
+    0,
+    0,
+    0.12
+   ],
+   "erase": "fill:#ffffff"
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Sifa Mando",
+   "upper": true,
+   "box": [
+    170.8,
+    1025.0,
+    469.2,
+    41.5
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 34.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#472523",
+   "rot": 0,
+   "erase_box": [
+    294,
+    1031,
+    223,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{day}-{mm}-{year}",
+   "fallback": "28-11-2026",
+   "box": [
+    271.3,
+    1089.5,
+    251.9,
+    48.7
+   ],
+   "font": "dancing",
+   "weight": "regular",
+   "size": 40.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    288,
+    1093,
+    218,
+    42
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Mchango wa Harusi",
+   "box": [
+    993.6,
+    153.5,
+    486.4,
+    85.1
+   ],
+   "font": "hurricane",
+   "weight": "regular",
+   "size": 70.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4f2d2a",
+   "rot": 0,
+   "erase_box": [
+    1024,
+    150,
+    436,
+    112
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "Familia ya Bw & Bi MANDO WA TABORA",
+   "sample": true,
+   "box": [
+    954.7,
+    311.6,
+    556.3,
+    34.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 28.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    977,
+    316,
+    512,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host_2",
+   "type": "text",
+   "role": "host",
+   "text": "na Familia ya Bw & Bi SEFU WA KIGOMA",
+   "sample": true,
+   "box": [
+    962.4,
+    348.6,
+    540.1,
+    34.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 28.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    984,
+    353,
+    497,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "Wanayo furaha kukutaarifu/kuwataarifu kuwa vijana wao",
+   "box": [
+    959.9,
+    393.8,
+    531.0,
+    26.2
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 21.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    983,
+    397,
+    484,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride_2",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride} &",
+   "fallback": "Sifa Mando &",
+   "upper": true,
+   "box": [
+    930.0,
+    428.4,
+    589.9,
+    78.5
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 65.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#43251f",
+   "rot": 0,
+   "erase_box": [
+    984,
+    443,
+    482,
+    52
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "David Sefu",
+   "upper": true,
+   "box": [
+    930.0,
+    491.3,
+    589.9,
+    78.8
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 65.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#43251f",
+   "rot": 0,
+   "erase_box": [
+    1030,
+    506,
+    390,
+    52
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "wanatarajia kufunga ndoa tarehe",
+   "box": [
+    995.9,
+    570.6,
+    319.7,
+    28.1
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 23.4,
+   "align": "right",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    1022,
+    573,
+    297,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_2",
+   "type": "text",
+   "role": "date",
+   "text": "{d} {mon} {year}",
+   "fallback": "28 Nov 26.",
+   "box": [
+    1322.0,
+    570.6,
+    158.0,
+    27.1
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 22.6,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#43251f",
+   "rot": 0,
+   "erase_box": [
+    1319,
+    573,
+    108,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "quote",
+   "type": "text",
+   "role": "quote",
+   "text": "Ukiwa kama ndugu, jamaa na rafiki wa familia hizi unaombwa\nmchango wako wa hali na mali ili kufanikisha tukio hili la baraka",
+   "box": [
+    948.6,
+    610.7,
+    559.0,
+    66.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 20.7,
+   "align": "center",
+   "lh": 1.609,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    973,
+    619,
+    511,
+    56
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    1011.0,
+    672.4,
+    439.0,
+    29.9
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 24.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#302419",
+   "rot": 0,
+   "erase_box": [
+    1113,
+    676,
+    235,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "role": "note",
+   "text": "Malipo yote ya mchango tafadhali yafanyike kupitia namba ya simu",
+   "box": [
+    957.7,
+    718.4,
+    533.8,
+    22.7
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 18.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    981,
+    720,
+    487,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "Airtel Money:  07XX XXX XXX\nM-Pesa:  07XX XXX XXX\nBenki:  XXXX XXXX XXXX\nJina: Sifa Mando",
+   "sample": true,
+   "box": [
+    1076.0,
+    759.8,
+    289.7,
+    117.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 21.0,
+   "align": "center",
+   "lh": 1.396,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    1085,
+    766,
+    272,
+    109
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note_2",
+   "type": "text",
+   "role": "note",
+   "text": "Mwisho wa kupokea mchango ni",
+   "box": [
+    1076.7,
+    903.4,
+    292.4,
+    25.2
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 21.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#43251f",
+   "rot": 0,
+   "erase_box": [
+    1089,
+    907,
+    268,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note_3",
+   "type": "text",
+   "role": "note",
+   "text": "Tarehe 22 Nov 26",
+   "sample": true,
+   "box": [
+    1123.7,
+    928.9,
+    206.6,
+    29.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 24.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#43251f",
+   "rot": 0,
+   "erase_box": [
+    1133,
+    931,
+    188,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note_4",
+   "type": "text",
+   "role": "note",
+   "text": "Tunatazamia kwa hamu kusherehekea pamoja nanyi siku hiyo.",
+   "box": [
+    984.6,
+    979.6,
+    471.0,
+    21.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 18.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    1005,
+    981,
+    430,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note_5",
+   "type": "text",
+   "role": "note",
+   "text": "Kwa upendo na shukrani nyingi",
+   "box": [
+    1103.6,
+    1000.7,
+    250.2,
+    22.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a3a30",
+   "rot": 0,
+   "erase_box": [
+    1114,
+    1002,
+    229,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{bride} &\n{groom}",
+   "fallback": "Sifa Mando &\nDavid Sefu",
+   "box": [
+    1010.0,
+    1028.2,
+    425.7,
+    97.7
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 35.9,
+   "align": "center",
+   "lh": 1.361,
+   "ls": 0,
+   "color": "#a58a66",
+   "rot": 0,
+   "erase_box": [
+    1121,
+    1033,
+    203,
+    86
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    713.6,
+    829.7,
+    238.7,
+    63.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 52.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0b0908",
+   "rot": 0,
+   "erase_box": [
+    737,
+    840,
+    192,
+    46
+   ],
+   "erase_opts": {
+    "threshold": 26.0,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    670,
+    884,
+    205,
+    205
+   ]
+  }
+ ],
+ "erase": [
+  {
+   "mode": "text",
+   "box": [
+    944,
+    358,
+    24,
+    24
+   ],
+   "threshold": 24
+  },
+  {
+   "mode": "text",
+   "box": [
+    1020,
+    674,
+    24,
+    12
+   ],
+   "threshold": 24
+  }
+ ]
+}

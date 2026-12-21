@@ -493,6 +493,9 @@ class InvitationDesign
     /** Stable hash of everything that affects the guest-independent base image. */
     public static function fingerprint(array $spec): string
     {
+        if (! empty($spec['layered'])) {
+            return $spec['fingerprint'];
+        }
         $file = $spec['photo']['file'] ?? null;
         $spec['photo']['file'] = is_string($file) && is_file($file) ? hash_file('sha256', $file) : null;
 

@@ -1,0 +1,795 @@
+{
+ "id": "ivory-botanicals",
+ "name": "Ivory Botanicals",
+ "name_sw": "Maua Meupe",
+ "category": "wedding",
+ "lang": "en",
+ "order": 6,
+ "elements": [
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "April",
+   "upper": true,
+   "box": [
+    332.1,
+    357.9,
+    198.9,
+    50.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 42.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.187,
+   "color": "#010101",
+   "rot": 0,
+   "erase_box": [
+    350,
+    363,
+    163,
+    42
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_a",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_a}",
+   "fallback": "Wed",
+   "box": [
+    131.2,
+    419.5,
+    74.5,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#060606",
+   "rot": 0,
+   "erase_box": [
+    141,
+    422,
+    52,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_a",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_a}",
+   "fallback": "15",
+   "box": [
+    140.8,
+    470.3,
+    53.3,
+    31.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 26.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    151,
+    475,
+    33,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_b",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_b}",
+   "fallback": "Thu",
+   "box": [
+    228.2,
+    419.4,
+    66.8,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#050506",
+   "rot": 0,
+   "erase_box": [
+    238,
+    422,
+    49,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_b",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_b}",
+   "fallback": "16",
+   "box": [
+    224.8,
+    470.6,
+    53.3,
+    31.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 26.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    235,
+    475,
+    33,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_c",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_c}",
+   "fallback": "Fri",
+   "box": [
+    319.5,
+    419.9,
+    55.7,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#060606",
+   "rot": 0,
+   "erase_box": [
+    329,
+    422,
+    41,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_c",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_c}",
+   "fallback": "17",
+   "box": [
+    322.3,
+    469.7,
+    55.3,
+    32.8
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 27.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    333,
+    475,
+    34,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_d",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_d}",
+   "fallback": "Sat",
+   "box": [
+    400.6,
+    419.9,
+    57.4,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#050505",
+   "rot": 0,
+   "erase_box": [
+    410,
+    424,
+    44,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_d",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_d}",
+   "fallback": "18",
+   "box": [
+    388.7,
+    455.1,
+    96.7,
+    56.0
+   ],
+   "font": "baskerville",
+   "weight": "bold",
+   "size": 46.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    409,
+    465,
+    56,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 60
+   }
+  },
+  {
+   "id": "weekday_e",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_e}",
+   "fallback": "Sun",
+   "box": [
+    488.6,
+    419.9,
+    63.9,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#050505",
+   "rot": 0,
+   "erase_box": [
+    498,
+    424,
+    47,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_e",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_e}",
+   "fallback": "19",
+   "box": [
+    488.8,
+    470.2,
+    53.3,
+    31.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 26.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    499,
+    475,
+    33,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_f",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_f}",
+   "fallback": "Mon",
+   "box": [
+    579.5,
+    419.9,
+    73.9,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#060606",
+   "rot": 0,
+   "erase_box": [
+    588,
+    424,
+    55,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_f",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_f}",
+   "fallback": "20",
+   "box": [
+    576.9,
+    469.2,
+    57.3,
+    34.0
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 28.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    588,
+    475,
+    35,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday_g",
+   "type": "text",
+   "role": "label",
+   "text": "{wd_g}",
+   "fallback": "Tue",
+   "box": [
+    678.2,
+    420.0,
+    63.0,
+    30.6
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 25.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#040404",
+   "rot": 0,
+   "erase_box": [
+    688,
+    424,
+    42,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_g",
+   "type": "text",
+   "role": "label",
+   "text": "{nd_g}",
+   "fallback": "21",
+   "box": [
+    673.9,
+    469.4,
+    57.3,
+    34.0
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 28.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    685,
+    475,
+    35,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "save the date",
+   "box": [
+    153.6,
+    607.5,
+    584.4,
+    166.7
+   ],
+   "font": "delafield",
+   "weight": "regular",
+   "size": 138.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#35353a",
+   "rot": 0,
+   "erase_box": [
+    218,
+    586,
+    486,
+    160
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    207.0,
+    768.4,
+    513.0,
+    45.4
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 37.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#111111",
+   "rot": 0,
+   "erase_box": [
+    356,
+    775,
+    215,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "FOR THE WEDDING OF",
+   "box": [
+    263.5,
+    826.1,
+    362.3,
+    36.7
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 30.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#020202",
+   "rot": 0,
+   "erase_box": [
+    277,
+    831,
+    335,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{bride} & {groom}",
+   "fallback": "Amina Sefu & Juma Lema",
+   "upper": true,
+   "box": [
+    62.1,
+    884.6,
+    769.9,
+    57.1
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 47.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#141414",
+   "rot": 0,
+   "erase_box": [
+    134,
+    894,
+    626,
+    49
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday} ,",
+   "fallback": "Saturday ,",
+   "upper": true,
+   "box": [
+    196.6,
+    979.4,
+    184.6,
+    32.9
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.4,
+   "align": "right",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#020303",
+   "rot": 0,
+   "erase_box": [
+    221,
+    983,
+    163,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{month} {day}, {year}",
+   "fallback": "April 18, 2026",
+   "upper": true,
+   "box": [
+    390.1,
+    966.6,
+    318.0,
+    49.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 41.0,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#010101",
+   "rot": 0,
+   "erase_box": [
+    387,
+    976,
+    283,
+    38
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{clock} {venue}",
+   "fallback": "2PM St Peter's Catholic Church",
+   "upper": true,
+   "box": [
+    60.0,
+    1026.7,
+    768.4,
+    33.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 28.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#020203",
+   "rot": 0,
+   "erase_box": [
+    198,
+    1029,
+    493,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "reception",
+   "type": "text",
+   "role": "reception",
+   "text": "RECEPTION TO FOLLOW",
+   "box": [
+    265.6,
+    1093.0,
+    361.9,
+    34.0
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 28.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#020203",
+   "rot": 0,
+   "erase_box": [
+    279,
+    1097,
+    335,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "reception_2",
+   "type": "text",
+   "role": "reception",
+   "text": "6PM SERENA HOTEL",
+   "sample": true,
+   "box": [
+    287.2,
+    1122.3,
+    318.5,
+    35.5
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 29.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#010202",
+   "rot": 0,
+   "erase_box": [
+    299,
+    1127,
+    295,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "MR. & MRS. TITO SEFU",
+   "sample": true,
+   "box": [
+    268.7,
+    1185.3,
+    347.6,
+    36.4
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 30.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#242323",
+   "rot": 0,
+   "erase_box": [
+    280,
+    1189,
+    328,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "box": [
+    706,
+    1080,
+    172,
+    26
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 22,
+   "align": "center",
+   "upper": true,
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#222222",
+   "erase": "none"
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    706,
+    1110,
+    172,
+    172
+   ],
+   "erase": "none"
+  }
+ ],
+ "erase": []
+}

@@ -70,16 +70,16 @@ class InvitationWorkflowTest extends TestCase
     {
         $f = $this->invitationFixture();
 
-        $page = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['event' => 101]));
+        $page = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]));
         $page->assertOk()->assertViewIs('reference_ui.14_edit_invitation_card')->assertSee('Hariri Kadi')->assertSee('Rangi')->assertSee('Fonti')
             ->assertSee('Picha')->assertSee('Maandishi')->assertSee('Hifadhi Mabadiliko')->assertHeader('Referrer-Policy', 'no-referrer');
-        $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['event' => 101, 'lang' => 'en']))->assertSee('Edit Card')->assertSee('Save Changes');
-        $this->actingAs($f['foreign'])->get(route('customer.events.invitation', ['event' => 101]))->assertNotFound();
-        $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['event' => 201]))->assertNotFound();
-        $this->actingAs($f['admin'])->get(route('customer.events.invitation', ['event' => 101]))->assertForbidden();
+        $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101, 'lang' => 'en']))->assertSee('Edit Card')->assertSee('Save Changes');
+        $this->actingAs($f['foreign'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]))->assertNotFound();
+        $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 201]))->assertNotFound();
+        $this->actingAs($f['admin'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]))->assertForbidden();
         $this->actingAs($f['foreign'])->postJson(route('customer.events.invitation.save', ['event' => 101]), ['document' => $this->design()])->assertNotFound();
         auth()->logout();
-        $this->get(route('customer.events.invitation', ['event' => 101]))->assertRedirect(route('login'));
+        $this->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]))->assertRedirect(route('login'));
     }
 
     public function test_saving_validates_versions_and_never_changes_the_event_record(): void

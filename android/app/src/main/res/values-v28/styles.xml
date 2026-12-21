@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 28+: screen readers announce these titles as headings. -->
+    <style name="Text.H2" parent="Base.Text.H2">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="Fp.Heading" parent="Base.Fp.Heading">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+</resources>

@@ -225,12 +225,10 @@ public class LandingActivity extends BaseActivity {
     }
 
     @Override
-    public void onBackPressed() {
-        if (menuOpen) {
-            closeMenu();
-            return;
-        }
-        super.onBackPressed();
+    protected boolean onBack() {
+        if (!menuOpen) return false;
+        closeMenu();
+        return true;
     }
 
     private void scrollToSection(String section, boolean smooth) {

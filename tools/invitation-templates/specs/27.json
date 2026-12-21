@@ -1,0 +1,688 @@
+{
+ "id": "umber-bloom",
+ "name": "Umber Bloom",
+ "name_sw": "Maua ya Kahawia",
+ "category": "wedding",
+ "lang": "sw",
+ "order": 27,
+ "elements": [
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Mwaliko wa Harusi",
+   "box": [
+    286.0,
+    153.8,
+    680.9,
+    139.9
+   ],
+   "font": "dehaviland",
+   "weight": "regular",
+   "size": 116.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#ffffff",
+   "rot": 0,
+   "erase_box": [
+    308,
+    140,
+    612,
+    146
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "FAMILIA YA SEFU,",
+   "sample": true,
+   "box": [
+    250.0,
+    303.3,
+    687.3,
+    44.2
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 36.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f4e6cf",
+   "rot": 0,
+   "erase_box": [
+    439,
+    310,
+    309,
+    37
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "INAYOFURAHA KUKUALIKA / KUWAALIKA",
+   "box": [
+    276.7,
+    351.0,
+    645.0,
+    33.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 28.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    303,
+    353,
+    592,
+    32
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mr. & Mrs./Prof./Hon./Dr./Eng./Ms./Rev",
+   "box": [
+    333.6,
+    387.0,
+    549.0,
+    37.3
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 31.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    354,
+    392,
+    507,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    330.0,
+    444.8,
+    528.4,
+    29.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 24.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#ffffff",
+   "rot": 0,
+   "erase_box": [
+    478,
+    448,
+    232,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "KWENYE HARUSI YA VIJANA WAO WAPENDWA",
+   "box": [
+    249.0,
+    534.6,
+    703.5,
+    33.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 28.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    278,
+    539,
+    645,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Talia Marie Sefu",
+   "upper": true,
+   "box": [
+    252.1,
+    579.9,
+    711.9,
+    93.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 78.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#dbbc82",
+   "rot": 0,
+   "erase_box": [
+    258,
+    594,
+    702,
+    68
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "&",
+   "box": [
+    560.9,
+    666.2,
+    88.3,
+    60.4
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 50.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#dbbc82",
+   "rot": 0,
+   "erase_box": [
+    583,
+    675,
+    44,
+    49
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Daniel Tito Lema",
+   "upper": true,
+   "box": [
+    259.4,
+    734.8,
+    704.6,
+    79.3
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 66.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#dbbc82",
+   "rot": 0,
+   "erase_box": [
+    300,
+    746,
+    626,
+    60
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_when",
+   "type": "text",
+   "role": "label",
+   "text": "Itakayofanyika",
+   "box": [
+    513.3,
+    833.2,
+    209.1,
+    37.7
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 31.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    526,
+    839,
+    184,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "08",
+   "box": [
+    488.5,
+    842.0,
+    240.9,
+    147.5
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 122.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#ffffff",
+   "rot": 0,
+   "erase_box": [
+    547,
+    879,
+    124,
+    85
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    546.0,
+    958.3,
+    119.9,
+    45.5
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 37.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.081,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    562,
+    967,
+    88,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumamosi",
+   "upper": true,
+   "box": [
+    344.2,
+    921.1,
+    167.7,
+    32.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    353,
+    926,
+    148,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "August",
+   "upper": true,
+   "box": [
+    729.5,
+    924.3,
+    137.0,
+    32.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    740,
+    927,
+    116,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "St Laurent Diabetes\nCentre - Kawe",
+   "box": [
+    373.7,
+    1013.1,
+    486.3,
+    76.1
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 34.2,
+   "align": "center",
+   "lh": 1.112,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    484,
+    1017,
+    266,
+    69
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "11: 00 Jioni",
+   "upper": true,
+   "box": [
+    384.9,
+    1085.3,
+    465.1,
+    36.1
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 30.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    537,
+    1093,
+    161,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "MAWASILIANO",
+   "box": [
+    248.0,
+    1184.9,
+    217.9,
+    31.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 26.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    258,
+    1186,
+    198,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "WEDDING COLOR",
+   "box": [
+    623.8,
+    1189.6,
+    238.0,
+    29.3
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 24.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    633,
+    1191,
+    220,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    597,
+    1233,
+    56,
+    56
+   ],
+   "fill": "auto",
+   "stroke": "#f1e2c8",
+   "strokeW": 2.5
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    658,
+    1233,
+    56,
+    56
+   ],
+   "fill": "auto",
+   "stroke": "#f1e2c8",
+   "strokeW": 2.5
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    719,
+    1233,
+    56,
+    56
+   ],
+   "fill": "auto",
+   "stroke": "#f1e2c8",
+   "strokeW": 2.5
+  },
+  {
+   "id": "swatch1_4",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    781,
+    1233,
+    56,
+    56
+   ],
+   "fill": "auto",
+   "stroke": "#f1e2c8",
+   "strokeW": 2.5
+  },
+  {
+   "id": "swatch1_5",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    842,
+    1233,
+    56,
+    56
+   ],
+   "fill": "auto",
+   "stroke": "#f1e2c8",
+   "strokeW": 2.5
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "+255 XXX XXX XXX   Kamati\n+255 XXX XXX XXX   Katibu\n+255 XXX XXX XXX   Mzazi",
+   "box": [
+    148.5,
+    1227.1,
+    441.5,
+    114.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 33.7,
+   "align": "center",
+   "lh": 1.136,
+   "ls": 0,
+   "color": "#f3e8d8",
+   "rot": 0,
+   "erase_box": [
+    157,
+    1233,
+    425,
+    106
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    1019.0,
+    508.2,
+    198.9,
+    52.8
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 44.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#362010",
+   "rot": 0,
+   "erase_box": [
+    1038,
+    518,
+    161,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    972,
+    569,
+    195,
+    195
+   ]
+  }
+ ],
+ "erase": []
+}

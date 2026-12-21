@@ -1,6 +1,5 @@
 package com.pangaevents.app;
 
-import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -8,6 +7,7 @@ import android.graphics.Insets;
 import android.graphics.Paint;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -15,8 +15,11 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+
 /** Shared behaviour: chosen language, language switch, links and API failure wording. */
-public abstract class BaseActivity extends Activity {
+public abstract class BaseActivity extends ComponentActivity {
     public static final String EXTRA_DESIGN = "design";
     public static final String EXTRA_STATUS = "status";
     public static final String EXTRA_ERROR = "error";
@@ -25,6 +28,32 @@ public abstract class BaseActivity extends Activity {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(Lang.wrap(base));
+    }
+
+    /**
+     * The back key, the back button and the back gesture (Android 13+ no longer calls onBackPressed for
+     * gestures) all arrive here through the AndroidX dispatcher, on every Android version the app supports.
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (onBack()) {
+                    return;
+                }
+                // Not handled by the screen: the system's usual back (close, or leave the app from its first screen).
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }
+        });
+    }
+
+    /** A screen's own back step; return false to let the usual back happen. */
+    protected boolean onBack() {
+        return false;
     }
 
     /**

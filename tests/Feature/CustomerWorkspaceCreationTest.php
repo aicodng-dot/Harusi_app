@@ -136,6 +136,12 @@ class CustomerWorkspaceCreationTest extends TestCase
             // RSVP (owner side).
             'customer.events.rsvp' => [['GET', 'HEAD'], null, ['event']], 'customer.events.rsvp.settings' => [['PUT'], 'throttle:30,1', ['event']],
             'customer.events.rsvp.record' => [['POST'], 'throttle:60,1', ['event']], 'customer.events.rsvp.export' => [['GET', 'HEAD'], 'throttle:20,1', ['event']],
+            // Workflow 04 Invitation Card: gallery/editor pages, state, draft autosave, Save and uploads.
+            // Each write has its own named limiter so autosaves never use up Save's allowance.
+            'customer.events.card' => [['GET', 'HEAD'], null, ['event']], 'customer.events.card.designs' => [['GET', 'HEAD'], null, ['event']],
+            'customer.events.card.state' => [['GET', 'HEAD'], null, ['event']], 'customer.events.card.draft' => [['PUT'], 'throttle:120,1,card-draft', ['event']],
+            'customer.events.card.discard' => [['DELETE'], 'throttle:30,1,card-discard', ['event']], 'customer.events.card.save' => [['POST'], 'throttle:30,1,card-save', ['event']],
+            'customer.events.card.photo' => [['POST'], 'throttle:30,1,card-photo', ['event']], 'customer.events.card.artwork' => [['POST'], 'throttle:10,1,card-artwork', ['event']],
         ];
         foreach ($selfService as $name => [$methods, $throttle, $ids]) {
             $route = Route::getRoutes()->getByName($name);
@@ -198,7 +204,8 @@ class CustomerWorkspaceCreationTest extends TestCase
         // the 14 Sharing Center routes (incl. on-demand card), the 2 guest-facing invitation-link routes, 4 owner RSVP routes and the guest RSVP reply,
         // the 9 Workflow 01 Android customer-app API routes and the 5 Workflow 02 Android event API routes.
         // Workflow 03: guest details page (+1) and 8 Android guest API routes.
-        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1 + 3 + 9 + 5 + 1 + 8, Route::getRoutes());
+        // Workflow 04: 8 website Invitation Card routes and 8 Android card API routes.
+        $this->assertCount(100 + count($onboarding) + 8 + 15 + 1 + count($guests) + 9 + 1 + 7 + 14 + 2 + 4 + 1 + 3 + 9 + 5 + 1 + 8 + 8 + 8, Route::getRoutes());
     }
 
     #[DataProvider('languages')]

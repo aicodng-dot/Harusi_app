@@ -46,12 +46,13 @@ class InvitationProgressTest extends TestCase
 
         // 1. Nothing chosen yet.
         $this->assertSame(['design', 1, []], [$this->next()['next'], $this->next()['step'], $this->next()['done']]);
-        $continue()->assertRedirect(route('customer.events.template', ['event' => 101]));
+        // Workflow 04: Continue opens the Invitation Card workspace (the 27 designs).
+        $continue()->assertRedirect(route('customer.events.card', ['event' => 101]));
 
         // 2. Design chosen, card never saved.
         $this->actingAs($f['owner'])->post(route('customer.events.template.store', ['event' => 101]), ['template' => 'floral_classic'])->assertRedirect();
         $this->assertSame(['card', 2, ['design']], [$this->next()['next'], $this->next()['step'], $this->next()['done']]);
-        $continue()->assertRedirect(route('customer.events.invitation', ['event' => 101]));
+        $continue()->assertRedirect(route('customer.events.card', ['event' => 101]));
 
         // 3/4. Card saved; guests exist, none has a card yet: go straight to sending (cards are made on demand).
         $this->save($f);
@@ -115,7 +116,7 @@ class InvitationProgressTest extends TestCase
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101]))->assertOk()
             ->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'create_invitation')
             ->assertSee('Tengeneza Mwaliko')
-            ->assertSee('href="'.route('customer.events.template', ['event' => 101]).'" data-cx-next-action', false);
+            ->assertSee('href="'.route('customer.events.card', ['event' => 101]).'" data-cx-next-action', false);
         $this->actingAs($f['owner'])->get($url)->assertRedirect();
         $this->save($f);
         $this->actingAs($f['owner'])->get(route('customer.events.dashboard', ['event' => 101, 'lang' => 'en']))
@@ -129,7 +130,7 @@ class InvitationProgressTest extends TestCase
         $f = $this->invitationFixture();
         $large = route('customer.events.invitation.thumb', ['event' => 101, 'template' => 'floral_classic', 'lang' => 'sw', 'size' => 'large']);
 
-        $page = $this->actingAs($f['owner'])->get(route('customer.events.template', ['event' => 101]));
+        $page = $this->actingAs($f['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]));
         $page->assertOk()->assertSee('Hatua 1 kati ya 4 — Chagua Muundo')->assertSee('Chagua muundo unaoupenda. Unaweza kuubadilisha wakati wowote.')
             ->assertSee('Tumia Muundo Huu na Endelea')->assertSee('data-src="'.e($large).'"', false)->assertSee('Tazama')->assertDontSee('Muundo wako wa sasa');
         $this->assertSame(1, substr_count($page->getContent(), 'aria-current="step"'));
@@ -143,13 +144,13 @@ class InvitationProgressTest extends TestCase
         // Choosing goes straight to the editor; coming back shows the current design and "continue".
         $this->actingAs($f['owner'])->post(route('customer.events.template.store', ['event' => 101]), ['template' => 'floral_classic'])
             ->assertRedirect(route('customer.events.invitation', ['event' => 101]));
-        $back = $this->actingAs($f['owner'])->get(route('customer.events.template', ['event' => 101]));
+        $back = $this->actingAs($f['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]));
         $back->assertSee('Muundo wako wa sasa')->assertSee('Endelea na Muundo Huu');
         $this->assertMatchesRegularExpression('/value="floral_classic" checked/', $back->getContent());
         // Completed stages link back; this page stays the current one.
         $this->save($f);
-        $this->actingAs($f['owner'])->get(route('customer.events.template', ['event' => 101, 'lang' => 'en']))
-            ->assertSee('Step 1 of 4 — Choose Design')->assertSee('href="'.route('customer.events.invitation', ['event' => 101]).'" title="Customize Card"', false);
+        $this->actingAs($f['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'lang' => 'en']))
+            ->assertSee('Step 1 of 4 — Choose Design')->assertSee('href="'.route('customer.events.card', ['event' => 101]).'" title="Customize Card"', false);
     }
 
     public function test_missing_artwork_never_breaks_a_design(): void

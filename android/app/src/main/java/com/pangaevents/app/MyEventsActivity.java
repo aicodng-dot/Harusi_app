@@ -110,12 +110,10 @@ public class MyEventsActivity extends BaseActivity implements EventsAdapter.List
     }
 
     @Override
-    public void onBackPressed() {
-        if (!"events".equals(tab)) {
-            selectTab("events", true);
-            return;
-        }
-        super.onBackPressed();
+    protected boolean onBack() {
+        if ("events".equals(tab)) return false;
+        selectTab("events", true);
+        return true;
     }
 
     // ---- App bars and bottom navigation ----------------------------------------------------

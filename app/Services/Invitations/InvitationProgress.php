@@ -48,7 +48,8 @@ class InvitationProgress
         $guests = count($guestIds);
 
         $next = match (true) {
-            ! $design['saved'] && ! InvitationTemplateCatalog::isValid($event->invitation_template) => 'design',
+            ! $design['saved'] && ! InvitationTemplateCatalog::isValid($event->invitation_template)
+                && ! \App\Services\Invitations\Cards\CardTemplates::isValid($event->invitation_template) => 'design',
             ! $design['saved'] => 'card',
             $guests === 0 => 'guests',
             $sent < $guests => 'share',
@@ -73,8 +74,7 @@ class InvitationProgress
     public static function route(string $stage): string
     {
         return match ($stage) {
-            'design' => 'customer.events.template',
-            'card' => 'customer.events.invitation',
+            'design', 'card' => 'customer.events.card',
             'guests' => 'customer.events.guests.create',
             'cards' => 'customer.events.invitation.guests',
             default => 'customer.events.share',

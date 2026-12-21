@@ -1,0 +1,815 @@
+{
+ "id": "peach-peonies",
+ "name": "Peach Peonies",
+ "name_sw": "Peoni za Pichi",
+ "category": "wedding",
+ "lang": "sw",
+ "order": 25,
+ "elements": [
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "MWALIKO WA",
+   "box": [
+    363.2,
+    130.9,
+    347.5,
+    54.6
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 45.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    383,
+    139,
+    308,
+    39
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_2",
+   "type": "text",
+   "role": "heading",
+   "text": "Harusi",
+   "box": [
+    290.5,
+    175.0,
+    501.1,
+    159.6
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 133.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a9793f",
+   "rot": 0,
+   "erase_box": [
+    354,
+    181,
+    380,
+    112
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "Familia ya Bw. na Bi. Elia Mando,",
+   "sample": true,
+   "box": [
+    262.4,
+    350.9,
+    547.6,
+    35.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 29.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    342,
+    355,
+    389,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "inafuraha kukualika / kuwaalika",
+   "box": [
+    343.3,
+    393.6,
+    388.7,
+    28.1
+   ],
+   "font": "lora",
+   "weight": "italic",
+   "size": 23.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    358,
+    396,
+    359,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    230.0,
+    470.9,
+    600.2,
+    23.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 19.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2b261c",
+   "rot": 0,
+   "erase_box": [
+    439,
+    475,
+    182,
+    16
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "kwenye harusi ya vijana wao wapendwa",
+   "box": [
+    288.5,
+    553.8,
+    495.5,
+    29.4
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 24.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    308,
+    557,
+    457,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{bride_first} & {groom_first}",
+   "fallback": "Irene & Ayo",
+   "box": [
+    200.0,
+    594.2,
+    683.4,
+    130.4
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 108.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a9793f",
+   "rot": 0,
+   "erase_box": [
+    283,
+    600,
+    524,
+    108
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_when",
+   "type": "text",
+   "role": "label",
+   "text": "ITAKAYOFANYIKA",
+   "box": [
+    401.8,
+    751.9,
+    259.0,
+    31.6
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 26.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    412,
+    756,
+    239,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumamosi",
+   "upper": true,
+   "box": [
+    418.1,
+    802.1,
+    153.4,
+    29.3
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 24.4,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    415,
+    804,
+    135,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{d}/{mm}/{year}",
+   "fallback": "15/8/2026",
+   "box": [
+    566.0,
+    800.5,
+    204.0,
+    27.6
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 23.0,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    563,
+    803,
+    124,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "AIC (T) CHANG'OMBE: SAA 6 MCHANA",
+   "sample": true,
+   "box": [
+    416.1,
+    862.8,
+    413.9,
+    24.5
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 20.4,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    415,
+    867,
+    371,
+    21
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue} {clock}",
+   "fallback": "Mlimani City Hall Saa 12 Jioni",
+   "upper": true,
+   "box": [
+    421.0,
+    926.6,
+    419.0,
+    29.2
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 24.3,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    418,
+    928,
+    395,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "WEDDING COLORS",
+   "box": [
+    419.1,
+    992.7,
+    223.1,
+    26.0
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 21.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a9793f",
+   "rot": 0,
+   "erase_box": [
+    429,
+    997,
+    203,
+    18
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_ladies",
+   "type": "text",
+   "role": "label",
+   "text": "WANAWAKE",
+   "box": [
+    346.4,
+    1037.4,
+    80.2,
+    13.6
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 11.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#c08a5c",
+   "rot": 0,
+   "erase_box": [
+    351,
+    1038,
+    71,
+    13
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress",
+   "type": "text",
+   "role": "dress",
+   "text": "Coral & Butter Yellow\n(paired with Fascinator)",
+   "sample": true,
+   "box": [
+    341.0,
+    1047.1,
+    87.7,
+    26.9
+   ],
+   "font": "lora",
+   "weight": "italic",
+   "size": 7.3,
+   "align": "center",
+   "lh": 1.844,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    344,
+    1050,
+    82,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_gents",
+   "type": "text",
+   "role": "label",
+   "text": "WANAUME",
+   "box": [
+    496.2,
+    1036.6,
+    74.5,
+    14.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 11.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    501,
+    1038,
+    65,
+    12
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress_2",
+   "type": "text",
+   "role": "dress",
+   "text": "Black Suit & White Shirt",
+   "sample": true,
+   "box": [
+    489.0,
+    1055.2,
+    87.4,
+    8.6
+   ],
+   "font": "lora",
+   "weight": "italic",
+   "size": 7.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    492,
+    1055,
+    82,
+    9
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    310,
+    1080,
+    152,
+    211
+   ],
+   "radius": 0.03
+  },
+  {
+   "id": "photo1_2",
+   "type": "photo",
+   "box": [
+    465,
+    1080,
+    138,
+    211
+   ],
+   "radius": 0.03
+  },
+  {
+   "id": "photo1_3",
+   "type": "photo",
+   "box": [
+    606,
+    1080,
+    158,
+    211
+   ],
+   "radius": 0.03
+  },
+  {
+   "id": "label_color",
+   "type": "text",
+   "role": "label",
+   "text": "CORAL",
+   "sample": true,
+   "box": [
+    348.9,
+    1297.1,
+    44.1,
+    12.2
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 10.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    353,
+    1298,
+    36,
+    11
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    340,
+    1319,
+    60,
+    60
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color_2",
+   "type": "text",
+   "role": "label",
+   "text": "BUTTER YELLOW",
+   "sample": true,
+   "box": [
+    434.8,
+    1297.5,
+    93.0,
+    12.4
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 10.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    439,
+    1299,
+    85,
+    10
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    449,
+    1319,
+    60,
+    60
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color_3",
+   "type": "text",
+   "role": "label",
+   "text": "BLACK",
+   "sample": true,
+   "box": [
+    586.0,
+    1297.2,
+    42.1,
+    12.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 10.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    590,
+    1298,
+    34,
+    11
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    577,
+    1319,
+    60,
+    60
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color_4",
+   "type": "text",
+   "role": "label",
+   "text": "WHITE",
+   "sample": true,
+   "box": [
+    684.9,
+    1297.7,
+    43.0,
+    12.1
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 10.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    689,
+    1299,
+    35,
+    10
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1_4",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    677,
+    1319,
+    60,
+    60
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "MAWASILIANO",
+   "box": [
+    445.9,
+    1388.8,
+    182.2,
+    26.8
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 22.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a9793f",
+   "rot": 0,
+   "erase_box": [
+    454,
+    1391,
+    166,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "+255 XXX XXX XXX\n+255 XXX XXX XXX",
+   "box": [
+    444.0,
+    1431.7,
+    291.0,
+    57.2
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 24.7,
+   "align": "left",
+   "lh": 1.158,
+   "ls": 0,
+   "color": "#4b4238",
+   "rot": 0,
+   "erase_box": [
+    441,
+    1433,
+    223,
+    54
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    821.4,
+    1228.8,
+    159.1,
+    42.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 35.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#1b1712",
+   "rot": 0,
+   "erase_box": [
+    836,
+    1235,
+    130,
+    32
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    747,
+    1280,
+    209,
+    209
+   ]
+  }
+ ],
+ "erase": []
+}

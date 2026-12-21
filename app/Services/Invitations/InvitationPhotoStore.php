@@ -28,10 +28,13 @@ class InvitationPhotoStore
 
     public const OUTPUT_SIDE = 2400;
 
+    /** Customer artwork (Upload your own design) keeps its own size up to this longest side. */
+    public const ARTWORK_SIDE = 4096;
+
     private const TYPES = ['image/jpeg' => IMAGETYPE_JPEG, 'image/png' => IMAGETYPE_PNG, 'image/webp' => IMAGETYPE_WEBP];
 
     /** @return string the new photo id */
-    public function store(UploadedFile $file, int $eventId): string
+    public function store(UploadedFile $file, int $eventId, int $outputSide = self::OUTPUT_SIDE): string
     {
         if (! $file->isValid() || $file->getSize() === false || $file->getSize() > self::MAX_BYTES || $file->getSize() < 100) {
             throw new InvalidArgumentException('size');
@@ -61,7 +64,7 @@ class InvitationPhotoStore
 
         $w = imagesx($image);
         $h = imagesy($image);
-        $scale = min(1.0, self::OUTPUT_SIDE / max($w, $h));
+        $scale = min(1.0, $outputSide / max($w, $h));
         $tw = max(1, (int) round($w * $scale));
         $th = max(1, (int) round($h * $scale));
         $out = imagecreatetruecolor($tw, $th);
@@ -71,7 +74,7 @@ class InvitationPhotoStore
         imagedestroy($image);
 
         ob_start();
-        imagejpeg($out, null, 88);
+        imagejpeg($out, null, $outputSide > self::OUTPUT_SIDE ? 92 : 88);
         $bytes = (string) ob_get_clean();
         imagedestroy($out);
 

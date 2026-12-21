@@ -38,6 +38,26 @@ P4-034 preserves all100 routes and existing upload/controller APIs while adding 
 
 Canonical reference; source and `artisan route:list --json` verified through 2026-10-30. Current route count is 100; the Phase0/1 baseline was 88. Registry: [snapshot](CURRENT_ROUTE_REGISTRY.md).
 
+## IMPLEMENTED — Workflow 04 Invitation Card (2026-12-21, uncommitted)
+
+One card document ("schema 2": `{schema, template, w, h, lang, bg, els[], parked[]}`) is edited from the website and the native Android app. There is one draft and one saved design per event: `invitation_design_drafts` (new table) and `invitation_designs`. Save renders guest cards with their existing QR credentials, which are never reissued. Route total is **219**: 8 web and 8 API routes were added.
+
+| Website (session, customer) | App (`/api/v1/customer`, bearer) | Purpose | Limit |
+|---|---|---|---|
+| GET `/customer/events/{event}/card` | GET `events/{event}/card` | Workspace / state: saved design, draft, versions, next step | — |
+| GET `.../card/designs` | GET `.../card/templates` | The 27 supplied designs, filled with the event's details | — |
+| GET `.../card/state` | — | Website polling of the same state | — |
+| PUT `.../card/draft` | PUT `.../card/draft` | Autosave; 409 with the other side's draft when the base version is stale; `force` keeps this copy | 120/min `card-draft` |
+| DELETE `.../card/draft` | DELETE `.../card/draft` | Discard the draft | 30/min `card-discard` |
+| POST `.../card` | POST `.../card` | Save Invitation: validates, saves, renders cards, clears the draft, returns `warnings` and `next` | 30/min `card-save` |
+| POST `.../card/photos` | POST `.../card/photos` | Upload a photo (JPG/PNG/WEBP, ≥300 px) | 30/min `card-photo` |
+| POST `.../card/artwork` | POST `.../card/artwork` | Own finished design; it must match the card size or 422 `size` | 10/min `card-artwork` |
+| — | GET `.../card/photos/{photo}` | The app downloads its own event's uploads | 600/min `card-image` |
+
+Each limit has its own name because unnamed limits share one counter. Other customers get 404, guests are redirected, and archived events are read-only (writes give 409). Old editor and template pages answer only with `?legacy=1`; otherwise they redirect to the workspace. Tests: `InvitationCardWorkspaceTest` (12) and the route inventories.
+
+P4-048 Step 5 (2026-12-21): `POST /scanner/manual-admit` keeps its path, fields, limits, redirects and messages. It now refuses with 403, writing nothing, when the Event is missing, malformed, archived or cancelled, or when the scanner's account or assignment changed. These are the same rules as `POST /scanner/admit`. A malformed session selection no longer gives a 500 in the shared offline-lock middleware. [Details](PROJECT_PLAN.md#p4-048-step-5---post-scannermanual-admit-fixed-source-level-2026-12-21).
+
 ## CURRENT — compatibility
 
 P4-030/P4-031 preserve all100 routes and upload success/validation shapes. The selected Event and validated envelope must match captured Session context; current Event/administrator/Session checks run before both preliminary audits and preview writes. Canonical head/ownership mismatch is generic404 and current actor loss403 through the existing preview catch. The established invalid raw locked Session Event validation message remains unchanged. Authorized invalid-file traces and internal duplicate/lifecycle validation behavior are retained. No endpoint or recovery guarantee is added. [Boundaries](OFFLINE_UPLOAD_FILE_EFFECTS.md).

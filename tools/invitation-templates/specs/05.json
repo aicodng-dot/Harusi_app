@@ -1,0 +1,664 @@
+{
+ "id": "golden-lilies",
+ "name": "Golden Lilies",
+ "name_sw": "Maua ya Dhahabu",
+ "category": "wedding",
+ "lang": "en",
+ "order": 5,
+ "elements": [
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Wedding Invitation",
+   "box": [
+    309.1,
+    306.3,
+    521.9,
+    95.8
+   ],
+   "font": "hurricane",
+   "weight": "regular",
+   "size": 79.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffdef",
+   "rot": 0,
+   "erase_box": [
+    346,
+    308,
+    455,
+    115
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "The Family of Mando",
+   "sample": true,
+   "box": [
+    220.0,
+    483.9,
+    709.7,
+    43.1
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 35.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2c1601",
+   "rot": 0,
+   "erase_box": [
+    404,
+    489,
+    342,
+    40
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "invites",
+   "box": [
+    500.6,
+    538.8,
+    130.8,
+    39.2
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 32.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#160300",
+   "rot": 0,
+   "erase_box": [
+    514,
+    542,
+    104,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mr. & Mrs./Prof./Hon./Dr./Eng./Ms./Rev",
+   "box": [
+    269.6,
+    578.1,
+    594.9,
+    40.4
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 33.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#310a00",
+   "rot": 0,
+   "erase_box": [
+    292,
+    584,
+    548,
+    38
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    315.9,
+    633.8,
+    604.1,
+    59.9
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 49.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffbea",
+   "rot": 0,
+   "erase_box": [
+    477,
+    643,
+    282,
+    44
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "to share their joy on the wedding of their beloved Ms",
+   "box": [
+    135.0,
+    736.5,
+    858.4,
+    40.1
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 33.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#160300",
+   "rot": 0,
+   "erase_box": [
+    171,
+    740,
+    787,
+    40
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride_first}",
+   "fallback": "Neema",
+   "box": [
+    148.6,
+    793.4,
+    421.0,
+    145.1
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 120.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffbe6",
+   "rot": 0,
+   "erase_box": [
+    206,
+    811,
+    314,
+    95
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "&",
+   "box": [
+    498.2,
+    794.9,
+    209.6,
+    143.5
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 119.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffbe0",
+   "rot": 0,
+   "erase_box": [
+    555,
+    807,
+    96,
+    104
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom_first}",
+   "fallback": "Luca",
+   "box": [
+    635.5,
+    794.7,
+    336.1,
+    145.2
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 121.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffbe6",
+   "rot": 0,
+   "erase_box": [
+    693,
+    805,
+    229,
+    104
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "January",
+   "box": [
+    434.1,
+    933.0,
+    144.4,
+    35.6
+   ],
+   "font": "abril",
+   "weight": "regular",
+   "size": 29.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#100400",
+   "rot": 0,
+   "erase_box": [
+    446,
+    936,
+    121,
+    39
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "30",
+   "box": [
+    395.6,
+    950.2,
+    220.8,
+    118.6
+   ],
+   "font": "abril",
+   "weight": "regular",
+   "size": 98.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#040604",
+   "rot": 0,
+   "erase_box": [
+    442,
+    972,
+    128,
+    81
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    434.8,
+    1048.7,
+    143.4,
+    50.9
+   ],
+   "font": "abril",
+   "weight": "regular",
+   "size": 42.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0a0400",
+   "rot": 0,
+   "erase_box": [
+    453,
+    1056,
+    107,
+    39
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "Venue:",
+   "box": [
+    607.0,
+    954.8,
+    144.6,
+    41.5
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 34.6,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0f0300",
+   "rot": 0,
+   "erase_box": [
+    604,
+    959,
+    116,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "White sand",
+   "box": [
+    607.0,
+    997.2,
+    273.0,
+    42.4
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 35.3,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#130300",
+   "rot": 0,
+   "erase_box": [
+    604,
+    1000,
+    186,
+    38
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "2:00 PM",
+   "box": [
+    608.0,
+    1041.4,
+    242.0,
+    42.5
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 35.4,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#130300",
+   "rot": 0,
+   "erase_box": [
+    605,
+    1046,
+    139,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "RSVP",
+   "box": [
+    517.6,
+    1146.7,
+    109.0,
+    37.1
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 30.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#130300",
+   "rot": 0,
+   "erase_box": [
+    530,
+    1150,
+    84,
+    32
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "+255 XXX XXX XXX  •  +255 XXX XXX XXX\n+255 XXX XXX XXX",
+   "box": [
+    302.4,
+    1182.5,
+    541.3,
+    85.5
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 26.3,
+   "align": "center",
+   "lh": 1.625,
+   "ls": 0,
+   "color": "#351900",
+   "rot": 0,
+   "erase_box": [
+    324,
+    1192,
+    498,
+    68
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "Wedding Color: Orange",
+   "sample": true,
+   "box": [
+    423.5,
+    1285.8,
+    296.3,
+    29.9
+   ],
+   "font": "abril",
+   "weight": "regular",
+   "size": 24.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#150400",
+   "rot": 0,
+   "erase_box": [
+    434,
+    1285,
+    275,
+    38
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    499,
+    1323,
+    133,
+    40
+   ],
+   "fill": "auto",
+   "radius": 0.5,
+   "stroke": "#2b170c",
+   "strokeW": 2
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "role": "note",
+   "text": "Kindly note:",
+   "box": [
+    464.8,
+    1372.1,
+    194.3,
+    39.0
+   ],
+   "font": "lato",
+   "weight": "italic",
+   "size": 32.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a62107",
+   "rot": 0,
+   "erase_box": [
+    478,
+    1377,
+    168,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note_2",
+   "type": "text",
+   "role": "note",
+   "text": "“No boxed gifts; monetary gifts only”\n- “PICHA HAZIRUHUSIWI.”",
+   "sample": true,
+   "box": [
+    299.7,
+    1410.9,
+    555.6,
+    70.5
+   ],
+   "font": "lato",
+   "weight": "italic",
+   "size": 33.2,
+   "align": "center",
+   "lh": 1.062,
+   "ls": 0,
+   "color": "#a62206",
+   "rot": 0,
+   "erase_box": [
+    322,
+    1413,
+    511,
+    67
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    76.0,
+    1118.8,
+    202.9,
+    55.1
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 45.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#fffef7",
+   "rot": 0,
+   "erase_box": [
+    96,
+    1125,
+    163,
+    45
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    60,
+    1183,
+    264,
+    264
+   ],
+   "erase_box": [
+    60,
+    1183,
+    282,
+    268
+   ]
+  }
+ ],
+ "erase": []
+}

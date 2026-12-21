@@ -22,7 +22,7 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
     {
         $users = $this->fixture();
 
-        $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101]));
+        $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]));
 
         $page->assertOk()->assertViewIs('reference_ui.13_choose_invitation_template')
             ->assertSee('<html lang="sw">', false)->assertSee('Chagua Muundo wa Kadi')->assertSee('Chagua muundo unaopenda kwa tukio lako.')
@@ -53,26 +53,26 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
         $catalog = InvitationTemplateCatalog::all();
 
         // Send-off event defaults to the send-off chip; every result suits a send-off.
-        $sendOff = $view(route('customer.events.template', ['event' => 102]));
+        $sendOff = $view(route('customer.events.template', ['legacy' => 1, 'event' => 102]));
         $this->assertSame('send_off', $sendOff->viewData('category'));
         foreach (array_keys($sendOff->viewData('templates')) as $key) {
             $this->assertContains('send_off', $catalog[$key]['events']);
         }
         // Style chips filter by style; the original identifiers keep their styles.
-        $floral = $view(route('customer.events.template', ['event' => 101, 'category' => 'floral', 'page' => 5]));
+        $floral = $view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'floral', 'page' => 5]));
         $this->assertContains('floral_classic', array_keys($floral->viewData('templates')));
         $this->assertSame(['floral'], array_values(array_unique(array_column($floral->viewData('templates'), 'category'))));
-        $this->assertContains('minimal_modern', array_keys($view(route('customer.events.template', ['event' => 101, 'category' => 'modern']))->viewData('templates')));
-        $this->assertSame(['photo'], array_values(array_unique(array_column($view(route('customer.events.template', ['event' => 101, 'category' => 'photo']))->viewData('templates'), 'category'))));
+        $this->assertContains('minimal_modern', array_keys($view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'modern']))->viewData('templates')));
+        $this->assertSame(['photo'], array_values(array_unique(array_column($view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'photo']))->viewData('templates'), 'category'))));
         // Kitchen-party event defaults to its chip; unknown chips show the whole library, paged.
-        $this->assertSame('kitchen_party', $view(route('customer.events.template', ['event' => 103]))->viewData('category'));
-        $all = $view(route('customer.events.template', ['event' => 101, 'category' => 'gold']));
+        $this->assertSame('kitchen_party', $view(route('customer.events.template', ['legacy' => 1, 'event' => 103]))->viewData('category'));
+        $all = $view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'gold']));
         $this->assertNull($all->viewData('category'));
         $this->assertSame(100, $all->viewData('total'));
         $this->assertCount(12, $all->viewData('templates'));
-        $this->assertCount(24, $view(route('customer.events.template', ['event' => 101, 'category' => 'all', 'page' => 2]))->viewData('templates'));
+        $this->assertCount(24, $view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'all', 'page' => 2]))->viewData('templates'));
         // Search matches names and styles.
-        $search = $view(route('customer.events.template', ['event' => 101, 'category' => 'all', 'q' => 'kanga']))->viewData('templates');
+        $search = $view(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'category' => 'all', 'q' => 'kanga']))->viewData('templates');
         $this->assertNotEmpty($search);
         foreach ($search as $template) {
             $this->assertStringContainsString('kanga', mb_strtolower($template['name'].' '.$template['palette']));
@@ -90,7 +90,7 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
 
         $this->assertSame('royal_green', DB::table('events')->where('id', 101)->value('invitation_template'));
         $this->assertSame($before, DB::table('events')->where('id', '!=', 101)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
-        $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101]));
+        $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]));
         $page->assertSee('Muundo wa Royal Green umehifadhiwa kwa tukio hili.')->assertSee('Muundo wako wa sasa');
         $this->assertMatchesRegularExpression('/value="royal_green" checked/', $page->getContent());
     }
@@ -145,7 +145,7 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
 
         foreach (['archived', 'cancelled'] as $status) {
             DB::table('events')->where('id', 101)->update(['status' => $status, 'invitation_template' => null]);
-            $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101]));
+            $page = $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]));
             $page->assertOk()->assertSee('Tukio hili halitumiki tena. Unaweza kuangalia miundo tu.');
             $this->assertMatchesRegularExpression('/<button class="tp-submit"[^>]*disabled/', $page->getContent());
             $this->actingAs($users['owner'])->post(route('customer.events.template.store', ['event' => 101]), ['template' => 'royal_green'])
@@ -216,7 +216,7 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
             }
         });
 
-        $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101, 'template' => 'royal_green', 'category' => 'modern']))->assertOk();
+        $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'template' => 'royal_green', 'category' => 'modern']))->assertOk();
         $listening = false;
 
         $this->assertSame([], $writes);
@@ -228,9 +228,11 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
         $users = $this->fixture();
         DB::table('guests')->insert(['event_id' => 101, 'name' => 'Synthetic guest', 'phone_number' => '+255710000001', 'manual_code' => '8001',
             'pass_type' => 'single', 'allowed_entries' => 1, 'used_entries' => 0, 'status' => 'active']);
-        $url = route('customer.events.template', ['event' => 101]);
+        // Workflow 04: the Invitation Card workspace replaced this screen for new designs.
+        $url = route('customer.events.card', ['event' => 101]);
+        $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101]))->assertRedirect(route('customer.events.card.designs', ['event' => 101]));
 
-        // Workflow 02: guests but no design yet, so the one smart action (Create Invitation) opens the template screen.
+        // Workflow 02: guests but no design yet, so the one smart action (Create Invitation) opens the Invitation Card workspace.
         $this->actingAs($users['owner'])->get(route('customer.events.dashboard', ['event' => 101]))
             ->assertViewHas('summary', fn ($summary) => $summary['next']['action'] === 'create_invitation')
             ->assertSee('href="'.$url.'" data-cx-next-action', false);
@@ -243,18 +245,18 @@ class Screen14ChooseInvitationTemplateTest extends TestCase
     {
         $users = $this->fixture();
 
-        $en = $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101, 'lang' => 'en', 'template' => 'minimal_modern']));
+        $en = $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'lang' => 'en', 'template' => 'minimal_modern']));
         $en->assertSee('<html lang="en">', false)->assertSee('Choose Card Design')->assertSee('Use This Design')->assertSee('Show more designs')
             ->assertSee(route('customer.events.invitation.thumb', ['event' => 101, 'template' => 'minimal_modern', 'lang' => 'en']), false);
         $this->assertMatchesRegularExpression('/value="minimal_modern" checked/', $en->getContent());
-        $this->actingAs($users['owner'])->get(route('customer.events.template', ['event' => 101, 'template' => 'nope']))->assertOk();
+        $this->actingAs($users['owner'])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101, 'template' => 'nope']))->assertOk();
 
         foreach (['admin', 'scanner'] as $role) {
-            $this->actingAs($users[$role])->get(route('customer.events.template', ['event' => 101]))->assertForbidden();
+            $this->actingAs($users[$role])->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]))->assertForbidden();
             $this->actingAs($users[$role])->post(route('customer.events.template.store', ['event' => 101]), ['template' => 'royal_green'])->assertForbidden();
         }
         auth()->logout();
-        $this->get(route('customer.events.template', ['event' => 101]))->assertRedirect(route('login'));
+        $this->get(route('customer.events.template', ['legacy' => 1, 'event' => 101]))->assertRedirect(route('login'));
     }
 
     private function fixture(): array

@@ -136,8 +136,9 @@ public class SignInActivity extends BaseActivity {
     }
 
     @Override
-    public void onBackPressed() {
+    protected boolean onBack() {
         backToLanding();
+        return true;
     }
 
     static String validDesign(String design) {

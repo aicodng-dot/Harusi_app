@@ -50,7 +50,13 @@ Historical P4-036 byte-only checkpoint (2026-10-29): P4-036 adds36 independent s
 P4-034 adds17 independent regression cases for the bounded root callback retry repair. The final matrix includes a transient concurrency-shaped storage exception and preserves all85 prior classes. Explicit PDO commits and SQLite grammar inspection establish the named controls, not lost acknowledgment or real MySQL locking. [Matrix and limits](OFFLINE_RETRY_ARTIFACT_RECOVERY.md).
 
 
-## CURRENT - latest recorded source gate (2026-11-08)
+## CURRENT - latest full run (2026-12-21)
+
+3,108 tests / 75,931 assertions in 139 files, SQLite in memory. One failure (`Screen11EventSetupProgressTest`, a link list without the Workflow 04 address) was corrected and that file rerun: 19 / 149. New classes since 2026-11-29 include `ScannerManualAdmitAuthorizationTest` (26).
+
+Outside PHPUnit: JavaScript 10/10; Android unit tests 20/20 and lint with 0 errors; the 11 customer steps on all 27 card designs in a browser and on an Android emulator; one card edited from both platforms. MySQL/MariaDB behaviour is covered only by the rehearsal in [PROJECT_STATUS](PROJECT_STATUS.md), not by this suite.
+
+## HISTORICAL - recorded source gate (2026-11-08)
 
 The latest recorded complete backend suite is P4-047 slice 4: **2,567 tests / 46,329 assertions** in 96 classes. It is the P4-045 suite (all 2,288 cases with identical assertion counts except one documented +1 query-count delta) plus LegacyReadExportBoundaryTest (26 / 290), LegacyQrMediaBoundaryTest (62 / 426), LegacyAdminLayoutBoundaryTest (56 / 244) and LegacyAdminReadBundleBoundaryTest (135 / 641). Runs disturbed by host sleep or standby can fail time-dependent cases: the unfrozen-time CustomerIdentityTest reset token at its 60-minute expiry and a RecoveryScriptSafetyTest subprocess timeout. Each passed when re-run alone and in the final run. P4-047 remains IN PROGRESS; the final independent review is outstanding.
 

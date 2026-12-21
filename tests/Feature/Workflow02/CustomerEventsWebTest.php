@@ -81,7 +81,7 @@ class CustomerEventsWebTest extends TestCase
         $this->assertDatabaseCount('workspaces', 4);
 
         $this->actingAs($users['new'])->get(route('customer.events.dashboard', ['event' => $event->id, 'lang' => 'en']))->assertOk()
-            ->assertSee('Choose Invitation Design')->assertSee(route('customer.events.template', ['event' => $event->id]), false);
+            ->assertSee('Choose Invitation Design')->assertSee(route('customer.events.card', ['event' => $event->id]), false);
     }
 
     public function test_the_same_key_never_creates_twice_even_across_a_lost_session(): void

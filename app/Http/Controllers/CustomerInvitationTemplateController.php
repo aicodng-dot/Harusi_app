@@ -31,10 +31,15 @@ class CustomerInvitationTemplateController extends Controller
 
     public const PER_PAGE = 12;
 
-    public function show(Request $request, string $event, WorkspaceAccess $access): Response
+    public function show(Request $request, string $event, WorkspaceAccess $access): Response|RedirectResponse
     {
         $user = $this->authorizedCustomer($request);
         $row = $this->authorizedEvent(DB::connection(), $user, $event, $access);
+        // Workflow 04: new selections use the 27 supplied designs; the earlier collection is
+        // kept only so previously saved invitations still render.
+        if (! $request->boolean('legacy')) {
+            return redirect()->route('customer.events.card.designs', ['event' => $row->id]);
+        }
         $category = $request->has('category')
             ? InvitationTemplates::category($request->query('category'))
             : InvitationTemplates::defaultCategory($row->event_type);

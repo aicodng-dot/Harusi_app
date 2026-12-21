@@ -19,6 +19,10 @@ public class ZoomImageView extends ImageView {
     private final GestureDetector gestures;
     private float fitScale = 1f;
 
+    public ZoomImageView(Context context) {
+        this(context, null);
+    }
+
     public ZoomImageView(Context context, AttributeSet attrs) {
         super(context, attrs);
         setScaleType(ScaleType.MATRIX);

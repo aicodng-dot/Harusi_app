@@ -1,6 +1,16 @@
  # Kadify project plan
 
-Updated 2026-11-29 (Africa/Dar_es_Salaam). Read with [architecture](ARCHITECTURE.md), [API](API_CONTRACT.md) and [database conventions](DATABASE_CONVENTIONS.md).
+Updated 2026-12-21 (Africa/Dar_es_Salaam). Read with [architecture](ARCHITECTURE.md), [API](API_CONTRACT.md) and [database conventions](DATABASE_CONVENTIONS.md).
+
+## Workflows 01-04, scanner fix and release rehearsal — 2026-12-05 to 2026-12-21
+
+- **Workflow 01 — COMPLETE (SOURCE LEVEL), `d11e4eb`:** landing page, accounts, native Android app.
+- **Workflows 02 and 03 — COMPLETE (SOURCE LEVEL), `b492e85`:** My Events, event dashboard, one shared next step, guests and import.
+- **Workflow 04 — COMPLETE (SOURCE LEVEL), uncommitted:** Invitation Card with the 27 supplied designs on both platforms. [Report](WORKFLOW_04_REPORT.md). It replaces the earlier 100-template plan and 18 of the 39 reference screens; the other 21 remain the reference. Route total 219.
+- **P4-048 Step 5 — COMPLETE (SOURCE LEVEL), uncommitted:** `POST /scanner/manual-admit` checks the event and the scanner inside its transaction. [Scope](#p4-048-step-5---post-scannermanual-admit-fixed-source-level-2026-12-21).
+- **Release rehearsal — DONE on a copy:** backup and restore, migrations, QR image move, signing key. [Results](PROJECT_STATUS.md).
+- **Evidence:** full suite 3,108 / 75,931 with one failure (Screen11 link list), corrected and its file rerun 19 / 149; website 27/27; Android 27/27; Android unit 20/20, lint 0 errors; JavaScript 10/10.
+- **Open:** real phones, production deployment, production signing key, offline sessions for customer events.
 
 ## Fix list — 2026-11-27 to 2026-11-29 (sending, launch, dashboard, cards, support, speed)
 
@@ -130,7 +140,7 @@ This maintenance update does not complete P4-048 or any later roadmap/UI phase. 
 ## Execution status
 
 - Current source task: Phase4 authorization preparation; Phase3 configured database/legacy rollout gates remain open. Phase2 repository gate COMPLETE.
-- Current task: P4-048 - IN PROGRESS; Step 3 COMPLETE (SOURCE LEVEL), 2026-11-11: `POST /scanner/admit` now checks current Event lifecycle and scanner authority inside its admission transaction. [Step 3 scope and focused evidence](#task-p4-048---step-3-complete-source-level-2026-11-11). Steps 1/2 retain their accepted scopes. P4-047 remains COMPLETE (SOURCE LEVEL); family 3 is accepted, scanner family 4 remains OPEN and Phase4 remains IN PROGRESS. No scheduled continuation.
+- Current task (2026-12-21): Workflow 04 and P4-048 Step 5 COMPLETE (SOURCE LEVEL). Earlier entry: P4-048 - IN PROGRESS; Step 3 COMPLETE (SOURCE LEVEL), 2026-11-11: `POST /scanner/admit` now checks current Event lifecycle and scanner authority inside its admission transaction. [Step 3 scope and focused evidence](#task-p4-048---step-3-complete-source-level-2026-11-11). Steps 1/2 retain their accepted scopes. P4-047 remains COMPLETE (SOURCE LEVEL); family 3 is accepted, scanner family 4 remains OPEN and Phase4 remains IN PROGRESS. No scheduled continuation.
 - Latest completed and implemented source task: P4-047 - whole legacy read/export/private-media family. P4-045 issuance, P4-043 deletion and earlier metadata/offline/admission checks retain their accepted scopes; caller/commit, file recovery and customer rollout prerequisites remain open.
 - Status: P2-001 through P2-005 COMPLETE in source and isolated tests. P3-001 inventory, P3-002 dormant schema, P3-003 explicit proposal preflight, P3-004 private identity/ledger and P3-005 dormant backfill service are COMPLETE in source/tests; P3-006 synthetic MySQL rehearsal, P3-007 read-only exact progress inspection and P3-008 dormant authority context are COMPLETE; P3-009 backfill concurrency, P3-010 admission conservation and P3-011 authority visibility rehearsals are COMPLETE; Phase 3 remains IN PROGRESS and actual database/ownership verification remains open.
 - Latest focused source gate: P4-048 Step 3 admission/manual/offline regressions **63 tests / 454 assertions**, zero errors/failures/skips; new admission boundary **28 / 144**. Step 2's **97 / 794** evidence is retained, not rerun. The latest full run is the 2026-11-12 guest-allowance maintenance check: **2,715 tests / 47,442 assertions**, with two pre-existing route-count failures reproduced on the original guest logic. The latest fully green full-suite checkpoint remains P4-047's **2,579 tests / 46,472 assertions** in 96 classes (2026-11-11). At that full gate all 2,567 slice-4 cases retained exact assertion counts; 12 F1/F2 cases added 143 assertions, with focused boundary 291 / 1,801 and P4-045's documented +1 query-count delta retained. Earlier 100-route / 32-table inventories were not rerun. [Plain-language status](PROJECT_STATUS.md).
@@ -148,6 +158,7 @@ This maintenance update does not complete P4-048 or any later roadmap/UI phase. 
 
 | Date | Task | Verified progress / remaining work |
 |---|---|---|
+| 2026-12-21 | Workflows 01-04, P4-048 Step 5, release rehearsal | COMPLETE in source and local tests; Workflow 04 and Step 5 uncommitted. Suite 3,108 / 75,931 (one outdated link list fixed and rerun); designs 27/27 website, 27/27 Android emulator. Rehearsed on a copy: restore 42/42 tables, 3 migrations up/down/up, 326 QR images moved. Remaining: real phones, production. |
 | 2026-11-29 | Fix list (sending, launch, dashboard, cards, support, speed) | COMPLETE in source, isolated tests and sandbox browser checks: four-step flow with on-demand cards, honest auto-next (opened ≠ sent), launch → Sign in, pass summaries, own-design upload (images/PDF), event support phone, thumbnail caching. Full suite 3,058 / 75,003, zero failures; build OK. Remaining: real phones, Apache/production, migration not run on the real database. [Details](#fix-list--2026-11-27-to-2026-11-29-sending-launch-dashboard-cards-support-speed) |
 | 2026-11-12 | Guest allowance maintenance | COMPLETE: Special/Family custom allowances 3–100 across model, CRUD/import, issuance, QR/manual admission, offline corrections and inventory/browser constraints. Single/Double unchanged. Focused 255/2,572 and 44/1,257 pass; JavaScript10 cases and Vite build pass; all CSS sources/builds unchanged. Full 2,715/47,442: 2,713 pass, two pre-existing route-count failures reproduced on original logic. No schema, layout/style or roadmap-phase completion change. |
 | 2026-11-11 | P4-048 / Step 3 | COMPLETE (SOURCE LEVEL), P4-048 remains IN PROGRESS. `/scanner/admit` now requires a current primary locked active Event and current locked scanner before offline/QR/Guest checks and all scan/admission writes. Missing explicit Event pointers refuse instead of falling back; genuine null-assignment selected/default fallback is retained. Original 23-case boundary: 18 failures, 5 controls passed. Final expanded boundary 28 / 144; focused admission/manual/offline regressions 63 / 454; PHP lint, Pint and independent AI review APPROVE. Step 1/2 and manual production code unchanged; full suite and actual engine concurrency not rerun. Family 4 and rollout remain open. |
@@ -2576,4 +2587,35 @@ Files changed: `app/Http/Controllers/ScannerController.php` (`manualSearch` only
 
 Limits: this is an entry-time check for a read; a change after the Event read is not observed by that request. The Event rule is duplicated from `admit()` rather than shared, because `admit()` was out of scope. `POST /scanner/manual-admit` still uses `scannerEvent()` without a lifecycle check, so an inactive Event can still be admitted manually and its redirect back to search then returns 403. Dashboard, scan page and recent-scans reads are also unchanged. SQLite only; no MySQL, host, device or real-data check. `Harusi-Codex-Continue-4h` read-only confirmed **Disabled**. **Step 4 FIXED (SOURCE LEVEL); P4-048 IN PROGRESS; Phase4 IN PROGRESS; production readiness NOT VERIFIED.**
 
-Next small action: `POST /scanner/manual-admit` (`scanner.manual-admit`, `ScannerController::manualAdmit`). Not started; no automatic continuation.
+At the Step 4 handoff, the next small action was `POST /scanner/manual-admit`. Stage 3 of the 2026-12-20 plan continues it below.
+
+### P4-048 Step 5 - `POST /scanner/manual-admit` FIXED (SOURCE LEVEL) (2026-12-21)
+
+Scope: **`POST /scanner/manual-admit`, `scanner.manual-admit`, `ScannerController::manualAdmit`**, plus the one shared middleware fault the new tests exposed. Steps 1-4 were not reopened.
+
+Observed issue: `manualAdmit` resolved its Event through `scannerEvent()` inside the admission transaction. It never checked the Event's lifecycle, did not lock the Event or the scanner, and fell back to the default Event when an assigned or selected Event was missing. So an archived or cancelled Event could still be admitted manually, a scanner whose assignment pointed at a deleted Event could admit a default-Event guest, and a scanner deactivated or reassigned at the moment of the request still wrote an admission. A malformed array selection crashed with a 500 in `EnsureLaravelAdmissionAllowed::scannerEvent()` (the offline-lock middleware shared with `POST /scanner/admit`), because `find([..])` returns a collection.
+
+Correction:
+
+- `manualAdmit` now applies the rule Step 3 approved for `admit()`. It captures the scanner id, nullable assignment and explicit Event id (assigned, else the session selection, else the default Event only for a genuinely unassigned scanner). Inside each transaction attempt it requires a positive integer or numeric-string id, reads and locks the Event on the primary connection and requires `Event::STATUS_ACTIVE`. It then locks the scanner and requires an active scanner account with the same assignment, then runs the offline lock check. Any refusal is the framework 403. The guest lookup uses this verified Event. Lock order is **Event → scanner → offline Session → Guest**. Guest status, revocation, allowance, counter and history rules are unchanged.
+- `EnsureLaravelAdmissionAllowed` looks up a selected Event only when its id is a positive whole number. For any other value it checks nothing and leaves the refusal to the controller. A missing selection and a missing selected Event keep their old default-Event lock check.
+
+Focused evidence (synthetic memory SQLite, TEMP storage, array/null integrations):
+
+- Original code with the new class `ScannerManualAdmitAuthorizationTest`: **22 tests, 18 failures, 4 passing controls**. Failures (302 instead of 403):
+  - archived or cancelled Event;
+  - lifecycle change or Event removal at transaction entry;
+  - missing assigned or selected Event;
+  - malformed selections;
+  - scanner reassigned, unassigned, deactivated or role-changed at transaction entry;
+  - inactive selected or default fallback.
+- Corrected code: the class has **26 tests**, including four QR-admission cases for malformed selections through the shared middleware. All pass. Each refusal leaves Guest, QR, Admission, Checkin and ScanLog snapshots identical. Controls that still pass:
+  - ordinary assigned admission;
+  - unassigned selected (numeric string) and default fallback for active Events;
+  - after reassignment before the request, the old Event's guest is never admitted.
+- Affected regression gate, every `Scanner*`, `OfflineEventLock*` and `OfflineScanner*` class: **459 tests / 10,575 assertions**, zero errors, failures or skips.
+- PHP lint passes for the three PHP files. Pint `--test` passes for the controller and the test. For the middleware it reports only the pre-existing `single_line_empty_body` constructor finding, which is left as it was.
+
+Files changed: `app/Http/Controllers/ScannerController.php` (`manualAdmit` only), `app/Http/Middleware/EnsureLaravelAdmissionAllowed.php` (`scannerEvent` selection guard), new `tests/Feature/ScannerManualAdmitAuthorizationTest.php`, and this plan section.
+
+Limits: SQLite proves refusal and data conservation, not MySQL lock waits. The Event rule is still duplicated across `admit()`, `manualSearch()` and `manualAdmit()` rather than shared. Dashboard, scan page and recent-scans reads still use `scannerEvent()` for display. No MySQL, host, device or real-data check. **Step 5 FIXED (SOURCE LEVEL); P4-048 scanner write paths now share one Event/scanner rule; production readiness NOT VERIFIED.**

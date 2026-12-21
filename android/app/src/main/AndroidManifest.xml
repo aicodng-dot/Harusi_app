@@ -57,6 +57,11 @@
         <activity android:name=".ImportGuestsActivity" android:theme="@style/Theme.PangaEvents.Recovery" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ArtworkActivity" />
         <activity
+            android:name=".CardActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.PangaEvents.Recovery"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".DesignPreviewActivity"
             android:theme="@style/Theme.PangaEvents.Preview" />
         <activity

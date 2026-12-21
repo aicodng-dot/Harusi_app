@@ -1,0 +1,771 @@
+{
+ "id": "white-orchids",
+ "name": "White Orchids",
+ "name_sw": "Okidi Nyeupe",
+ "category": "send_off",
+ "lang": "sw",
+ "order": 15,
+ "elements": [
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Mwaliko wa SendOff",
+   "box": [
+    95.5,
+    103.3,
+    644.9,
+    123.5
+   ],
+   "font": "dehaviland",
+   "weight": "regular",
+   "size": 102.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5c2d7c",
+   "rot": 0,
+   "erase_box": [
+    116,
+    116,
+    592,
+    102
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "Familia ya ELIA MANDO,",
+   "sample": true,
+   "box": [
+    195.0,
+    249.1,
+    545.0,
+    31.7
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 26.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#54375e",
+   "rot": 0,
+   "erase_box": [
+    317,
+    252,
+    301,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "inafuraha kukualika / kuwaalika",
+   "box": [
+    263.7,
+    285.0,
+    402.2,
+    31.9
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 26.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#171717",
+   "rot": 0,
+   "erase_box": [
+    279,
+    289,
+    372,
+    26
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mhe./Prof./Eng./Dr./Fr./Adv./Bw.&Bi./Bw./Bibi",
+   "box": [
+    182.1,
+    323.5,
+    569.5,
+    30.4
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 25.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#181818",
+   "rot": 0,
+   "erase_box": [
+    205,
+    326,
+    523,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    262.0,
+    357.4,
+    397.1,
+    25.2
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 21.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#673b49",
+   "rot": 0,
+   "erase_box": [
+    363,
+    362,
+    195,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "kwenye hafla ya kumuaga\nbinti yao mpendwa",
+   "box": [
+    307.5,
+    400.9,
+    318.8,
+    64.7
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 26.0,
+   "align": "center",
+   "lh": 1.244,
+   "ls": 0,
+   "color": "#181818",
+   "rot": 0,
+   "erase_box": [
+    319,
+    405,
+    296,
+    62
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "honoree",
+   "type": "text",
+   "role": "honoree",
+   "text": "{honoree}",
+   "fallback": "Leila Mando",
+   "box": [
+    130.4,
+    473.8,
+    669.6,
+    153.1
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 127.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5b3768",
+   "rot": 0,
+   "erase_box": [
+    163,
+    485,
+    612,
+    109
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_when",
+   "type": "text",
+   "role": "label",
+   "text": "Itakayofanyika",
+   "box": [
+    401.8,
+    616.2,
+    152.0,
+    24.4
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 20.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5c2d7c",
+   "rot": 0,
+   "erase_box": [
+    411,
+    619,
+    134,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "08",
+   "box": [
+    394.2,
+    643.5,
+    170.5,
+    93.0
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 77.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#512c6b",
+   "rot": 0,
+   "erase_box": [
+    430,
+    656,
+    99,
+    70
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumatano",
+   "upper": true,
+   "box": [
+    242.6,
+    682.5,
+    136.6,
+    24.8
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 20.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#1a1a1a",
+   "rot": 0,
+   "erase_box": [
+    252,
+    686,
+    118,
+    19
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "July",
+   "upper": true,
+   "box": [
+    625.6,
+    682.4,
+    68.7,
+    24.8
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 20.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#171717",
+   "rot": 0,
+   "erase_box": [
+    635,
+    686,
+    50,
+    19
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    419.3,
+    725.6,
+    122.4,
+    44.9
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 37.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#593c6c",
+   "rot": 0,
+   "erase_box": [
+    435,
+    731,
+    91,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_time",
+   "type": "text",
+   "role": "label",
+   "text": "Muda:",
+   "box": [
+    349.0,
+    788.5,
+    88.4,
+    28.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 23.3,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#171716",
+   "rot": 0,
+   "erase_box": [
+    346,
+    791,
+    71,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "12 Jioni",
+   "box": [
+    422.0,
+    788.2,
+    198.0,
+    29.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 24.8,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#080808",
+   "rot": 0,
+   "erase_box": [
+    419,
+    791,
+    92,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "Ukumbi:",
+   "box": [
+    349.0,
+    827.2,
+    108.0,
+    27.6
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 23.0,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#1a1a1a",
+   "rot": 0,
+   "erase_box": [
+    346,
+    829,
+    91,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "MIRADO HALL",
+   "upper": true,
+   "box": [
+    442.0,
+    828.0,
+    248.0,
+    27.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 23.2,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#080808",
+   "rot": 0,
+   "erase_box": [
+    439,
+    830,
+    165,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "Mawasiliano",
+   "box": [
+    404.1,
+    899.9,
+    142.7,
+    26.3
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 21.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5c2d7c",
+   "rot": 0,
+   "erase_box": [
+    414,
+    904,
+    123,
+    19
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "07XX XXX XXX / Kamati\n07XX XXX XXX / Mzazi\n07XX XXX XXX / Katibu",
+   "box": [
+    367.0,
+    939.8,
+    288.0,
+    102.7
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 22.1,
+   "align": "left",
+   "lh": 1.549,
+   "ls": 0,
+   "color": "#202121",
+   "rot": 0,
+   "erase_box": [
+    364,
+    946,
+    249,
+    92
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "Colours of the Day:",
+   "box": [
+    396.2,
+    1073.4,
+    201.9,
+    25.8
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 21.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5c2d7c",
+   "rot": 0,
+   "erase_box": [
+    406,
+    1077,
+    182,
+    23
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    369,
+    1116,
+    44,
+    44
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color",
+   "type": "text",
+   "role": "label",
+   "text": "Teal Green",
+   "sample": true,
+   "box": [
+    346.5,
+    1166.7,
+    87.2,
+    18.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 15.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#868686",
+   "rot": 0,
+   "erase_box": [
+    353,
+    1169,
+    74,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    483,
+    1116,
+    44,
+    44
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color_2",
+   "type": "text",
+   "role": "label",
+   "text": "Peach Melon",
+   "sample": true,
+   "box": [
+    456.5,
+    1167.2,
+    100.0,
+    18.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 15.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#878787",
+   "rot": 0,
+   "erase_box": [
+    463,
+    1170,
+    87,
+    13
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    599,
+    1116,
+    44,
+    44
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color_3",
+   "type": "text",
+   "role": "label",
+   "text": "Maroon",
+   "sample": true,
+   "box": [
+    589.7,
+    1167.8,
+    65.6,
+    17.5
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 14.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#808080",
+   "rot": 0,
+   "erase_box": [
+    596,
+    1170,
+    53,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "role": "note",
+   "text": "WATOTO TUNAWAPENDA ILA HAWARUHUSIWI.",
+   "sample": true,
+   "box": [
+    299.6,
+    1207.8,
+    405.6,
+    19.4
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 16.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#939393",
+   "rot": 0,
+   "erase_box": [
+    317,
+    1211,
+    371,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    760.0,
+    882.6,
+    140.0,
+    33.5
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 27.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#65323f",
+   "rot": 0,
+   "erase_box": [
+    771,
+    886,
+    118,
+    28
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    699,
+    930,
+    246,
+    246
+   ]
+  }
+ ],
+ "erase": []
+}

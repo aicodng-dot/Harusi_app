@@ -44,9 +44,13 @@ class CustomerInvitationController extends Controller
 
     // ----- Editor ----------------------------------------------------------------
 
-    public function edit(Request $request, string $event, WorkspaceAccess $access): Response
+    public function edit(Request $request, string $event, WorkspaceAccess $access): Response|RedirectResponse
     {
         [$user, $row, $language] = $this->context($request, $event, $access);
+        // Workflow 04: Invitation Card is one workspace (gallery + on-card editor).
+        if (! $request->boolean('legacy')) {
+            return redirect()->route('customer.events.card', ['event' => $row->id]);
+        }
         $full = $this->studio->event((int) $row->id);
         $design = $this->studio->design($full, $language);
         ['warnings' => $warnings] = $this->studio->spec($full, $design['doc']);

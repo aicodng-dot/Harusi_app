@@ -2,7 +2,32 @@
 
 Additive UI task UI-REF-001 is COMPLETE as reference documentation only (2026-10-30), documenting all 39 approved PangaEvents references. Approved-design implementation and screen QA remain incomplete; Phase4 backend authorization is active. The latest completed source task is P4-047, verified at 2,579 tests / 46,472 assertions on 2026-11-11. [39-screen plan](REFERENCE_UI_IMPLEMENTATION.md).
 
-## CURRENT - 2026-11-29 (fix list: sending, launch, dashboard, cards, support)
+## CURRENT - 2026-12-21 (Workflows 01-04, scanner fix, release rehearsal)
+
+- **Website and Android app:** the landing page and accounts (Workflow 01), events and next steps (02), guests (03) and the Invitation Card (04) work on both, with the same accounts and data.
+- **Invitation Card:** all 27 supplied designs open complete and can be fully edited on both platforms. [Report](WORKFLOW_04_REPORT.md).
+- **Scanner:** manual admission is now refused when the event is not active, or when the scanner account was switched off or moved to another event.
+- **Testing:** the full suite of 3,108 tests ran with one failure, an out-of-date link list, since fixed. All 27 designs pass on the website and on an Android emulator.
+- **Not done:** real-phone checks, production deployment, and the migrations on the real database. Workflows 01-03 are committed locally; Workflow 04 and the scanner fix are not committed.
+
+### Release rehearsal on a copy (2026-12-21)
+
+A copy of the local database ran on a separate MariaDB 10.4 server. The real database files had the same checksums before and after.
+
+| Step | Result |
+|---|---|
+| Backup and restore | All 42 tables identical after restoring the dump |
+| Migrations | 3 were pending on this computer's database (support phone, landing preferences, card drafts). They ran, rolled back and ran again; all 2,318 existing rows kept the same values |
+| Private QR images | 326 images copied and identical when read through the app; a second run overwrites nothing; QR records unchanged |
+| QR images missing on this computer | 446 guests (events 5, 6 and 13) have a QR record but no image file. The one opened as an administrator was redrawn from its stored code |
+| Old public QR addresses | Blocked by the supplied Apache rules (7 address forms, all 403), tested with made-up files. Other web servers need their own rule |
+| Offline signing key | A test key was generated, checked and never printed. No production key exists yet |
+| Website on the migrated copy | Admin and customer pages open; QR images need an administrator; another customer's event is refused |
+| Real phones | **Not run**: 0 of the 24 checks |
+
+`offline-scanner:signing-key-check` prints "does NOT match" for a wrong public key but still ends as successful, so read its text; do not rely on its exit code.
+
+## Previous - 2026-11-29 (fix list: sending, launch, dashboard, cards, support)
 
 - **Invitations in four steps:** Choose Design → Edit Card → Add Guests → Send. There is no separate "create cards" step: each guest's card is made automatically when it is sent, previewed or downloaded. "Continue Invitation" always opens the next unfinished step.
 - **Sending:** one big Send button per guest opens WhatsApp (also for numbers not saved in the phone) or Messages with the guest's personal link on its own line. Coming back to PangaEvents moves on to the next guest, with Undo for 6 seconds. Opening WhatsApp is not counted as sent — the customer confirms with "Did you send it?".

@@ -1,0 +1,726 @@
+{
+ "id": "blue-porcelain",
+ "name": "Blue Porcelain",
+ "name_sw": "Kauri ya Buluu",
+ "category": "send_off",
+ "lang": "sw",
+ "order": 14,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    30,
+    31,
+    605,
+    714
+   ],
+   "fade": [
+    0,
+    0,
+    0,
+    0.15
+   ],
+   "erase": "fill:#ffffff"
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{honoree_first}'s Night",
+   "fallback": "Tunu's Night",
+   "box": [
+    45.0,
+    46.9,
+    566.6,
+    90.2
+   ],
+   "font": "hurricane",
+   "weight": "regular",
+   "size": 75.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#ffffff",
+   "rot": 0,
+   "erase_box": [
+    180,
+    54,
+    314,
+    97
+   ],
+   "erase_opts": {
+    "threshold": 40,
+    "ink": "light"
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "DESTINY HALL - KIBAHA",
+   "upper": true,
+   "box": [
+    198.2,
+    784.6,
+    301.8,
+    27.2
+   ],
+   "font": "abril",
+   "weight": "regular",
+   "size": 22.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4b1c28",
+   "rot": 0,
+   "erase_box": [
+    213,
+    787,
+    272,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{day}-{mm}-{year}",
+   "fallback": "09-07-2026",
+   "box": [
+    218.2,
+    845.5,
+    208.5,
+    37.8
+   ],
+   "font": "dancing",
+   "weight": "regular",
+   "size": 31.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#010101",
+   "rot": 0,
+   "erase_box": [
+    231,
+    847,
+    183,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "MWALIKO WA",
+   "box": [
+    841.0,
+    167.5,
+    260.5,
+    40.7
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 33.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#202432",
+   "rot": 0,
+   "erase_box": [
+    855,
+    173,
+    233,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_2",
+   "type": "text",
+   "role": "heading",
+   "text": "SEND-OFF",
+   "box": [
+    782.4,
+    202.4,
+    377.0,
+    80.6
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 67.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    813,
+    217,
+    316,
+    53
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_family",
+   "type": "text",
+   "role": "label",
+   "text": "FAMILIA YA",
+   "box": [
+    912.9,
+    316.8,
+    118.8,
+    21.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 18.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#23242d",
+   "rot": 0,
+   "erase_box": [
+    921,
+    320,
+    103,
+    16
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "BW. NA BI. HAMISI KITO",
+   "sample": true,
+   "box": [
+    775.0,
+    342.2,
+    393.9,
+    37.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 31.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2f333f",
+   "rot": 0,
+   "erase_box": [
+    794,
+    347,
+    356,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host_2",
+   "type": "text",
+   "role": "host",
+   "text": "WA KIBAHA - PWANI",
+   "sample": true,
+   "box": [
+    861.5,
+    372.5,
+    221.2,
+    25.1
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 20.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#23252f",
+   "rot": 0,
+   "erase_box": [
+    871,
+    376,
+    202,
+    19
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "WANAYOFURAHA KUKUALIKA/KUWAALIKA",
+   "box": [
+    801.5,
+    409.6,
+    340.3,
+    17.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 14.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    816,
+    412,
+    312,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    839.0,
+    427.6,
+    265.0,
+    34.3
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 28.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#242f3f",
+   "rot": 0,
+   "erase_box": [
+    837,
+    430,
+    269,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "KWENYE SHEREHE YA KUMUAGA BINTI YAO MPENDWA",
+   "box": [
+    770.5,
+    478.8,
+    405.9,
+    16.9
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 14.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2d2f36",
+   "rot": 0,
+   "erase_box": [
+    788,
+    480,
+    371,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_sendoff",
+   "type": "text",
+   "role": "label",
+   "text": "(SEND-OFF)",
+   "box": [
+    920.1,
+    499.4,
+    98.4,
+    18.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 15.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2d2f36",
+   "rot": 0,
+   "erase_box": [
+    927,
+    502,
+    85,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "honoree",
+   "type": "text",
+   "role": "honoree",
+   "text": "{honoree}",
+   "fallback": "Tunu Kito",
+   "upper": true,
+   "box": [
+    779.2,
+    525.1,
+    392.8,
+    60.6
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 50.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    836,
+    535,
+    279,
+    41
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "ITAKAYOFANYIKA {weekday}",
+   "fallback": "ITAKAYOFANYIKA ALHAMISI",
+   "upper": true,
+   "box": [
+    858.7,
+    612.3,
+    226.5,
+    18.0
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 15.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#282a32",
+   "rot": 0,
+   "erase_box": [
+    868,
+    614,
+    208,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date_2",
+   "type": "text",
+   "role": "date",
+   "text": "{day}.{mm}.{year}",
+   "fallback": "09.07.2026",
+   "box": [
+    873.3,
+    627.8,
+    198.2,
+    44.9
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 37.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    889,
+    637,
+    167,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue_2",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "DESTINY HALL - KIBAHA",
+   "upper": true,
+   "box": [
+    793.5,
+    697.3,
+    356.5,
+    21.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 18.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#282a33",
+   "rot": 0,
+   "erase_box": [
+    866,
+    700,
+    212,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_dress",
+   "type": "text",
+   "role": "label",
+   "text": "Dress Code:",
+   "box": [
+    904.6,
+    742.9,
+    134.5,
+    29.6
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 24.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    914,
+    741,
+    116,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress",
+   "type": "text",
+   "role": "dress",
+   "text": "(Baby Pink, Baby blue, Navy Blue, Black)",
+   "sample": true,
+   "box": [
+    848.5,
+    770.7,
+    253.7,
+    17.5
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 14.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#303139",
+   "rot": 0,
+   "erase_box": [
+    859,
+    773,
+    233,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    872,
+    790,
+    31,
+    25
+   ],
+   "fill": "auto",
+   "radius": 0.3,
+   "stroke": "#4c5a72",
+   "strokeW": 1.2
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    935,
+    790,
+    32,
+    25
+   ],
+   "fill": "auto",
+   "radius": 0.3,
+   "stroke": "#4c5a72",
+   "strokeW": 1.2
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    990,
+    790,
+    32,
+    25
+   ],
+   "fill": "auto",
+   "radius": 0.3,
+   "stroke": "#4c5a72",
+   "strokeW": 1.2
+  },
+  {
+   "id": "swatch1_4",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    1037,
+    790,
+    32,
+    25
+   ],
+   "fill": "auto",
+   "radius": 0.3,
+   "stroke": "#4c5a72",
+   "strokeW": 1.2
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "RSVP",
+   "box": [
+    934.4,
+    810.1,
+    72.2,
+    25.4
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 21.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7191c2",
+   "rot": 0,
+   "erase_box": [
+    944,
+    815,
+    53,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "KAMATI  07XX XXX XXX\nMZAZI  07XX XXX XXX",
+   "box": [
+    850.0,
+    837.7,
+    255.0,
+    47.6
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 22.2,
+   "align": "center",
+   "lh": 1.072,
+   "ls": 0,
+   "color": "#2b3137",
+   "rot": 0,
+   "erase_box": [
+    848,
+    839,
+    259,
+    46
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    572.8,
+    645.5,
+    152.5,
+    36.5
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 30.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#1c2746",
+   "rot": 0,
+   "erase_box": [
+    585,
+    648,
+    128,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    511,
+    681,
+    250,
+    250
+   ]
+  }
+ ],
+ "erase": []
+}

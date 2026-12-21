@@ -20,15 +20,16 @@
         <item name="android:layout_marginBottom">5.6dp</item>
     </style>
     <!-- h2: Playfair 600 (synthesized from 400 as on the website), -0.035em -->
-    <style name="Text.H2">
+    <style name="Base.Text.H2" parent="Text">
         <item name="android:fontFamily">@font/playfair_regular</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/emerald</item>
         <item name="android:textSize">32sp</item>
         <item name="android:letterSpacing">-0.035</item>
         <item name="android:lineSpacingMultiplier">0.94</item>
-        <item name="android:accessibilityHeading">true</item>
     </style>
+    <!-- Marked as a heading for screen readers in values-v28 (the attribute needs API 28). -->
+    <style name="Text.H2" parent="Base.Text.H2" />
     <style name="Text.H3">
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textSize">16sp</item>

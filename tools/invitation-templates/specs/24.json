@@ -1,0 +1,691 @@
+{
+ "id": "blush-gala",
+ "name": "Blush Gala",
+ "name_sw": "Usiku wa Waridi",
+ "category": "other",
+ "lang": "sw",
+ "order": 24,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    622,
+    752,
+    509,
+    848
+   ],
+   "fade": [
+    0.05,
+    0.03,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "{honoree_first}’s",
+   "fallback": "Nia’s",
+   "upper": true,
+   "box": [
+    234.0,
+    107.8,
+    636.0,
+    169.0
+   ],
+   "font": "playfair",
+   "weight": "regular",
+   "size": 140.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a141c",
+   "rot": 0,
+   "erase_box": [
+    374,
+    148,
+    356,
+    108
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_2",
+   "type": "text",
+   "role": "heading",
+   "text": "Ladies",
+   "box": [
+    131.4,
+    206.4,
+    595.8,
+    232.0
+   ],
+   "font": "allura",
+   "weight": "regular",
+   "size": 193.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#bd9350",
+   "rot": 0,
+   "erase_box": [
+    222,
+    216,
+    428,
+    194
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_3",
+   "type": "text",
+   "role": "heading",
+   "text": "GALA",
+   "box": [
+    609.5,
+    254.1,
+    415.3,
+    140.3
+   ],
+   "font": "playfair",
+   "weight": "regular",
+   "size": 116.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a141c",
+   "rot": 0,
+   "erase_box": [
+    665,
+    290,
+    305,
+    83
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "FAMILIA YA MUSA LEMA,",
+   "sample": true,
+   "box": [
+    200.0,
+    424.7,
+    736.7,
+    43.0
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 35.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#452f36",
+   "rot": 0,
+   "erase_box": [
+    353,
+    431,
+    431,
+    37
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "INA FURAHA KUKUALIKA / KUWAALIKA",
+   "box": [
+    246.0,
+    471.4,
+    660.2,
+    37.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 31.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.002,
+   "color": "#2b2022",
+   "rot": 0,
+   "erase_box": [
+    273,
+    476,
+    606,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mr. & Mrs. / Prof. / Hon. / Dr. / Eng. / Ms. / Rev",
+   "box": [
+    269.0,
+    504.6,
+    627.0,
+    37.1
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 30.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4d3f40",
+   "rot": 0,
+   "erase_box": [
+    293,
+    510,
+    577,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    240.0,
+    550.8,
+    656.4,
+    29.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 24.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2d1f1f",
+   "rot": 0,
+   "erase_box": [
+    452,
+    554,
+    232,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "KWENYE LADIES GALA YA BINTI YAO MPENDWA",
+   "box": [
+    180.1,
+    617.6,
+    812.2,
+    39.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 32.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2b2022",
+   "rot": 0,
+   "erase_box": [
+    214,
+    621,
+    745,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "honoree",
+   "type": "text",
+   "role": "honoree",
+   "text": "{honoree}",
+   "fallback": "Nia Amara Lema",
+   "box": [
+    120.0,
+    665.3,
+    872.5,
+    133.4
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 111.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#947341",
+   "rot": 0,
+   "erase_box": [
+    176,
+    674,
+    768,
+    99
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumapili",
+   "upper": true,
+   "box": [
+    253.8,
+    878.8,
+    145.6,
+    31.7
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 26.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#41302f",
+   "rot": 0,
+   "erase_box": [
+    264,
+    882,
+    125,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "09",
+   "box": [
+    211.8,
+    921.7,
+    229.4,
+    113.3
+   ],
+   "font": "baskerville",
+   "weight": "bold",
+   "size": 94.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#3c1117",
+   "rot": 0,
+   "erase_box": [
+    256,
+    923,
+    141,
+    104
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{mon}",
+   "fallback": "Aug",
+   "upper": true,
+   "box": [
+    250.0,
+    1033.3,
+    151.0,
+    57.6
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 48.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#35191c",
+   "rot": 0,
+   "erase_box": [
+    271,
+    1041,
+    109,
+    45
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    243.8,
+    1084.3,
+    167.3,
+    60.5
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 50.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#35191c",
+   "rot": 0,
+   "erase_box": [
+    266,
+    1093,
+    123,
+    46
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "UKUMBI",
+   "box": [
+    464,
+    906,
+    118,
+    32
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 21.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a2f1b",
+   "rot": 0,
+   "bg": "#dcbf87",
+   "bgA": 1,
+   "erase_box": [
+    463,
+    905,
+    120,
+    34
+   ],
+   "erase": "box",
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "Glonecy Hall\nMorogoro",
+   "upper": true,
+   "box": [
+    464.0,
+    955.4,
+    271.0,
+    86.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 29.2,
+   "align": "left",
+   "lh": 1.486,
+   "ls": 0,
+   "color": "#4a141c",
+   "rot": 0,
+   "erase_box": [
+    461,
+    964,
+    222,
+    71
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "11:00 PM",
+   "upper": true,
+   "box": [
+    467.0,
+    1048.6,
+    223.0,
+    35.2
+   ],
+   "font": "lato",
+   "weight": "italic",
+   "size": 29.3,
+   "align": "left",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#35191c",
+   "rot": 0,
+   "erase_box": [
+    464,
+    1051,
+    130,
+    32
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "Gala Colors",
+   "box": [
+    407.7,
+    1223.4,
+    137.5,
+    27.1
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 22.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#4a141c",
+   "rot": 0,
+   "erase_box": [
+    416,
+    1225,
+    121,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    408,
+    1267,
+    145,
+    133
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "label_color",
+   "type": "text",
+   "role": "label",
+   "text": "Dusty Rose",
+   "sample": true,
+   "box": [
+    407.0,
+    1400.0,
+    140.3,
+    38.4
+   ],
+   "font": "hurricane",
+   "weight": "regular",
+   "size": 32.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#a05a64",
+   "rot": 0,
+   "erase_box": [
+    420,
+    1401,
+    118,
+    46
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "MAWASILIANO",
+   "box": [
+    389.0,
+    1455.0,
+    200.3,
+    28.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 24.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2b2022",
+   "rot": 0,
+   "erase_box": [
+    398,
+    1455,
+    182,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "07XX XXX XXX",
+   "box": [
+    305.9,
+    1486.5,
+    384.1,
+    40.2
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 33.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2b1b16",
+   "rot": 0,
+   "erase_box": [
+    383,
+    1489,
+    230,
+    37
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    91.0,
+    43.2,
+    217.0,
+    57.6
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 48.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#1c0c0b",
+   "rot": 0,
+   "erase_box": [
+    112,
+    54,
+    175,
+    39
+   ],
+   "erase_opts": {
+    "threshold": 26.0,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    56,
+    1173,
+    213,
+    213
+   ]
+  }
+ ],
+ "erase": [
+  {
+   "mode": "text",
+   "box": [
+    585,
+    582,
+    55,
+    6
+   ],
+   "threshold": 30
+  }
+ ]
+}

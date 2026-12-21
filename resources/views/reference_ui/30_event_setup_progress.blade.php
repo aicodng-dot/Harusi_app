@@ -134,7 +134,7 @@
                             </span>
                             @if ($step['key'] === 'invitations')
                                 {{-- Working Flow 14: invitations start with the card design. --}}
-                                <a class="sp-step-card" href="{{ route('customer.events.template', ['event' => $event->id]) }}" data-sp-template>
+                                <a class="sp-step-card" href="{{ route('customer.events.card', ['event' => $event->id]) }}" data-sp-template>
                             @elseif ($step['key'] === 'rsvp')
                                 <a class="sp-step-card" href="{{ route('customer.events.rsvp', ['event' => $event->id]) }}" data-sp-rsvp>
                             @else

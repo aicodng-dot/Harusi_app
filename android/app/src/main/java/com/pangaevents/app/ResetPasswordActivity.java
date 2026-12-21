@@ -2,6 +2,7 @@ package com.pangaevents.app;
 
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -125,7 +126,9 @@ public class ResetPasswordActivity extends BaseActivity {
             label.setText(R.string.reset_request_new);
             findViewById(R.id.submit_arrow).setVisibility(View.VISIBLE);
         }
-        heading.setAccessibilityHeading(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            heading.setAccessibilityHeading(true);
+        }
     }
 
     private void attempt() {
@@ -208,7 +211,8 @@ public class ResetPasswordActivity extends BaseActivity {
     }
 
     @Override
-    public void onBackPressed() {
+    protected boolean onBack() {
         backToLogin(null);
+        return true;
     }
 }

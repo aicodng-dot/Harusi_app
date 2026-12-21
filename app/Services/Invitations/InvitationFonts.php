@@ -25,6 +25,7 @@ class InvitationFonts
         'prata' => ['label' => 'Prata', 'kind' => 'serif', 'regular' => 'Prata-400', 'bold' => 'Prata-400', 'italic' => 'Prata-400'],
         'dmserif' => ['label' => 'DM Serif Display', 'kind' => 'serif', 'regular' => 'DMSerifDisplay-400', 'bold' => 'DMSerifDisplay-400', 'italic' => 'DMSerifDisplay-400i'],
         'bodoni' => ['label' => 'Bodoni Moda', 'kind' => 'serif', 'regular' => 'BodoniModa-400', 'bold' => 'BodoniModa-600', 'italic' => 'BodoniModa-400'],
+        'abril' => ['label' => 'Abril Fatface', 'kind' => 'serif', 'regular' => 'AbrilFatface-400', 'bold' => 'AbrilFatface-400', 'italic' => 'AbrilFatface-400'],
         'greatvibes' => ['label' => 'Great Vibes', 'kind' => 'script', 'regular' => 'GreatVibes-400', 'bold' => 'GreatVibes-400', 'italic' => 'GreatVibes-400'],
         'parisienne' => ['label' => 'Parisienne', 'kind' => 'script', 'regular' => 'Parisienne-400', 'bold' => 'Parisienne-400', 'italic' => 'Parisienne-400'],
         'allura' => ['label' => 'Allura', 'kind' => 'script', 'regular' => 'Allura-400', 'bold' => 'Allura-400', 'italic' => 'Allura-400'],
@@ -33,12 +34,17 @@ class InvitationFonts
         'pinyon' => ['label' => 'Pinyon Script', 'kind' => 'script', 'regular' => 'PinyonScript-400', 'bold' => 'PinyonScript-400', 'italic' => 'PinyonScript-400'],
         'italianno' => ['label' => 'Italianno', 'kind' => 'script', 'regular' => 'Italianno-400', 'bold' => 'Italianno-400', 'italic' => 'Italianno-400'],
         'sacramento' => ['label' => 'Sacramento', 'kind' => 'script', 'regular' => 'Sacramento-400', 'bold' => 'Sacramento-400', 'italic' => 'Sacramento-400'],
+        'hurricane' => ['label' => 'Hurricane', 'kind' => 'script', 'regular' => 'Hurricane-400', 'bold' => 'Hurricane-400', 'italic' => 'Hurricane-400'],
+        'msmadi' => ['label' => 'Ms Madi', 'kind' => 'script', 'regular' => 'MsMadi-400', 'bold' => 'MsMadi-400', 'italic' => 'MsMadi-400'],
+        'allison' => ['label' => 'Allison', 'kind' => 'script', 'regular' => 'Allison-400', 'bold' => 'Allison-400', 'italic' => 'Allison-400'],
+        'dehaviland' => ['label' => 'Mr De Haviland', 'kind' => 'script', 'regular' => 'MrDeHaviland-400', 'bold' => 'MrDeHaviland-400', 'italic' => 'MrDeHaviland-400'],
+        'delafield' => ['label' => 'Mrs Saint Delafield', 'kind' => 'script', 'regular' => 'MrsSaintDelafield-400', 'bold' => 'MrsSaintDelafield-400', 'italic' => 'MrsSaintDelafield-400'],
         'montserrat' => ['label' => 'Montserrat', 'kind' => 'sans', 'regular' => 'Montserrat-400', 'bold' => 'Montserrat-600', 'italic' => 'Montserrat-500'],
         'josefin' => ['label' => 'Josefin Sans', 'kind' => 'sans', 'regular' => 'JosefinSans-400', 'bold' => 'JosefinSans-600', 'italic' => 'JosefinSans-400'],
         'poppins' => ['label' => 'Poppins', 'kind' => 'sans', 'regular' => 'Poppins-400', 'bold' => 'Poppins-600', 'italic' => 'Poppins-500'],
         'raleway' => ['label' => 'Raleway', 'kind' => 'sans', 'regular' => 'Raleway-400', 'bold' => 'Raleway-600', 'italic' => 'Raleway-400'],
         'jost' => ['label' => 'Jost', 'kind' => 'sans', 'regular' => 'Jost-400', 'bold' => 'Jost-500', 'italic' => 'Jost-400'],
-        'lato' => ['label' => 'Lato', 'kind' => 'sans', 'regular' => 'Lato-400', 'bold' => 'Lato-700', 'italic' => 'Lato-400'],
+        'lato' => ['label' => 'Lato', 'kind' => 'sans', 'regular' => 'Lato-400', 'bold' => 'Lato-700', 'italic' => 'Lato-400i'],
     ];
 
     public static function isValid(mixed $key): bool

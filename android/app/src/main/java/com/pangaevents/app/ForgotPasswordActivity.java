@@ -105,7 +105,8 @@ public class ForgotPasswordActivity extends BaseActivity {
     }
 
     @Override
-    public void onBackPressed() {
+    protected boolean onBack() {
         backToLogin();
+        return true;
     }
 }

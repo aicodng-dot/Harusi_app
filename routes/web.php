@@ -11,6 +11,7 @@ use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerEventCreateController;
 use App\Http\Controllers\CustomerEventDashboardController;
+use App\Http\Controllers\CustomerCardController;
 use App\Http\Controllers\CustomerEventManageController;
 use App\Http\Controllers\CustomerEventSetupController;
 use App\Http\Controllers\CustomerGuestController;
@@ -78,6 +79,20 @@ Route::get('/customer/events/{event}/template', [CustomerInvitationTemplateContr
     ->whereNumber('event')->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->name('customer.events.template');
 Route::post('/customer/events/{event}/template', [CustomerInvitationTemplateController::class, 'store'])
     ->whereNumber('event')->middleware(['auth', 'role:'.User::ROLE_CUSTOMER, 'throttle:30,1'])->name('customer.events.template.store');
+
+// Workflow 04 Invitation Card workspace: the 27 designs, direct on-card editing, draft autosave and Save.
+// Each limit has its own name: unnamed limits share one counter, so autosaves would use up Save's.
+Route::prefix('/customer/events/{event}/card')->whereNumber('event')->name('customer.events.card')
+    ->middleware(['auth', 'role:'.User::ROLE_CUSTOMER])->group(function () {
+        Route::get('/', [CustomerCardController::class, 'show'])->name('');
+        Route::get('/designs', [CustomerCardController::class, 'designs'])->name('.designs');
+        Route::get('/state', [CustomerCardController::class, 'state'])->name('.state');
+        Route::put('/draft', [CustomerCardController::class, 'draft'])->middleware('throttle:120,1,card-draft')->name('.draft');
+        Route::delete('/draft', [CustomerCardController::class, 'discard'])->middleware('throttle:30,1,card-discard')->name('.discard');
+        Route::post('/', [CustomerCardController::class, 'save'])->middleware('throttle:30,1,card-save')->name('.save');
+        Route::post('/photos', [CustomerCardController::class, 'photo'])->middleware('throttle:30,1,card-photo')->name('.photo');
+        Route::post('/artwork', [CustomerCardController::class, 'artwork'])->middleware('throttle:10,1,card-artwork')->name('.artwork');
+    });
 
 // Invitation workflow: editor -> recipients -> per-guest preview -> exports / WhatsApp -> status.
 Route::prefix('/customer/events/{event}/invitation')->whereNumber('event')->name('customer.events.invitation')

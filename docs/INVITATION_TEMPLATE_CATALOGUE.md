@@ -2,6 +2,15 @@
 
 Audit date: 2026-10-11. **Verified invitation-template count in inspected repository: 0.** This counts reusable visual invitation designs, not QR output, import spreadsheets, or WhatsApp message templates.
 
+## REPLACED — Workflow 04: the 27 supplied designs (2026-12-21, uncommitted)
+
+The "100 original templates" target below is **replaced**. The customer now chooses from the **27 supplied sample designs** (`template-Sample-Cards/Sample_Card_1–30`; numbers 13, 17 and 23 were not supplied). Each one is rebuilt as an editable card at its original pixel size, from 627×943 (Pampas Roses) to 2400×3360 (Sage Heirloom). The printed wording is replaced by editable text, and the original photographs and artwork are kept as images. Every design has one protected guest QR, a guest-name line and a pass label.
+
+- Definitions: `resources/invitation-templates/<id>.json`. Assets: `public/assets/invitation/templates/<id>/`. Authoring tools: `tools/invitation-templates/`.
+- Editing on the website (`resources/js/card_editor.js`) and in the Android app (`CardActivity`) uses one shared document format and API. See the [API contract](API_CONTRACT.md#implemented--workflow-04-invitation-card-2026-12-21-uncommitted).
+- Acceptance (open → replace names → replace a photo → drag a wording → change a colour → Save → next step) was run on all 27 on both platforms. The per-design results and known limits are in [PROJECT_STATUS](PROJECT_STATUS.md).
+- The earlier stages below (five, twenty, one hundred) are kept as history. No original 100-template catalogue will be produced unless that is asked for again.
+
 ## CURRENT
 
 No visual invitation-template library, version model, structured template assets, or invitation editor was found in the inspected `app`, `database`, `resources`, and `routes` trees. [QR image service](../app/Services/GuestQrImageService.php), [Excel template export](../app/Services/ExcelExportService.php), and [notification text templates](../config/notification_templates.php) serve different functions and must not inflate the catalogue count.

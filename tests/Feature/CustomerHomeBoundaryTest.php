@@ -203,7 +203,15 @@ class CustomerHomeBoundaryTest extends TestCase
             $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
             $this->assertNotContains('web', $route->gatherMiddleware());
         }
-        $this->assertCount(203, Route::getRoutes());
+        // Workflow 04 adds 8 Android Invitation Card API routes and 8 website card routes (checked in CustomerWorkspaceCreationTest).
+        foreach (['templates' => 'read', 'show' => 'read', 'draft' => 'write', 'discard' => 'write', 'save' => 'write', 'photo' => 'write', 'artwork' => 'write', 'image' => 'read'] as $name => $ability) {
+            $route = Route::getRoutes()->getByName('api.v1.customer.events.card.'.$name);
+            $this->assertNotNull($route, $name);
+            $this->assertContains('customer.token:customer:'.$ability, $route->gatherMiddleware());
+            $this->assertNotContains('web', $route->gatherMiddleware());
+            $this->assertSame('[0-9]+', $route->wheres['event'], $name);
+        }
+        $this->assertCount(219, Route::getRoutes());
         $before = $this->snapshot(DB::connection());
 
         $this->get('/customer')->assertRedirect(route('login'));

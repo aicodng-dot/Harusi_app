@@ -221,7 +221,7 @@ class InvitationArrangementTest extends TestCase
     public function test_editor_offers_the_arrangement_tools_and_saves_them(): void
     {
         $f = $this->invitationFixture();
-        $page = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['event' => 101]));
+        $page = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]));
         $page->assertOk()->assertSee('Mpangilio wa Vipengele')->assertSee('Hamisha vipengele kwenye kadi')->assertSee('Vipande vya mapambo');
         $labels = array_column($page->viewData('elements'), 'label', 'key');
         $this->assertSame('Majina', $labels['names']);
@@ -232,7 +232,7 @@ class InvitationArrangementTest extends TestCase
             'template' => 'photo_elegant', 'layout' => ['blocks' => ['names' => ['dy' => 30, 'size' => 1.2]], 'photo' => ['dx' => 10]],
             'decor' => ['items' => ['0' => ['hidden' => true]]], 'photo' => ['shape' => 'oval', 'border' => 'line'],
         ]])->assertOk();
-        $photoPage = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['event' => 101]));
+        $photoPage = $this->actingAs($f['owner'])->get(route('customer.events.invitation', ['legacy' => 1, 'event' => 101]));
         $photoPage->assertSee('Umbo la fremu ya picha')->assertSee('Kipanga picha')->assertSee('Yai');
         $doc = $photoPage->viewData('design')['doc'];
         $this->assertSame(['dy' => 30.0, 'size' => 1.2], $doc['layout']['blocks']['names']);

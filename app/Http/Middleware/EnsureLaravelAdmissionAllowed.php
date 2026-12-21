@@ -47,8 +47,17 @@ class EnsureLaravelAdmissionAllowed
         }
 
         $selectedEventId = $request->session()->get('selected_event_id');
-        $selectedEvent = $selectedEventId ? Event::query()->find($selectedEventId) : null;
+        if ($selectedEventId === null) {
+            return Event::defaultEvent();
+        }
 
-        return $selectedEvent ?: Event::defaultEvent();
+        // A malformed selection (array, boolean, zero, text) names no Event: the admission controller refuses it
+        // with 403 inside its transaction, so nothing is looked up or locked here.
+        if (! (is_int($selectedEventId) || is_string($selectedEventId))
+            || filter_var($selectedEventId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            return null;
+        }
+
+        return Event::query()->find((int) $selectedEventId) ?: Event::defaultEvent();
     }
 }

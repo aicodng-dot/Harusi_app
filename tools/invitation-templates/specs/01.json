@@ -1,0 +1,459 @@
+{
+ "id": "silver-moments",
+ "name": "Silver Moments",
+ "name_sw": "Kumbukumbu za Fedha",
+ "category": "wedding",
+ "lang": "en",
+ "order": 1,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    130,
+    428,
+    284,
+    393
+   ],
+   "gray": true
+  },
+  {
+   "id": "photo1_2",
+   "type": "photo",
+   "box": [
+    427,
+    428,
+    284,
+    393
+   ],
+   "gray": true
+  },
+  {
+   "id": "photo1_3",
+   "type": "photo",
+   "box": [
+    723,
+    428,
+    286,
+    393
+   ],
+   "gray": true
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "SAVE THE",
+   "box": [
+    140.0,
+    101.6,
+    855.8,
+    178.2
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 148.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#85581f",
+   "rot": 0,
+   "erase_box": [
+    223,
+    131,
+    690,
+    119
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "subheading",
+   "type": "text",
+   "role": "subheading",
+   "text": "date",
+   "box": [
+    273.7,
+    184.3,
+    541.1,
+    320.6
+   ],
+   "font": "delafield",
+   "weight": "regular",
+   "size": 267.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0c0c0c",
+   "rot": 0,
+   "erase_box": [
+    396,
+    178,
+    350,
+    248
+   ],
+   "erase_opts": {
+    "threshold": 60,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{day}.{mm}.{year}",
+   "fallback": "10.08.2025",
+   "box": [
+    273.6,
+    839.7,
+    586.6,
+    113.8
+   ],
+   "font": "marcellus",
+   "weight": "regular",
+   "size": 94.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7a541d",
+   "rot": 0,
+   "erase_box": [
+    318,
+    851,
+    498,
+    100
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "names",
+   "type": "text",
+   "role": "names",
+   "text": "{bride} & {groom}",
+   "fallback": "Imani Kasele & Theo Mando",
+   "box": [
+    131.5,
+    1003.1,
+    873.5,
+    73.1
+   ],
+   "font": "playfair",
+   "weight": "regular",
+   "size": 60.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#8a5a21",
+   "rot": 0,
+   "erase_box": [
+    178,
+    1014,
+    781,
+    55
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_place",
+   "type": "text",
+   "role": "label",
+   "text": "The Place & Time",
+   "box": [
+    209.8,
+    1112.7,
+    278.9,
+    41.2
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 34.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#766346",
+   "rot": 0,
+   "erase_box": [
+    224,
+    1115,
+    251,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_dress",
+   "type": "text",
+   "role": "label",
+   "text": "Dress Code",
+   "box": [
+    685.5,
+    1111.2,
+    203.0,
+    44.4
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 37.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#7a664a",
+   "rot": 0,
+   "erase_box": [
+    701,
+    1115,
+    172,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "TPDF Lugalo Golf Course,\nKawe, Dar es Salaam.",
+   "box": [
+    134.0,
+    1167.4,
+    429.7,
+    72.0
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 30.6,
+   "align": "center",
+   "lh": 1.177,
+   "ls": 0,
+   "color": "#887e6a",
+   "rot": 0,
+   "erase_box": [
+    184,
+    1170,
+    330,
+    70
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock} EAT",
+   "fallback": "6:00 PM EAT",
+   "box": [
+    257.2,
+    1246.9,
+    186.8,
+    30.7
+   ],
+   "font": "marcellus",
+   "weight": "regular",
+   "size": 25.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#897d68",
+   "rot": 0,
+   "erase_box": [
+    267,
+    1244,
+    167,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress",
+   "type": "text",
+   "role": "dress",
+   "text": "Dresses and\nShirts",
+   "sample": true,
+   "box": [
+    584.2,
+    1176.1,
+    187.4,
+    58.4
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 33.5,
+   "align": "center",
+   "lh": 0.872,
+   "ls": 0,
+   "color": "#887c67",
+   "rot": 0,
+   "erase_box": [
+    598,
+    1174,
+    160,
+    60
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    816,
+    1182,
+    51,
+    51
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    875,
+    1182,
+    51,
+    51
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch1_3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    933,
+    1182,
+    51,
+    51
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "quote",
+   "type": "text",
+   "role": "quote",
+   "text": "\"We are so happy to invite you to share the joy and happiness of\nour wedding day.\"",
+   "box": [
+    131.0,
+    1332.5,
+    887.0,
+    60.2
+   ],
+   "font": "cormorant",
+   "weight": "italic",
+   "size": 35.6,
+   "align": "center",
+   "lh": 0.846,
+   "ls": 0,
+   "color": "#897f6a",
+   "rot": 0,
+   "erase_box": [
+    167,
+    1330,
+    819,
+    72
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "Contacts: {phone}",
+   "fallback": "Contacts: +255 XXX XXX XXX · Event host\n+255 XXX XXX XXX · Reception team",
+   "box": [
+    314.9,
+    1420.3,
+    508.0,
+    51.9
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 26.2,
+   "align": "center",
+   "lh": 0.99,
+   "ls": 0,
+   "color": "#726146",
+   "rot": 0,
+   "erase_box": [
+    335,
+    1421,
+    467,
+    58
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "box": [
+    120,
+    1520,
+    740,
+    54
+   ],
+   "font": "playfair",
+   "weight": "regular",
+   "size": 36,
+   "align": "center",
+   "upper": false,
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#85581f",
+   "erase": "none"
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "box": [
+    868,
+    1566,
+    170,
+    28
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 24,
+   "align": "center",
+   "upper": true,
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#3a3a3a",
+   "erase": "none"
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    878,
+    1414,
+    150,
+    150
+   ],
+   "erase": "none"
+  }
+ ],
+ "erase": []
+}

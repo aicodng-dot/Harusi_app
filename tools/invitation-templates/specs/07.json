@@ -1,0 +1,481 @@
+{
+ "id": "copper-leaves",
+ "name": "Copper Leaves",
+ "name_sw": "Majani ya Shaba",
+ "category": "wedding",
+ "lang": "en",
+ "order": 7,
+ "elements": [
+  {
+   "id": "label_family",
+   "type": "text",
+   "role": "label",
+   "text": "THE FAMILY OF",
+   "box": [
+    148.6,
+    182.9,
+    185.9,
+    19.4
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 16.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.256,
+   "color": "#86765e",
+   "rot": 0,
+   "erase_box": [
+    156,
+    186,
+    171,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "MR. & MRS. ELIA MANDO",
+   "sample": true,
+   "box": [
+    78.4,
+    198.5,
+    320.5,
+    29.9
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 24.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#937d61",
+   "rot": 0,
+   "erase_box": [
+    90,
+    202,
+    297,
+    24
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "CORDIALLY REQUEST THE HONOUR\nOF YOUR PRESENCE\nAT THE WEDDING CEREMONY\nOF THEIR SON,",
+   "box": [
+    36.8,
+    255.3,
+    423.3,
+    80.0
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.075,
+   "ls": 0.138,
+   "color": "#9d937b",
+   "rot": 0,
+   "erase_box": [
+    55,
+    258,
+    387,
+    78
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Tulia Mando",
+   "box": [
+    20.0,
+    352.8,
+    461.0,
+    99.0
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 82.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#8f7452",
+   "rot": 0,
+   "erase_box": [
+    47,
+    356,
+    412,
+    75
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "TO",
+   "box": [
+    237.1,
+    424.3,
+    42.9,
+    21.5
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 17.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#8d775b",
+   "rot": 0,
+   "erase_box": [
+    245,
+    428,
+    27,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Joel Kimaro",
+   "box": [
+    30.0,
+    443.1,
+    467.4,
+    69.1
+   ],
+   "font": "alexbrush",
+   "weight": "regular",
+   "size": 57.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#8d7558",
+   "rot": 0,
+   "erase_box": [
+    126,
+    443,
+    279,
+    57
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "role": "note",
+   "text": "YOUR PRESENCE WILL BE GREATLY\nAPPRECIATED AS WE CELEBRATE\nTHIS JOYOUS OCCASION TOGETHER.",
+   "box": [
+    45.8,
+    524.2,
+    443.5,
+    60.5
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.085,
+   "ls": 0.147,
+   "color": "#9c937c",
+   "rot": 0,
+   "erase_box": [
+    65,
+    527,
+    405,
+    56
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "April",
+   "upper": true,
+   "box": [
+    544.4,
+    698.9,
+    67.2,
+    18.4
+   ],
+   "font": "baskerville",
+   "weight": "regular",
+   "size": 15.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#908566",
+   "rot": 0,
+   "erase_box": [
+    551,
+    700,
+    54,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{wd_d}",
+   "fallback": "Sat",
+   "upper": true,
+   "box": [
+    624.5,
+    684.1,
+    48.0,
+    17.9
+   ],
+   "font": "baskerville",
+   "weight": "regular",
+   "size": 14.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#938a69",
+   "rot": 0,
+   "erase_box": [
+    631,
+    684,
+    35,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "18",
+   "box": [
+    615.8,
+    695.2,
+    66.4,
+    38.9
+   ],
+   "font": "baskerville",
+   "weight": "regular",
+   "size": 32.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#887344",
+   "rot": 0,
+   "erase_box": [
+    629,
+    698,
+    40,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    679.5,
+    699.0,
+    54.1,
+    18.1
+   ],
+   "font": "baskerville",
+   "weight": "regular",
+   "size": 15.1,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#9b927c",
+   "rot": 0,
+   "erase_box": [
+    686,
+    700,
+    41,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "WEDDING TO BE HELD AT",
+   "box": [
+    478.0,
+    833.8,
+    308.1,
+    22.3
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.145,
+   "color": "#9d927b",
+   "rot": 0,
+   "erase_box": [
+    491,
+    838,
+    282,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "St. Peter's\nCatholic Church",
+   "upper": true,
+   "box": [
+    482.0,
+    855.1,
+    308.0,
+    40.7
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.095,
+   "ls": 0.123,
+   "color": "#9a9179",
+   "rot": 0,
+   "erase_box": [
+    531,
+    858,
+    210,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "reception",
+   "type": "text",
+   "role": "reception",
+   "text": "A RECEPTION WILL FOLLOW\nTHEREAFTER\nAT SERENA HOTEL\nAT 6:00 PM.",
+   "sample": true,
+   "box": [
+    468.5,
+    1000.1,
+    342.1,
+    81.8
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 18.6,
+   "align": "center",
+   "lh": 1.1,
+   "ls": 0.152,
+   "color": "#9d937c",
+   "rot": 0,
+   "erase_box": [
+    483,
+    1003,
+    313,
+    77
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "box": [
+    10,
+    862,
+    224,
+    30
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 20,
+   "align": "center",
+   "upper": true,
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#8a6b45",
+   "erase": "none"
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "box": [
+    10,
+    894,
+    224,
+    26
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 17,
+   "align": "center",
+   "upper": true,
+   "lh": 1.2,
+   "ls": 0.15,
+   "color": "#8a6b45",
+   "erase": "none"
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    7,
+    926,
+    231,
+    231
+   ]
+  }
+ ],
+ "erase": []
+}

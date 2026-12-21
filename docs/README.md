@@ -43,7 +43,7 @@ READ → INSPECT → PLAN → IMPLEMENT → TEST → VERIFY → DOCUMENT. Work o
 
 ## Approved PangaEvents reference UI
 
-The 2026-10-30 additive 39-screen adoption preserves the existing migration. [Implementation/measurements](REFERENCE_UI_IMPLEMENTATION.md), [screen matrix](REFERENCE_UI_SCREEN_MATRIX.md), [component matrix](REFERENCE_UI_COMPONENT_MATRIX.md), [visual QA](REFERENCE_UI_VISUAL_QA.md). All 39 references inspected; approved UI completion 0/39.
+The 2026-10-30 additive 39-screen adoption preserves the existing migration. [Implementation/measurements](REFERENCE_UI_IMPLEMENTATION.md), [screen matrix](REFERENCE_UI_SCREEN_MATRIX.md), [component matrix](REFERENCE_UI_COMPONENT_MATRIX.md), [visual QA](REFERENCE_UI_VISUAL_QA.md). All 39 references inspected; approved UI completion 0/39. Since then, Workflows 01–04 replaced 18 customer screens of that plan (landing and accounts, events, guests, invitation card) and the 100-template target was replaced by the 27 supplied designs. See [reference UI](REFERENCE_UI_IMPLEMENTATION.md) and the [template catalogue](INVITATION_TEMPLATE_CATALOGUE.md).
 
 Historical P4-044 completed the read-only [issuance design](LEGACY_GUEST_ISSUANCE_DESIGN.md). P4-045 now supplies the bounded [implemented contract](LEGACY_GUEST_ISSUANCE.md), with **2,288 tests / 44,727 assertions**; families 3/4 remain OPEN. The original 39-screen simple UI and all customer/real-data/deployment prerequisites retain their owning phases.
 

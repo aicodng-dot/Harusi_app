@@ -52,6 +52,32 @@ Root portable-backups is now excluded from ordinary Git discovery; no indexed pa
 
 The recovery --apply writer now refuses outside exact effective local/testing environments. Do not change an environment label as a deployment/provisioning shortcut; labels do not identify a database or validate owner/restore readiness. Existing account cleanup and real recovery require separate reviewed procedures. No hosted database was changed. [Scope](RECOVERY_SCRIPT_SAFETY.md).
 
+## Workflows 01–04 and scanner release — 2026-12-21
+
+PLANNED. None of these steps has been run on production. Workflows 01–03 are committed locally (`d11e4eb`, `b492e85`, not pushed). Workflow 04 and the scanner fix are not committed. Follow the [fix-list release](#fix-list-release--2026-11-29) steps 1–11, with these differences:
+
+1. **Backup and restore proof** as in step 1. A rehearsal of the backup, the restore and these migrations on a copy is recorded in [PROJECT_STATUS](PROJECT_STATUS.md).
+2. **Database:** `php artisan migrate --force` runs two additive migrations:
+   - `2026_12_01_000000_add_landing_preferences_to_users` (Workflow 01: three nullable `users` columns: the design chosen on the landing page, the account's uploaded artwork path, and when the terms were accepted);
+   - `2026_12_06_000000_create_invitation_design_drafts_table` (Workflow 04: one autosaved draft per event, cascade-deleted with the event).
+
+   Existing saved designs, guest cards and QR credentials are not changed. Rollback: `php artisan migrate:rollback --step=2`. It drops only the drafts table and those three columns; unsaved drafts, landing choices and terms-acceptance times are lost.
+3. **Files shipped with the code** (public, no secrets):
+   - `public/assets/invitation/templates/<id>/` for the 27 supplied designs (background, photos, `thumb.webp`, `preview.webp`; about 12 MB);
+   - `public/assets/invitation/fonts/` (about 8 MB of open-licence card fonts);
+   - `resources/invitation-templates/*.json`.
+
+   If the gallery pictures need rebuilding: `php artisan invitation:render-templates --gallery`.
+4. **Environment:** the Workflow 01 settings in `.env.example` (`PANGAEVENTS_SUPPORT_EMAIL`, the legal details for the legal pages). `DEVICE_API_ALLOW_LOCAL_HTTP` stays `false` in production; it is honoured only with `APP_ENV=local`.
+5. **PHP:** `upload_max_filesize`/`post_max_size` ≥ 12M also covers card photos and own artwork. GD needs WEBP for the gallery pictures.
+6. **Android app:** build the release with `-PpangaeventsUrl=https://<real domain>/` and the owner's release signing key (not in the repository). Publish `/.well-known/assetlinks.json` for that key if password-reset links should open in the app.
+7. **Smoke test, in addition to step 10:**
+   - On the website, open an event → Invitation Card → pick a design → change the names, a photo and a colour → Save Invitation → follow the suggested next step.
+   - In the Android app, open the same event and check the saved card appears.
+   - Change it in the app, save, and check the website shows the change.
+   - At a test gate, do one manual admission (search by code) for an active event, then archive a test event and check manual admission is refused.
+8. **Rollback** as in step 11, with `--step=2` for these migrations.
+
 ## Fix list release — 2026-11-29
 
 PLANNED — none of these steps has been run on production. They are written for this release (four-step invitation flow, own-design upload, support phone, pass summaries).

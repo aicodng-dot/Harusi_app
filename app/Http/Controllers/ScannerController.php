@@ -141,13 +141,30 @@ class ScannerController extends Controller
         $quantity = (int) $validated['entries_to_admit'];
         $search = trim((string) ($validated['search'] ?? ''));
 
-        $result = DB::transaction(function () use ($request, $validated, $quantity, $locks) {
-            $locks->assertLaravelAdmissionAllowed($this->scannerEvent($request), true);
+        $scannerId = $request->user()->getAuthIdentifier();
+        $assignedEventId = $request->user()->event_id === null ? null : (int) $request->user()->event_id;
+        $eventId = $assignedEventId
+            ?? $request->session()->get('selected_event_id')
+            ?? Event::defaultEvent()->getKey();
+
+        $result = DB::transaction(function () use ($request, $validated, $quantity, $locks, $scannerId, $assignedEventId, $eventId) {
+            // Same authority as QR admission (admit()): the explicit Event must exist and be active now, the
+            // scanner must still hold the same assignment, and a missing Event never means the default Event.
+            abort_unless((is_int($eventId) || is_string($eventId))
+                && filter_var($eventId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false, 403);
+            $event = Event::query()->useWritePdo()->whereKey($eventId)->lockForUpdate()->first();
+            abort_unless($event && $event->status === Event::STATUS_ACTIVE, 403);
+
+            $scanner = User::query()->useWritePdo()->whereKey($scannerId)->lockForUpdate()->first();
+            abort_unless($scanner && $scanner->canAuthenticate() && $scanner->role === User::ROLE_SCANNER
+                && ($scanner->event_id === null ? null : (int) $scanner->event_id) === $assignedEventId, 403);
+
+            $locks->assertLaravelAdmissionAllowed($event, true);
 
             $guest = Guest::query()
                 ->with('qrCode')
                 ->whereKey((int) $validated['guest_id'])
-                ->where('event_id', $this->scannerEvent($request)->id)
+                ->where('event_id', $event->id)
                 ->lockForUpdate()
                 ->first();
 

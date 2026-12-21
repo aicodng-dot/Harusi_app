@@ -1,0 +1,566 @@
+{
+ "id": "apricot-vows",
+ "name": "Apricot Vows",
+ "category": "wedding",
+ "lang": "sw",
+ "order": 3,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    80,
+    41,
+    535,
+    740
+   ],
+   "fade": [
+    0,
+    0,
+    0,
+    0.2
+   ],
+   "erase": "fill:#ffffff"
+  },
+  {
+   "id": "names_title",
+   "type": "text",
+   "role": "names",
+   "text": "{bride_first} Weds {groom_first}",
+   "fallback": "Malaika Weds Kito",
+   "box": [
+    100,
+    52,
+    495,
+    120
+   ],
+   "font": "hurricane",
+   "size": 104,
+   "color": "#fff1df"
+  },
+  {
+   "id": "venue_left",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "MWIGO EMPIRE - TABATA BIMA",
+   "upper": true,
+   "box": [
+    110,
+    783,
+    475,
+    22
+   ],
+   "font": "baskerville",
+   "weight": "bold",
+   "size": 17,
+   "color": "#6a2436"
+  },
+  {
+   "id": "date_left",
+   "type": "text",
+   "role": "date",
+   "text": "{day}-{mm}-{year}",
+   "fallback": "29-11-2025",
+   "box": [
+    170,
+    808,
+    356,
+    40
+   ],
+   "font": "greatvibes",
+   "size": 42,
+   "color": "#1f1b1a"
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "Mwaliko wa Harusi",
+   "box": [
+    770,
+    126,
+    320,
+    76
+   ],
+   "font": "hurricane",
+   "size": 66,
+   "color": "#5d1d2d"
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "Familia ya Bw. Enzi Kasele wa Mbezi Beach\nDar Es Salaam,",
+   "sample": true,
+   "box": [
+    752,
+    197,
+    370,
+    42
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 16.5,
+   "lh": 1.22,
+   "color": "#4b2c30"
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "inafuraha kukualika / kuwaalika",
+   "box": [
+    790,
+    237,
+    300,
+    20
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 16,
+   "color": "#6f3445"
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mhe./Prof./Eng./Dr./Fr./Adv./Bw.&Bi./Bw./Bibi",
+   "box": [
+    790,
+    262,
+    300,
+    20
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 14.5,
+   "color": "#6e4a57"
+  },
+  {
+   "id": "guest",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    790,
+    290,
+    300,
+    26
+   ],
+   "erase_box": [
+    820,
+    290,
+    246,
+    24
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 23,
+   "color": "#2a2020"
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "kwenye harusi ya vijana wao wapendwa",
+   "box": [
+    790,
+    314,
+    300,
+    20
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 15.5,
+   "color": "#73394a"
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Malaika A. Kasele",
+   "box": [
+    770,
+    331,
+    335,
+    48
+   ],
+   "font": "allura",
+   "size": 46,
+   "color": "#5a2f33"
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "&",
+   "box": [
+    913,
+    375,
+    50,
+    24
+   ],
+   "font": "lora",
+   "weight": "bold",
+   "size": 24,
+   "color": "#5a2f33"
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Kito D. Lema",
+   "box": [
+    770,
+    396,
+    335,
+    46
+   ],
+   "font": "allura",
+   "size": 46,
+   "color": "#5a2f33"
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumamosi",
+   "upper": true,
+   "box": [
+    842,
+    466,
+    82,
+    17
+   ],
+   "font": "montserrat",
+   "size": 13.5,
+   "color": "#6d3b42"
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "29",
+   "box": [
+    842,
+    480,
+    82,
+    58
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 66,
+   "lh": 1.0,
+   "color": "#6b1a2c"
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{mon}",
+   "fallback": "Nov",
+   "upper": true,
+   "box": [
+    842,
+    535,
+    82,
+    24
+   ],
+   "font": "montserrat",
+   "size": 24,
+   "lh": 1.0,
+   "color": "#6b2a36"
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2025",
+   "box": [
+    842,
+    557,
+    82,
+    25
+   ],
+   "font": "montserrat",
+   "size": 24,
+   "lh": 1.0,
+   "color": "#6b2a36"
+  },
+  {
+   "id": "label_church",
+   "type": "text",
+   "role": "label",
+   "text": "KANISANI",
+   "box": [
+    944,
+    459,
+    58,
+    12
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 10,
+   "lh": 1.0,
+   "color": "#ffffff",
+   "erase": "fill:#0b0806",
+   "erase_box": [
+    945,
+    460,
+    50,
+    10
+   ]
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "Christo Mfalme-\nTabata Bima",
+   "sample": true,
+   "box": [
+    939,
+    472,
+    130,
+    36
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 15.5,
+   "lh": 1.12,
+   "color": "#6b2533"
+  },
+  {
+   "id": "church_time",
+   "type": "text",
+   "role": "time",
+   "text": "06:00 MCHANA",
+   "sample": true,
+   "box": [
+    939,
+    506,
+    130,
+    15
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "size": 13.5,
+   "lh": 1.0,
+   "color": "#6d3b42"
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "UKUMBI",
+   "box": [
+    944,
+    539,
+    58,
+    12
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 10,
+   "lh": 1.0,
+   "color": "#ffffff",
+   "erase": "fill:#0b0806",
+   "erase_box": [
+    945,
+    540,
+    50,
+    10
+   ]
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "MWIGO EMPIRE\nTabata Bima",
+   "box": [
+    937,
+    552,
+    132,
+    36
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 15.5,
+   "lh": 1.12,
+   "color": "#6b2533"
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "12:00 JIONI",
+   "upper": true,
+   "box": [
+    937,
+    588,
+    132,
+    15
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "size": 13.5,
+   "lh": 1.0,
+   "color": "#6d3b42"
+  },
+  {
+   "id": "colors_label",
+   "type": "text",
+   "role": "colors_label",
+   "text": "Wedding Colors",
+   "box": [
+    860,
+    622,
+    165,
+    21
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 16.5,
+   "color": "#2b2626"
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "rect",
+   "radius": 0.25,
+   "box": [
+    859,
+    647,
+    22,
+    22
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch2",
+   "type": "shape",
+   "shape": "rect",
+   "radius": 0.25,
+   "box": [
+    899,
+    647,
+    23,
+    22
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch3",
+   "type": "shape",
+   "shape": "rect",
+   "radius": 0.25,
+   "box": [
+    936,
+    647,
+    21,
+    22
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch4",
+   "type": "shape",
+   "shape": "rect",
+   "radius": 0.25,
+   "box": [
+    972,
+    647,
+    21,
+    22
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch5",
+   "type": "shape",
+   "shape": "rect",
+   "radius": 0.25,
+   "box": [
+    1012,
+    647,
+    22,
+    22
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    1040,
+    643,
+    124,
+    31
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 31,
+   "lh": 1.0,
+   "color": "#111111"
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "MAWASILIANO",
+   "box": [
+    744,
+    690,
+    156,
+    20
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 16,
+   "color": "#2b2626"
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "+255 XXX XXX XXX\n+255 XXX XXX XXX",
+   "box": [
+    744,
+    718,
+    170,
+    44
+   ],
+   "align": "left",
+   "font": "montserrat",
+   "size": 17.5,
+   "lh": 1.2,
+   "color": "#2b2626"
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    990,
+    677,
+    180,
+    180
+   ]
+  }
+ ]
+}

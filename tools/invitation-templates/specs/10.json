@@ -1,0 +1,749 @@
+{
+ "id": "pampas-roses",
+ "name": "Pampas Roses",
+ "name_sw": "Pampasi na Waridi",
+ "category": "wedding",
+ "lang": "sw",
+ "order": 10,
+ "elements": [
+  {
+   "id": "photo1",
+   "type": "photo",
+   "box": [
+    104,
+    161,
+    402,
+    312
+   ],
+   "fade": [
+    0.05,
+    0.03,
+    0.05,
+    0.02
+   ]
+  },
+  {
+   "id": "heading",
+   "type": "text",
+   "role": "heading",
+   "text": "MWALIKO WA",
+   "box": [
+    217.1,
+    71.3,
+    212.9,
+    33.2
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 27.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#70452c",
+   "rot": 0,
+   "erase_box": [
+    228,
+    74,
+    191,
+    29
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "heading_2",
+   "type": "text",
+   "role": "heading",
+   "text": "HARUSI",
+   "box": [
+    156.6,
+    86.9,
+    339.0,
+    85.0
+   ],
+   "font": "cormorant",
+   "weight": "bold",
+   "size": 70.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.016,
+   "color": "#7a3f1e",
+   "rot": 0,
+   "erase_box": [
+    189,
+    104,
+    274,
+    52
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_family",
+   "type": "text",
+   "role": "label",
+   "text": "Familia ya",
+   "box": [
+    276.5,
+    487.2,
+    83.7,
+    17.9
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 14.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#2e2c2a",
+   "rot": 0,
+   "erase_box": [
+    283,
+    489,
+    71,
+    18
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "BW. FESTO KASELE WA MBURAHATI DAR ES SALAAM.\nNA BI. ELIANA MANDO WA UPANGA DAR ES SALAAM.",
+   "sample": true,
+   "box": [
+    96.4,
+    508.8,
+    438.6,
+    38.9
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 16.0,
+   "align": "center",
+   "lh": 1.215,
+   "ls": 0,
+   "color": "#433731",
+   "rot": 0,
+   "erase_box": [
+    108,
+    512,
+    415,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "Wanayo Furaha Kukutaarifu/Kuwataarifu",
+   "box": [
+    168.6,
+    557.0,
+    295.5,
+    16.7
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 13.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#32302e",
+   "rot": 0,
+   "erase_box": [
+    181,
+    558,
+    271,
+    18
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "titles",
+   "type": "text",
+   "role": "titles",
+   "text": "Mh/Prof/Dkt/Mch/Bw & Bi/ Bw/Bi",
+   "box": [
+    186.4,
+    575.9,
+    255.5,
+    16.0
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 13.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#343330",
+   "rot": 0,
+   "erase_box": [
+    197,
+    577,
+    235,
+    17
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    165.0,
+    591.3,
+    294.7,
+    16.8
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 14.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#201e1a",
+   "rot": 0,
+   "erase_box": [
+    247,
+    594,
+    131,
+    12
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "occasion",
+   "type": "text",
+   "role": "occasion",
+   "text": "kwenye harusi ya vijana wao wapendwa",
+   "box": [
+    162.0,
+    617.0,
+    307.4,
+    18.2
+   ],
+   "font": "lora",
+   "weight": "regular",
+   "size": 15.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#292725",
+   "rot": 0,
+   "erase_box": [
+    175,
+    619,
+    282,
+    18
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Amara Festo Kasele",
+   "upper": true,
+   "box": [
+    71.0,
+    633.9,
+    489.0,
+    47.0
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 39.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#834f32",
+   "rot": 0,
+   "erase_box": [
+    98,
+    640,
+    435,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "&",
+   "box": [
+    293.8,
+    664.6,
+    48.1,
+    31.7
+   ],
+   "font": "garamond",
+   "weight": "italic",
+   "size": 26.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#705d51",
+   "rot": 0,
+   "erase_box": [
+    304,
+    667,
+    30,
+    27
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Leon Tito Mando",
+   "upper": true,
+   "box": [
+    76.2,
+    685.8,
+    483.8,
+    43.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 36.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#834f34",
+   "rot": 0,
+   "erase_box": [
+    141,
+    691,
+    354,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_date",
+   "type": "text",
+   "role": "label",
+   "text": "INAFANYIKA TAREHE",
+   "box": [
+    59.5,
+    764.3,
+    99.8,
+    10.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 8.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#514f4c",
+   "rot": 0,
+   "erase_box": [
+    63,
+    762,
+    93,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_church",
+   "type": "text",
+   "role": "label",
+   "text": "KANISA NA MDA WA IBADA",
+   "box": [
+    181.3,
+    763.7,
+    125.9,
+    10.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 8.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#585653",
+   "rot": 0,
+   "erase_box": [
+    186,
+    762,
+    117,
+    14
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_venue",
+   "type": "text",
+   "role": "label",
+   "text": "UKUMBI WA SHUGHULI",
+   "box": [
+    328.0,
+    764.6,
+    110.0,
+    10.4
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 8.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#57534f",
+   "rot": 0,
+   "erase_box": [
+    332,
+    762,
+    102,
+    16
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_dress",
+   "type": "text",
+   "role": "label",
+   "text": "RANGI ZA HARUSI",
+   "box": [
+    471.6,
+    764.5,
+    88.5,
+    10.7
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 8.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#52504a",
+   "rot": 0,
+   "erase_box": [
+    475,
+    762,
+    82,
+    16
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "date",
+   "type": "text",
+   "role": "date",
+   "text": "{d}/{mm}/{year}",
+   "fallback": "6/6/2026",
+   "box": [
+    58.0,
+    774.0,
+    100.1,
+    26.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 22.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#5a4e3c",
+   "rot": 0,
+   "erase_box": [
+    64,
+    776,
+    88,
+    25
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "ST IMMACULATE\nUPANGA\nKUANZIA SAA",
+   "sample": true,
+   "box": [
+    182.2,
+    775.8,
+    125.8,
+    49.1
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 11.6,
+   "align": "center",
+   "lh": 1.41,
+   "ls": 0,
+   "color": "#3e3e3a",
+   "rot": 0,
+   "erase_box": [
+    196,
+    779,
+    98,
+    43
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church_2",
+   "type": "text",
+   "role": "church",
+   "text": "09:00 MCHANA",
+   "sample": true,
+   "box": [
+    194.1,
+    823.0,
+    96.8,
+    14.2
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 11.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#86492c",
+   "rot": 0,
+   "erase_box": [
+    199,
+    824,
+    87,
+    13
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "SUMA JKT\nMWENGE\n(UHURU HALL)",
+   "upper": true,
+   "box": [
+    318.0,
+    778.1,
+    126.7,
+    47.1
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 11.6,
+   "align": "center",
+   "lh": 1.353,
+   "ls": 0,
+   "color": "#353230",
+   "rot": 0,
+   "erase_box": [
+    338,
+    781,
+    87,
+    44
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "{clock}",
+   "fallback": "12:30 JIONI",
+   "upper": true,
+   "box": [
+    344.3,
+    824.3,
+    70.5,
+    13.7
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 11.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#86492c",
+   "rot": 0,
+   "erase_box": [
+    349,
+    825,
+    61,
+    15
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "dress",
+   "type": "text",
+   "role": "dress",
+   "text": "COPPER\nNA\nOFF WHITE",
+   "sample": true,
+   "box": [
+    479.2,
+    777.4,
+    73.6,
+    37.5
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 11.7,
+   "align": "center",
+   "lh": 1.069,
+   "ls": 0,
+   "color": "#86492c",
+   "rot": 0,
+   "erase_box": [
+    484,
+    779,
+    64,
+    35
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "WASILIA NA WANAKAMATI",
+   "box": [
+    169.0,
+    851.7,
+    176.6,
+    14.3
+   ],
+   "font": "garamond",
+   "weight": "bold",
+   "size": 11.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#3a3633",
+   "rot": 0,
+   "erase_box": [
+    176,
+    853,
+    163,
+    12
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "MWENYEKITI:  MWAKILISHI  07XX XXX XXX\nKATIBU:  MRATIBU  07XX XXX XXX",
+   "box": [
+    98.8,
+    870.5,
+    333.5,
+    34.4
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 14.8,
+   "align": "center",
+   "lh": 1.162,
+   "ls": 0,
+   "color": "#3a3530",
+   "rot": 0,
+   "erase_box": [
+    113,
+    873,
+    306,
+    30
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    371.3,
+    910.6,
+    87.3,
+    20.9
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 17.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0b0100",
+   "rot": 0,
+   "erase_box": [
+    379,
+    911,
+    72,
+    21
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    448,
+    813,
+    130,
+    130
+   ]
+  }
+ ],
+ "erase": []
+}

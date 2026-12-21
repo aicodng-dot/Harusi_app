@@ -14,6 +14,7 @@ $files = [
     'landing' => 'landing', 'login' => 'login', 'register' => 'register',
     'password_recovery' => 'recovery', 'password_reset' => 'reset', 'my_events' => 'events', 'legal' => 'legal',
     'customer_events' => 'ce', 'customer_help' => 'help', 'customer_manage' => 'cm', 'guest_book' => 'gb',
+    'invitation_card' => 'ic',
 ];
 // Pipe-pluralized strings are not used by the app.
 $skip = ['events_results', 'events_guests'];

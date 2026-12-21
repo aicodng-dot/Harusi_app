@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 27+: dark navigation-bar icons on the ivory bar, light icons on the dark preview backdrop. -->
+    <style name="Theme.PangaEvents" parent="Base.Theme.PangaEvents">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.PangaEvents.Preview" parent="Base.Theme.PangaEvents.Preview">
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

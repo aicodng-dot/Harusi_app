@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CustomerAppController;
+use App\Http\Controllers\Api\CustomerCardController;
 use App\Http\Controllers\Api\CustomerEventsController;
 use App\Http\Controllers\Api\CustomerGuestsController;
 use App\Http\Controllers\Api\DeviceAuthController;
@@ -30,6 +31,18 @@ Route::prefix('v1/customer')->name('api.v1.customer.')->group(function (): void 
     Route::get('events/{event}', [CustomerEventsController::class, 'show'])->whereNumber('event')->middleware('customer.token:customer:read')->name('events.show');
     Route::put('events/{event}', [CustomerEventsController::class, 'update'])->whereNumber('event')->middleware(['customer.token:customer:write', 'throttle:30,1'])->name('events.update');
     Route::delete('events/{event}', [CustomerEventsController::class, 'destroy'])->whereNumber('event')->middleware(['customer.token:customer:write', 'throttle:10,1'])->name('events.destroy');
+
+    // Workflow 04: Invitation Card workspace (templates, design, draft, save, photos, own artwork).
+    Route::prefix('events/{event}/card')->whereNumber('event')->name('events.card.')->group(function (): void {
+        Route::get('templates', [CustomerCardController::class, 'templates'])->middleware('customer.token:customer:read')->name('templates');
+        Route::get('/', [CustomerCardController::class, 'show'])->middleware('customer.token:customer:read')->name('show');
+        Route::put('draft', [CustomerCardController::class, 'draft'])->middleware(['customer.token:customer:write', 'throttle:120,1,card-draft'])->name('draft');
+        Route::delete('draft', [CustomerCardController::class, 'discard'])->middleware(['customer.token:customer:write', 'throttle:30,1,card-discard'])->name('discard');
+        Route::post('/', [CustomerCardController::class, 'save'])->middleware(['customer.token:customer:write', 'throttle:30,1,card-save'])->name('save');
+        Route::post('photos', [CustomerCardController::class, 'photo'])->middleware(['customer.token:customer:write', 'throttle:30,1,card-photo'])->name('photo');
+        Route::post('artwork', [CustomerCardController::class, 'artwork'])->middleware(['customer.token:customer:write', 'throttle:10,1,card-artwork'])->name('artwork');
+        Route::get('photos/{photo}', [CustomerCardController::class, 'image'])->where('photo', '[a-f0-9]{32}')->middleware(['customer.token:customer:read', 'throttle:600,1,card-image'])->name('image');
+    });
 
     // Workflow 03: Independent Guest Management (list, details, add, edit, remove, import).
     Route::prefix('events/{event}/guests')->whereNumber('event')->name('events.guests.')->group(function (): void {

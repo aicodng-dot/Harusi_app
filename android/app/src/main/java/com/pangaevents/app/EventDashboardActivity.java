@@ -24,8 +24,8 @@ import java.util.List;
 /**
  * Workflow 02 Event Dashboard: the event, its figures, the one recommended next action
  * (decided by the backend's EventNextAction) and the Invitation Card, Guests and Share
- * Invitations activities. Guests (Workflow 03) is native; the other two open the
- * existing website screens for now.
+ * Invitations activities. Guests (Workflow 03) and Invitation Card (Workflow 04) are
+ * native; Share Invitations opens the website screen.
  */
 public class EventDashboardActivity extends BaseActivity {
     static final String EXTRA_ID = "event_id";
@@ -157,16 +157,21 @@ public class EventDashboardActivity extends BaseActivity {
             ((TextView) findViewById(R.id.dash_next_body)).setText(next.optString("body"));
             TextView button = findViewById(R.id.dash_next_button);
             button.setText(next.optString("button"));
-            // Guest steps open the native Guests screen; invitation and sharing steps the website.
+            // Guest and invitation steps open native screens; sharing opens the website.
             button.setOnClickListener(v -> {
                 if ("guests".equals(activity)) openGuests();
+                else if ("invitation".equals(activity)) openCard();
                 else openLink(next.optString("url"));
             });
             nextCard.setContentDescription(next.optString("title") + ". " + next.optString("body"));
         }
 
         JSONObject links = event.optJSONObject("links");
-        setActivityLink(R.id.act_invitation, links, "invitation");
+        // Workflow 04: Invitation Card is native (gallery + on-card editor).
+        View cardRow = findViewById(R.id.act_invitation);
+        cardRow.setOnClickListener(v -> openCard());
+        cardRow.setContentDescription(((TextView) cardRow.findViewById(R.id.act_title)).getText() + ". "
+            + ((TextView) cardRow.findViewById(R.id.act_body)).getText());
         View guestsRow = findViewById(R.id.act_guests);
         guestsRow.setOnClickListener(v -> openGuests());
         guestsRow.setContentDescription(((TextView) guestsRow.findViewById(R.id.act_title)).getText() + ". "
@@ -274,6 +279,10 @@ public class EventDashboardActivity extends BaseActivity {
 
     private void openGuests() {
         startActivity(new Intent(this, GuestsActivity.class).putExtra(GuestsActivity.EXTRA_EVENT, eventId));
+    }
+
+    private void openCard() {
+        startActivity(new Intent(this, CardActivity.class).putExtra(CardActivity.EXTRA_EVENT, eventId));
     }
 
     private void openLink(String url) {

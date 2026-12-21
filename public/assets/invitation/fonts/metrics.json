@@ -1,0 +1,214 @@
+{
+ "AbrilFatface-400": {
+  "asc": 1.058,
+  "desc": 0.291
+ },
+ "AlexBrush-400": {
+  "asc": 0.825,
+  "desc": 0.425
+ },
+ "Allison-400": {
+  "asc": 0.89,
+  "desc": 0.38
+ },
+ "Allura-400": {
+  "asc": 0.8,
+  "desc": 0.45
+ },
+ "BodoniModa-400": {
+  "asc": 1.125,
+  "desc": 0.4
+ },
+ "BodoniModa-600": {
+  "asc": 1.125,
+  "desc": 0.4
+ },
+ "Cinzel-400": {
+  "asc": 0.976,
+  "desc": 0.372
+ },
+ "Cinzel-600": {
+  "asc": 0.976,
+  "desc": 0.372
+ },
+ "CormorantGaramond-500": {
+  "asc": 0.924,
+  "desc": 0.287
+ },
+ "CormorantGaramond-500i": {
+  "asc": 0.924,
+  "desc": 0.287
+ },
+ "CormorantGaramond-600": {
+  "asc": 0.924,
+  "desc": 0.287
+ },
+ "DMSerifDisplay-400": {
+  "asc": 1.036,
+  "desc": 0.335
+ },
+ "DMSerifDisplay-400i": {
+  "asc": 1.036,
+  "desc": 0.335
+ },
+ "DancingScript-500": {
+  "asc": 0.92,
+  "desc": 0.28
+ },
+ "DancingScript-700": {
+  "asc": 0.92,
+  "desc": 0.28
+ },
+ "EBGaramond-400": {
+  "asc": 1.007,
+  "desc": 0.298
+ },
+ "EBGaramond-400i": {
+  "asc": 1.007,
+  "desc": 0.298
+ },
+ "EBGaramond-600": {
+  "asc": 1.007,
+  "desc": 0.298
+ },
+ "GreatVibes-400": {
+  "asc": 0.851,
+  "desc": 0.401
+ },
+ "Hurricane-400": {
+  "asc": 0.95,
+  "desc": 0.43
+ },
+ "Italianno-400": {
+  "asc": 0.8,
+  "desc": 0.45
+ },
+ "JosefinSans-400": {
+  "asc": 0.75,
+  "desc": 0.25
+ },
+ "JosefinSans-600": {
+  "asc": 0.75,
+  "desc": 0.25
+ },
+ "Jost-400": {
+  "asc": 1.07,
+  "desc": 0.375
+ },
+ "Jost-500": {
+  "asc": 1.07,
+  "desc": 0.375
+ },
+ "Lato-400": {
+  "asc": 0.987,
+  "desc": 0.213
+ },
+ "Lato-400i": {
+  "asc": 0.987,
+  "desc": 0.213
+ },
+ "Lato-700": {
+  "asc": 0.987,
+  "desc": 0.213
+ },
+ "LibreBaskerville-400": {
+  "asc": 0.97,
+  "desc": 0.27
+ },
+ "LibreBaskerville-400i": {
+  "asc": 0.97,
+  "desc": 0.27
+ },
+ "LibreBaskerville-700": {
+  "asc": 0.97,
+  "desc": 0.27
+ },
+ "Lora-400": {
+  "asc": 1.006,
+  "desc": 0.274
+ },
+ "Lora-400i": {
+  "asc": 1.006,
+  "desc": 0.274
+ },
+ "Lora-600": {
+  "asc": 1.006,
+  "desc": 0.274
+ },
+ "Marcellus-400": {
+  "asc": 0.9741,
+  "desc": 0.2798
+ },
+ "Montserrat-400": {
+  "asc": 0.968,
+  "desc": 0.251
+ },
+ "Montserrat-500": {
+  "asc": 0.968,
+  "desc": 0.251
+ },
+ "Montserrat-600": {
+  "asc": 0.968,
+  "desc": 0.251
+ },
+ "MrDeHaviland-400": {
+  "asc": 0.875,
+  "desc": 0.442
+ },
+ "MrsSaintDelafield-400": {
+  "asc": 0.906,
+  "desc": 0.619
+ },
+ "MsMadi-400": {
+  "asc": 0.9,
+  "desc": 0.42
+ },
+ "Parisienne-400": {
+  "asc": 0.9155,
+  "desc": 0.4468
+ },
+ "PinyonScript-400": {
+  "asc": 0.8633,
+  "desc": 0.3843
+ },
+ "PlayfairDisplay-400": {
+  "asc": 1.082,
+  "desc": 0.251
+ },
+ "PlayfairDisplay-400i": {
+  "asc": 1.082,
+  "desc": 0.251
+ },
+ "PlayfairDisplay-700": {
+  "asc": 1.082,
+  "desc": 0.251
+ },
+ "Poppins-400": {
+  "asc": 1.05,
+  "desc": 0.35
+ },
+ "Poppins-500": {
+  "asc": 1.05,
+  "desc": 0.35
+ },
+ "Poppins-600": {
+  "asc": 1.05,
+  "desc": 0.35
+ },
+ "Prata-400": {
+  "asc": 0.993,
+  "desc": 0.362
+ },
+ "Raleway-400": {
+  "asc": 0.94,
+  "desc": 0.234
+ },
+ "Raleway-600": {
+  "asc": 0.94,
+  "desc": 0.234
+ },
+ "Sacramento-400": {
+  "asc": 0.9302,
+  "desc": 0.5293
+ }
+}

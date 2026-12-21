@@ -1,8 +1,15 @@
 # PangaEvents for Android (native)
 
-Native Java + XML app for Workflow 01: landing page, invitation designs, Create Account,
-Log In, Forgot / Reset Password, sign-out and the My Events destination. No WebView,
-no Kotlin, no AndroidX: only the Android SDK (JUnit for local unit tests).
+Native Java + XML app. No WebView, no Kotlin and no cross-platform framework. The only
+libraries are AndroidX RecyclerView and SwipeRefreshLayout (since Workflow 02), plus JUnit for
+local unit tests.
+
+| Workflow | Screens |
+|---|---|
+| 01 Landing and accounts | `LandingActivity`, `DesignPreviewActivity`, `SignInActivity`, `RegisterActivity`, `ForgotPasswordActivity`, `ResetPasswordActivity`, `ArtworkActivity` |
+| 02 Events | `MyEventsActivity`, `EventFormActivity`, `EventDashboardActivity` (one recommended next step, shared with the website) |
+| 03 Guests | `GuestsActivity`, `GuestFormActivity`, `GuestDetailsActivity`, `ImportGuestsActivity` |
+| 04 Invitation card | `CardActivity` with the `card/` package (see below) |
 
 The app uses the website's backend and database through `/api/v1/customer/*`
 (see `routes/api.php`). Accounts are shared: a website account signs in here and an
@@ -40,11 +47,29 @@ Use a cloned database for tests, not the live one.
 
 ```
 gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-gradlew testDebugUnitTest      # catalogue parity with LandingDesigns.php, form rules, helpers
+gradlew testDebugUnitTest      # catalogue parity, form rules, event types, card geometry
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Backend tests for the app API: `tests/Feature/CustomerAppApiTest.php`.
+Backend tests for the app API: `tests/Feature/CustomerAppApiTest.php` and
+`tests/Feature/Invitations/InvitationCardWorkspaceTest.php` (card API, website ↔ app conflicts).
+
+## Invitation card editor (Workflow 04)
+
+`CardActivity` is the native version of the website's card workspace (`resources/js/card/`). Both
+edit the same "schema 2" document through `/api/v1/customer/events/{event}/card/*` (templates,
+show, draft, discard, save, photos, artwork, image), so a draft started on one opens on the other.
+
+- `card/Geometry.java` ports the shared text layout and handle maths from `resources/js/card/layout.js`
+  (same wrapping, shrink-to-fit and baselines as `CardText.php`); `GeometryTest` mirrors `tests/js/card.test.mjs`.
+- `card/CardDoc.java` holds document rules (QR always present, square, upright and on the card; guest
+  parts drawn last; undo/redo history). `card/CardPainter.java` draws the card on a `Canvas`.
+- `card/CardEditorView.java` handles touch (tap, drag, resize, rotate, pinch, crop) and exposes each
+  card part to accessibility as `card_part_<id>`.
+- `card/CardAssets.java` downloads library fonts and pictures; `card/CardFiles.java` prepares photos
+  and own artwork (a PDF's first page via `PdfRenderer`).
+- Drafts save automatically (1.2 s after a change, with a device copy until the server has it);
+  Save Invitation stores the design and offers the next step.
 
 ## Keeping parity with the website
 

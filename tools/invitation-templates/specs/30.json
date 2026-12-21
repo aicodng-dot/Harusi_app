@@ -1,0 +1,711 @@
+{
+ "id": "pressed-petals",
+ "name": "Pressed Petals",
+ "name_sw": "Majani Makavu",
+ "category": "wedding",
+ "lang": "sw",
+ "order": 30,
+ "elements": [
+  {
+   "id": "guest_name",
+   "type": "text",
+   "role": "guest_name",
+   "text": "{guest}",
+   "upper": true,
+   "box": [
+    330.0,
+    91.8,
+    553.9,
+    57.6
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 48.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#be8147",
+   "rot": 0,
+   "erase_box": [
+    468,
+    101,
+    278,
+    42
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_family",
+   "type": "text",
+   "role": "label",
+   "text": "FAMILIA YA",
+   "box": [
+    474.6,
+    164.3,
+    277.8,
+    49.0
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 40.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.08,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    492,
+    170,
+    243,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "host",
+   "type": "text",
+   "role": "host",
+   "text": "NDUGU MUSA SEFU",
+   "sample": true,
+   "box": [
+    383.3,
+    213.6,
+    476.6,
+    50.0
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 41.7,
+   "align": "center",
+   "lh": 1.2,
+   "ls": -0.0,
+   "color": "#0d0c0b",
+   "rot": 0,
+   "erase_box": [
+    402,
+    221,
+    439,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "invite",
+   "type": "text",
+   "role": "invite",
+   "text": "WANAPENDA KUKUALIKA KWENYE\nSHEREHE YA NDOA KIJANA WAO\nMPENDWA",
+   "box": [
+    200.0,
+    264.3,
+    837.2,
+    149.7
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 44.5,
+   "align": "center",
+   "lh": 1.121,
+   "ls": -0.009,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    262,
+    266,
+    712,
+    146
+   ],
+   "erase_opts": {
+    "threshold": 150,
+    "ink": "dark",
+    "grow": 3
+   }
+  },
+  {
+   "id": "bride",
+   "type": "text",
+   "role": "bride",
+   "text": "{bride}",
+   "fallback": "Pendo Sefu",
+   "box": [
+    150.0,
+    502.3,
+    900.8,
+    215.5
+   ],
+   "font": "msmadi",
+   "weight": "regular",
+   "size": 179.6,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0b0b0b",
+   "rot": 0,
+   "erase_box": [
+    238,
+    548,
+    740,
+    152
+   ],
+   "erase_opts": {
+    "threshold": 26,
+    "ink": "dark"
+   }
+  },
+  {
+   "id": "groom",
+   "type": "text",
+   "role": "groom",
+   "text": "{groom}",
+   "fallback": "Jonas Temi",
+   "box": [
+    190.3,
+    664.0,
+    889.7,
+    168.4
+   ],
+   "font": "msmadi",
+   "weight": "regular",
+   "size": 140.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#0b0b0b",
+   "rot": 0,
+   "erase_box": [
+    304,
+    656,
+    632,
+    196
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "amp",
+   "type": "text",
+   "role": "amp",
+   "text": "&",
+   "box": [
+    534.9,
+    621.7,
+    144.4,
+    105.8
+   ],
+   "font": "dancing",
+   "weight": "regular",
+   "size": 88.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#6b4a30",
+   "rot": 0,
+   "erase_box": [
+    576,
+    619,
+    64,
+    112
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_when",
+   "type": "text",
+   "role": "label",
+   "text": "ITAKAYOFANYIKA",
+   "box": [
+    435.8,
+    859.3,
+    359.3,
+    43.7
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 36.4,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.074,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    451,
+    864,
+    329,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "month",
+   "type": "text",
+   "role": "month",
+   "text": "{month}",
+   "fallback": "Agosti",
+   "upper": true,
+   "box": [
+    441.1,
+    901.3,
+    348.9,
+    43.4
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 36.2,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.105,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    540,
+    906,
+    151,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "day",
+   "type": "text",
+   "role": "day",
+   "text": "{day}",
+   "fallback": "01",
+   "box": [
+    524.6,
+    966.1,
+    188.8,
+    116.2
+   ],
+   "font": "poppins",
+   "weight": "regular",
+   "size": 96.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#614125",
+   "rot": 0,
+   "erase_box": [
+    570,
+    975,
+    98,
+    95
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "weekday",
+   "type": "text",
+   "role": "weekday",
+   "text": "{weekday}",
+   "fallback": "Jumamosi",
+   "upper": true,
+   "box": [
+    200.0,
+    997.7,
+    305.4,
+    45.0
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 37.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.015,
+   "color": "#0a0908",
+   "rot": 0,
+   "erase_box": [
+    239,
+    1004,
+    227,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "year",
+   "type": "text",
+   "role": "year",
+   "text": "{year}",
+   "fallback": "2026",
+   "box": [
+    555.2,
+    1083.1,
+    131.5,
+    45.0
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 37.5,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.064,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    571,
+    1089,
+    100,
+    33
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_church",
+   "type": "text",
+   "role": "label",
+   "text": "IBADA:",
+   "box": [
+    815.4,
+    961.9,
+    158.3,
+    42.4
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 35.3,
+   "align": "center",
+   "lh": 1.2,
+   "ls": -0.033,
+   "color": "#0a0908",
+   "rot": 0,
+   "erase_box": [
+    830,
+    968,
+    129,
+    31
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "church",
+   "type": "text",
+   "role": "church",
+   "text": "AZANIA FRONT SAA 8\nMCHANA",
+   "sample": true,
+   "box": [
+    691.0,
+    1004.2,
+    419.0,
+    70.7
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 38.5,
+   "align": "center",
+   "lh": 0.918,
+   "ls": -0.003,
+   "color": "#161412",
+   "rot": 0,
+   "erase_box": [
+    707,
+    1004,
+    387,
+    71
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "time",
+   "type": "text",
+   "role": "time",
+   "text": "NA RECEPTION ITAFANYIKA {time}",
+   "fallback": "Na reception itafanyika saa 12:30 jioni",
+   "upper": true,
+   "box": [
+    130.2,
+    1153.7,
+    979.8,
+    49.2
+   ],
+   "font": "jost",
+   "weight": "regular",
+   "size": 41.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.01,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    198,
+    1165,
+    844,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "venue",
+   "type": "text",
+   "role": "venue",
+   "text": "{venue}",
+   "fallback": "Marantha Hall\nMsimbazi Center",
+   "upper": true,
+   "box": [
+    230.0,
+    1218.0,
+    780.0,
+    101.9
+   ],
+   "font": "montserrat",
+   "weight": "bold",
+   "size": 39.5,
+   "align": "center",
+   "lh": 1.29,
+   "ls": -0.022,
+   "color": "#0a0908",
+   "rot": 0,
+   "erase_box": [
+    429,
+    1227,
+    382,
+    85
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "swatch1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    538,
+    1319,
+    95,
+    95
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "swatch1_2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    635,
+    1319,
+    94,
+    95
+   ],
+   "fill": "auto"
+  },
+  {
+   "id": "contact_label",
+   "type": "text",
+   "role": "contact_label",
+   "text": "Kwa mawasiliano:",
+   "box": [
+    678.9,
+    1505.8,
+    343.3,
+    58.7
+   ],
+   "font": "msmadi",
+   "weight": "regular",
+   "size": 48.9,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#604631",
+   "rot": 0,
+   "erase_box": [
+    698,
+    1488,
+    306,
+    80
+   ],
+   "erase_opts": {
+    "threshold": 150,
+    "ink": "dark",
+    "grow": 3
+   }
+  },
+  {
+   "id": "contacts",
+   "type": "text",
+   "role": "contacts",
+   "text": "{phone}",
+   "fallback": "07XX XXX XXX – KAMATI\n07XX XXX XXX – MZAZI",
+   "box": [
+    582.6,
+    1560.7,
+    542.4,
+    89.8
+   ],
+   "font": "garamond",
+   "weight": "regular",
+   "size": 44.0,
+   "align": "center",
+   "lh": 1.02,
+   "ls": 0,
+   "color": "#6c5547",
+   "rot": 0,
+   "erase_box": [
+    588,
+    1565,
+    531,
+    83
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "label_code",
+   "type": "text",
+   "role": "label",
+   "text": "MANUAL ADMISSION CODE",
+   "box": [
+    170.0,
+    1560.8,
+    198.3,
+    16.6
+   ],
+   "font": "lato",
+   "weight": "regular",
+   "size": 13.8,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#575757",
+   "rot": 0,
+   "erase_box": [
+    178,
+    1563,
+    182,
+    13
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "code",
+   "type": "text",
+   "role": "code",
+   "text": "{code}",
+   "box": [
+    172.9,
+    1575.9,
+    199.1,
+    44.4
+   ],
+   "font": "lato",
+   "weight": "bold",
+   "size": 37.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0,
+   "color": "#241f21",
+   "rot": 0,
+   "erase_box": [
+    213,
+    1582,
+    119,
+    34
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "pass",
+   "type": "text",
+   "role": "pass",
+   "text": "{pass}",
+   "upper": true,
+   "box": [
+    178.5,
+    1639.7,
+    180.1,
+    46.8
+   ],
+   "font": "jost",
+   "weight": "bold",
+   "size": 39.0,
+   "align": "center",
+   "lh": 1.2,
+   "ls": 0.028,
+   "color": "#604328",
+   "rot": 0,
+   "erase_box": [
+    195,
+    1645,
+    147,
+    36
+   ],
+   "erase_opts": {
+    "threshold": 26.0
+   }
+  },
+  {
+   "id": "qr",
+   "type": "qr",
+   "box": [
+    171,
+    1353,
+    196,
+    196
+   ]
+  }
+ ],
+ "erase": [
+  {
+   "mode": "text",
+   "box": [
+    238,
+    498,
+    148,
+    52
+   ],
+   "threshold": 26,
+   "ink": "dark"
+  },
+  {
+   "mode": "text",
+   "box": [
+    386,
+    498,
+    228,
+    52
+   ],
+   "threshold": 150,
+   "ink": "dark",
+   "grow": 3
+  },
+  {
+   "mode": "text",
+   "box": [
+    700,
+    498,
+    280,
+    52
+   ],
+   "threshold": 26,
+   "ink": "dark"
+  }
+ ]
+}

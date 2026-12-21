@@ -5,6 +5,7 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
+        "test": "node --test \"tests/js/*.test.mjs\"",
         "https:cert": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/New-LocalHttpsCert.ps1",
         "https:proxy": "node scripts/https-proxy.mjs"
     },
