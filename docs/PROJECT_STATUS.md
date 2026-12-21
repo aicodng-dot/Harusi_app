@@ -8,7 +8,7 @@ Additive UI task UI-REF-001 is COMPLETE as reference documentation only (2026-10
 - **Invitation Card:** all 27 supplied designs open complete and can be fully edited on both platforms. [Report](WORKFLOW_04_REPORT.md).
 - **Scanner:** manual admission is now refused when the event is not active, or when the scanner account was switched off or moved to another event.
 - **Testing:** the full suite of 3,108 tests ran with one failure, an out-of-date link list, since fixed. All 27 designs pass on the website and on an Android emulator.
-- **Not done:** real-phone checks, production deployment, and the migrations on the real database. Workflows 01-03 are committed locally; Workflow 04 and the scanner fix are not committed.
+- **Not done:** real-phone checks, production deployment, and the migrations on the real database. Everything is committed locally (`d11e4eb`, `b492e85`, `1625199`) but not pushed.
 
 ### Release rehearsal on a copy (2026-12-21)
 

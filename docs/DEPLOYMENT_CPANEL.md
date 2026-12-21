@@ -54,7 +54,7 @@ The recovery --apply writer now refuses outside exact effective local/testing en
 
 ## Workflows 01–04 and scanner release — 2026-12-21
 
-PLANNED. None of these steps has been run on production. Workflows 01–03 are committed locally (`d11e4eb`, `b492e85`, not pushed). Workflow 04 and the scanner fix are not committed. Follow the [fix-list release](#fix-list-release--2026-11-29) steps 1–11, with these differences:
+PLANNED. None of these steps has been run on production. Workflows 01–04 and the scanner fix are committed locally (`d11e4eb`, `b492e85`, `1625199`), not pushed. Follow the [fix-list release](#fix-list-release--2026-11-29) steps 1–11, with these differences:
 
 1. **Backup and restore proof** as in step 1. A rehearsal of the backup, the restore and these migrations on a copy is recorded in [PROJECT_STATUS](PROJECT_STATUS.md).
 2. **Database:** `php artisan migrate --force` runs two additive migrations:

@@ -38,7 +38,7 @@ P4-034 preserves all100 routes and existing upload/controller APIs while adding 
 
 Canonical reference; source and `artisan route:list --json` verified through 2026-10-30. Current route count is 100; the Phase0/1 baseline was 88. Registry: [snapshot](CURRENT_ROUTE_REGISTRY.md).
 
-## IMPLEMENTED — Workflow 04 Invitation Card (2026-12-21, uncommitted)
+## IMPLEMENTED — Workflow 04 Invitation Card (2026-12-21, `1625199`)
 
 One card document ("schema 2": `{schema, template, w, h, lang, bg, els[], parked[]}`) is edited from the website and the native Android app. There is one draft and one saved design per event: `invitation_design_drafts` (new table) and `invitation_designs`. Save renders guest cards with their existing QR credentials, which are never reissued. Route total is **219**: 8 web and 8 API routes were added.
 
